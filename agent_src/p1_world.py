@@ -60,7 +60,7 @@ def w_host(w, x):
 
 class W:
     def __init__(s, client, say=print):
-        s.c, s.say, s.lock, s.tl, s.cost = client, say, threading.RLock(), threading.RLock(), 0.0
+        s.c, s.say, s.lock, s.tl, s.el, s.cost = client, say, threading.RLock(), threading.RLock(), threading.RLock(), 0.0
         s.denied, s.done, s.shown, s.cand, s.hosts, s.ip = set(), [], set(), set(), {}, {}
         s.clear(); W_CUR[0] = s
 
@@ -150,8 +150,8 @@ class W:
         x = s.q("logs", source, count_only=True, contains=text or None, event_id=event_id, host=host, until=s.day + "T00:00:00Z")
         return x.get("count") if isinstance(x, dict) else None
 
-    def _learn(s):
-        with s.tl:
+    def _learn(s):                                            # own lock: read() holds tl while its look-ups run in other threads
+        with s.el:
             if not s._enc:
                 a = [s._cnt("sysmon", t, 1) for t in ("C:\\Windows", "C:\\\\Windows", "EXPLORER.EXE")]
                 e = ("raw" if a[0] else "json" if a[1] else None, bool(a[2]))
