@@ -630,10 +630,24 @@ def b_fall(w, C, fast=False):
         ev = b_evs(x)
         if k not in S["done"] and x["act"] not in w.denied and S["ref"].get(k, 0) < 2 and (k not in S["rej"] or x.get("esc")):
             it.append({"act": x["act"], "args": a, "key": k, "ev": [int(i) if i.isdigit() else i for i in ev], "why": x.get("why")})
-    out, new = b_run(w, it, C, "reflex" if fast else "auto")
-    for i, x in enumerate(it):
-        if out[i][0] == "refused":
-            S["ref"][x["key"]] = S["ref"].get(x["key"], 0) + 1
+    by, new = "reflex" if fast else "auto", False
+    iso = {x["args"].get("host") for x in it if x["act"] == "isolate"}   # isolation evicts by itself; the autostart name is often shared with a normal program, so a removal beside it only risks a wrong action
+    was = {x["args"].get("host") for x in w.done if x["ok"] and x["act"] == "isolate"}
+    it = [x for x in it if not (x["act"] in ("remove_persistence", "kill_process") and x["args"].get("host") in was)]
+    late = [x for x in it if x["act"] in ("remove_persistence", "kill_process") and x["args"].get("host") in iso]
+    it = [x for x in it if x not in late]
+    for L in (it, late):
+        if L is late:
+            L = [x for x in late if x["args"].get("host") not in cut]
+        if not L:
+            cut = set()
+            continue
+        out, n = b_run(w, L, C, by)
+        new = new or n
+        cut = {x["args"].get("host") for i, x in enumerate(L) if x["act"] == "isolate" and out[i][0] == "ok"}
+        for i, x in enumerate(L):
+            if out[i][0] == "refused":
+                S["ref"][x["key"]] = S["ref"].get(x["key"], 0) + 1
     return new
 
 
