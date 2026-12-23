@@ -239,4 +239,4 @@ def detect(w):
         except Exception as e: w.d_err[z[0].__name__]=repr(e)[:200]
     with ThreadPoolExecutor(3) as p: list(p.map(go,((d_procs,()),(d_reg,()),(d_net,(role,)),(d_files,(role,)),(d_gpo,()),(d_pers,()),(d_auth,(role,)),(d_lsass,()),(d_web,()))))
     go((d_link,()))
-    return sorted((f for f in F.values() if f["ids"]),key=lambda f:(f["t"],-f["lvl"]))
+    return h_calm(w,sorted((f for f in F.values() if f["ids"]),key=lambda f:(f["t"],-f["lvl"])))

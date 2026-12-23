@@ -324,7 +324,7 @@ def w_find(w, a, txt=""):
 
 def w_t_search(w, a):
     t = str(a.get("contains") or ""); R, src, ev, h = w_find(w, a, t)
-    return {"matches_today": len(R), "matches_normal_days": w.base(src, t, ev, h) if src else "give a source", "rows_newest_last": [w_row(w, r) for r in R[-min(25, int(a.get("limit") or 12)):]]}
+    return {"matches_today": len(R), "matches_normal_days": w.base(src, t, ev, h) if src else "give a source", "rows_newest_last": [w_row(w, r) for r in h_first(w, R, min(25, int(a.get("limit") or 12)))]}
 
 
 def w_t_seen(w, a):
@@ -529,7 +529,7 @@ def w_t_graph(w, a):
 
 
 W_TOOLS = [(w_t_graph, "graph_query", "Free Cypher-style query on the live graph of today (no cost, any size of path). Example: MATCH (a:process)-[r:CREATED|CONNECTED*1..3]->(b:address) WHERE b.outside = true AND r.n < 20 RETURN a.host, a.name, r, b.name ORDER BY r.first LIMIT 30. Nodes: machine account process file folder address domain registry service task share site url policy ticket. Edges: CREATED RAN ON IMAGE CONNECTED DNS WROTE READ_MEMORY SET_AUTOSTART LOGON RDP FAILED_LOGON LOGON_FROM RDP_FROM KERBEROS NTLM SMB HTTP_GET HTTP_POST HTTP HTTPS SQL LDAP WINRM SSH FTP INSTALLED_SERVICE CREATED_TASK OPENED_SHARE MADE_ACCOUNT CHANGED_ACCOUNT CHANGED_POLICY CONTAINS. Edge fields: n first last ids cmd port. Use query=schema for counts.", {"query": w_p("the query")}, ["query"]),
-           (w_t_search, "search_logs", "Today's log records, newest matches with #id to cite, and the number of matches on normal days.", dict(W_F, contains=w_p("text, any case"), limit=w_p("1-25", "integer")), []),
+           (w_t_search, "search_logs", "Today's log records, the most suspicious matches in time order with #id to cite, and the number of matches on normal days.", dict(W_F, contains=w_p("text, any case"), limit=w_p("1-25", "integer")), []),
            (w_t_seen, "seen_before", "How often texts occur on normal days and where today. 0 means new.", {"texts": {"type": "array", "items": {"type": "string"}}, "source": W_F["source"]}, ["texts"]),
            (w_t_tree, "process_tree", "Parents, children and actions of a process.", dict(W_H, process=w_p("pid, name or part of the command")), ["host", "process"]),
            (w_t_detail, "host_detail", "Processes with pid and autostart entries with artifact_id.", W_H, ["host"]),
@@ -548,7 +548,7 @@ def read(w, name, args):
             a = json.loads(args or "{}") if isinstance(args, str) else dict(args or {}); f = {t[1]: t[0] for t in W_TOOLS}.get(name)
             if not f: return {"error": "unknown tool; use " + ", ".join(t[1] for t in W_TOOLS)}
             o = json.loads(json.dumps(f(w, a), default=str))
-            while len(json.dumps(o)) > (12000 if name == "graph_query" else 2950):
+            while len(json.dumps(o)) > (12000 if name == "graph_query" else 4600 if name == "hunt" else 2950):
                 k = max(o, key=lambda k: len(json.dumps(o[k]))); v = o[k]
                 if isinstance(v, list) and v: v.pop(0 if "newest_last" in k else -1)
                 elif isinstance(v, dict) and v: v.pop(list(v)[-1])
