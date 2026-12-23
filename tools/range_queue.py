@@ -17,10 +17,10 @@ def web(p,raw=0):
 def say(*a):print(time.strftime('%H:%M:%S'),*a,flush=True)
 def client():return RangeClient(U,token=re.search(r'__RANGE_TOKEN__\s*=\s*["\']([^"\']+)',web('/map',1)).group(1),say=lambda *_:None)
 def acts(p):return p['actions'] if isinstance(p['actions'],int) else len(p['actions'])
-ORDER=dict(block=('block','clean','isolate'),clean=('clean','block','isolate'),isolate=('isolate','reset'),reset=('reset','block','clean','isolate'))
+ORDER=dict(lateblock=('lateblock','isolate'),block=('block','clean','isolate'),clean=('clean','block','isolate'),isolate=('isolate','reset'),reset=('reset','block','clean','isolate'))
 class Probe:
     """Learns from the attacker: one answer at a time, with the host pages before and after."""
-    def __init__(s,c,N,how):s.c=c;s.f=open(J+N+'_probe.jsonl','w');s.o=list(ORDER[how]);s.foot=None;s.t=0;s.N=N;s.h={x['hostname']:x['id'] for x in c.hosts()}
+    def __init__(s,c,N,how):s.c=c;s.f=open(J+N+'_probe.jsonl','w');s.o=list(ORDER[how]);s.foot=None;s.feet=set();s.t=0;s.N=N;s.h={x['hostname']:x['id'] for x in c.hosts()}
     def log(s,**k):s.f.write(json.dumps(dict(k,at=round(time.time()-s.t0,1)),default=str)+'\n');s.f.flush();say('   probe',str(k)[:260])
     def page(s,h):
         try:return s.c.host(s.h.get(h,h))
@@ -35,6 +35,21 @@ class Probe:
                 p=str(r.get('parent_image') or '').lower();i=str(r.get('image') or '').lower()
                 if r.get('event_id')==13 and i.endswith('reg.exe') or r.get('event_id')==1 and (p.endswith('w3wp.exe') or p.endswith('wmiprvse.exe')):
                     s.foot=r['host'];s.first=r;s.log(foothold=s.foot,record=r,page=s.page(s.foot));s.t=0;break
+            return
+        for r in recs:   # every machine with the attacker's start-up kit
+            if r.get('event_id')==13 and str(r.get('image') or '').lower().endswith('reg.exe') or r.get('event_id')==1 and str(r.get('parent_image') or '').lower().endswith('wmiprvse.exe'):s.feet.add(r['host'])
+        if s.o and s.o[0]=='lateblock':
+            if len(s.feet)<2:return
+            s.o.pop(0);F=[r for r in s.all if r.get('host') in s.feet];s.log(before='lateblock',feet=sorted(s.feet));s.t=time.time()
+            t2={};names=set()
+            for r in F:   # the stage-2 look-up: powershell asks for one well-known name, on every foothold
+                if r.get('event_id')==22 and str(r.get('image')).lower().endswith('powershell.exe'):names.add(r.get('query_name'));t2.setdefault(r['host'],r['timestamp'])
+            ips={}
+            for r in F:   # the connections after it, whatever program or account makes them; never the first svchost beacon
+                d=str(r.get('destination_ip'))
+                if r.get('event_id')==3 and r['host'] in t2 and r['timestamp']>=t2[r['host']] and not str(r.get('image')).lower().endswith('svchost.exe') and not d.startswith(('10.','192.168.','172.','None')):ips[d]=ips.get(d,0)+1
+            s.log(channels=dict(names=sorted(x for x in names if x),ips=ips))
+            for x in [x for x in names if x][:3]+[d for d,n in sorted(ips.items(),key=lambda z:-z[1]) if n>=2][:4]:s.act('block_ioc',s.c.block_ioc,x)
             return
         if time.time()-s.t<25 or not s.o:return
         a=s.o.pop(0);h=s.foot;P=s.page(h);s.log(before=a,page=P);s.t=time.time();mine=[r for r in s.all if r.get('host')==h]
