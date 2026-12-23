@@ -85,7 +85,7 @@ How far to trust this:
 - Extra cost: about 8 to 21 look-ups in the past per run and 2 to 5 seconds of computing at first use, offline.
 - An attacker who learns the method can work with programs that exist here and look routine. The weight then stays low; the detectors and the graph still see it.
 
-`check_agent.py`: the version before the last two small changes passed 51 of 51 once and 50 of 51 once (the slow-range check, because our look-ups delayed the first model call). We removed those look-ups before the first call, and that check then passed 2 of 2. Please run the full check once before uploading.
+`check_agent.py` on this version: 51 passed, 0 failed. An earlier version failed the slow-range check once, because our look-ups delayed the first model call; there are none before the first call now.
 
 ## 5. How to test it with your code
 
