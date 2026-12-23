@@ -307,7 +307,7 @@ _TOOLS = _SCRIPT + _LOADER + ["\\net.exe", "\\net1.exe", "\\nltest.exe", "\\quse
 _REMOTE = ["\\wmiprvse.exe", "\\wsmprovhost.exe", "\\psexesvc.exe", "\\services.exe"]
 _CODE = [".exe", ".dll", ".js", ".jse", ".vbs", ".hta", ".ps1", ".bat", ".scr", ".cpl", ".iso", ".lnk"]
 _INTERNAL = ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8", "169.254.0.0/16", "224.0.0.0/4",
-             "::1/128", "fe80::/10", "fc00::/7"]
+             "255.255.255.255/32", "0.0.0.0/8", "::1/128", "fe80::/10", "fc00::/7"]
 _KNOWN_SITES = [".microsoft.com", ".microsoftonline.com", ".windows.com", ".windowsupdate.com", ".office.com",
                 ".office365.com", ".live.com", ".google.com", ".googleapis.com", ".gstatic.com", ".digicert.com"]
 _USER_APPS = "\\AppData\\Local\\Programs\\"         # where apps go that a user installs without admin rights
@@ -432,4 +432,9 @@ RULES += [
                  ".exe", ".dll", ".bat", ".ps1", ".vbs", "\\ScheduledTasks.xml", "\\scripts.ini", "\\Services.xml"]},
              "cmd": {"CommandLine|contains": ["New-GPO ", "New-GPLink", "Set-GPRegistryValue", "Import-GPO"]},
              "condition": "file or cmd"}),
+    _own(25, "Program that is no browser contacts an outside address", "medium", "T1071.001", [("sysmon", 3)], {
+        "out": {"DestinationIp|contains": "."}, "inside": {"DestinationIp|cidr": _INTERNAL}, "filter": _DEFENDER,
+        "usual": {"Image|endswith": ["\\chrome.exe", "\\msedge.exe", "\\firefox.exe", "\\svchost.exe", "\\teams.exe",
+                                     "\\ms-teams.exe", "\\onedrive.exe", "\\outlook.exe", "\\msedgewebview2.exe"]},
+        "condition": "out and not inside and not filter and not usual"}),
 ]

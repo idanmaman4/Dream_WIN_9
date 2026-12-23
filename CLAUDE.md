@@ -18,7 +18,7 @@ There is no build or linter. `test_agent.py` (local only, never uploaded) tests 
 python -m unittest test_agent                                            # all rule tests, no range needed
 python -m unittest test_agent.Rules.test_every_rule_compiles             # a single test
 python local_range.py check [--rule bcdedit]                             # every rule against a capture in data/, plus a planted sample
-python build_rules.py                                                    # repack all_rules.yml into agent.py (needs PyYAML, dev only)
+python build_rules.py [--ours]                                           # repack the rules into agent.py (needs PyYAML, but not with --ours)
 python score_sets.py [set_01 ...]                                         # rules against the generated attacks and their answer keys
 python local_range.py run [--plant none]                                 # the whole agent.py against a capture, with a stand-in model
 python agent.py --check-rules --api $RANGE_API --token $TOKEN            # what each rule sees on a range: no actions, no model calls
@@ -59,10 +59,10 @@ The loop in `skeleton_agent.py` `main()`: `gather_evidence(client)` → if the e
 
 In the skeleton `gather_evidence` is an empty stub. In `agent.py` it runs `LeadEngine` over about 900 packed Sigma rules (`PACKED`, at the end of the file). Never edit `PACKED`. The sources are:
 
-- `our_rules.py`: 20 tuned SigmaHQ rules for the encryption phase and 24 of our own (`a00000..`) for the steps before it, as readable dicts; format at the top of the file. Not uploaded.
+- `our_rules.py`: 20 tuned SigmaHQ rules for the encryption phase and 25 of our own (`a00000..`) for the steps before it, as readable dicts; format at the top of the file. Not uploaded.
 - `all_rules.yml`: SigmaHQ rules. `build_rules.py` keeps those that can fire on this range; tune with `LOGGED`, `MAX_CHARS`, `KEEP` and `DISABLED` there.
 
-After changing either, run `build_rules.py`, then the tests. It refuses to write an `agent.py` over 130,000 bytes (our own target; the upload limit is 256 KB).
+After changing either, run `build_rules.py`, then the tests. It refuses to write an `agent.py` over 150,000 bytes (our own target; the upload limit is 256 KB).
 
 How the engine works:
 
@@ -71,6 +71,8 @@ How the engine works:
 - `needles` are strings of which any match must contain at least one; they rule out most rules before their tests run.
 - Each rule raises one lead per host, and rules firing on the same record share one lead. The returned list must stay unchanged until there is a new lead, because any change triggers a paid model call.
 - A lead's `contacted` lists outside addresses the same process used (`_note_contact`), so the model can find what to block.
+- The network log is read too (`_note_traffic`, `_judge_traffic`). A server contacting an outside address is a lead, because servers never did in the baseline. A workstation's new address is only shown beside leads that host already has (`unusual_addresses`): in the real capture 17 new addresses appear on the live day and nearly every workstation uses them, so new alone means nothing.
+- The real attacker's traffic was not in the firewall log, though the synthetic sets put it there. Don't build on that log.
 - Every rule in `our_rules.py` needs a malicious sample in `test_agent.py`. `SYSTEM` is the other lever. Each `decide` call is a new conversation: the model sees the evidence, each lead host's artifacts (`with_artifacts`), and what it did before (`Memory`, which also re-checks whether killed or removed things came back).
 - `run_tool` refuses to isolate the DC, and `shutdown_all` is not offered.
 

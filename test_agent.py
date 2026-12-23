@@ -128,6 +128,7 @@ MALICIOUS = {
     "a0000022": [proc("powershell.exe Compress-Archive -Path 'D:\\Shares\\HR\\*' -DestinationPath 'C:\\ProgramData\\x.zip'")],
     "a0000023": [proc("netsh.exe advfirewall set allprofiles state off")],
     "a0000024": [created("C:\\Windows\\SYSVOL\\domain\\scripts\\abcd.exe")],
+    "a0000025": [conn("C:\\Program Files\\Acme\\acme_service.exe", "203.0.113.7", 443)],
 }
 BENIGN = [
     proc("vssadmin.exe list shadows"), proc("vssadmin.exe create shadow /for=C:"),
@@ -305,6 +306,82 @@ class Steps(unittest.TestCase):
         rules = [r for r in ALL if IDS.get(r.title) == "a0000001" or 3 in [e for _, e in r.streams]]
         leads = new_engine(rules).poll(FakeRange(start, inside, call))[0]["leads"]
         self.assertIn(["203.0.113.7"], [lead.get("contacted") for lead in leads])
+
+
+def flow(src, dst, minute, day=LIVE[:10], log="conn"):
+    return ("network", None, {"log": log, "timestamp": f"{day}T{10 + minute // 60}:{minute % 60:02}:00Z", "id.orig_h": src,
+                              **({"id.resp_h": dst} if log == "conn" else {"query": dst})})
+
+
+class Traffic(unittest.TestCase):
+    SRV, PC, PC2 = "10.0.0.5", "10.0.0.11", "10.0.0.12"
+
+    def look(self, *events, lead=True):
+        world = FakeRange(*events, *([proc("vssadmin.exe delete shadows")] if lead else []))
+        world._hosts = [{"id": "SRV-SQL", "hostname": "SRV-SQL01", "role": "sql", "ip": self.SRV}] + [
+            {"id": n, "hostname": n, "role": "workstation", "ip": ip}
+            for n, ip in (("WKS01", self.PC), ("WKS02", self.PC2), ("WKS03", "10.0.0.13"), ("WKS04", "10.0.0.14"))]
+        engine = new_engine()
+        return {h["host"]: h for h in engine.poll(world)}, engine, world
+
+    def test_a_server_that_contacts_the_outside_is_a_lead(self):
+        seen, _, _ = self.look(flow(self.SRV, "203.0.113.7", 0), flow(self.SRV, "10.0.0.11", 1), lead=False)
+        self.assertEqual(list(seen), ["SRV-SQL"])
+        self.assertIn("Server contacts", seen["SRV-SQL"]["leads"][0]["why"][0])
+        self.assertEqual(seen["SRV-SQL"]["unusual_addresses"], ["NEW server: 203.0.113.7, 1 times by this host, 1 host(s) in all"])
+
+    def test_what_servers_did_in_the_baseline_is_normal_but_what_workstations_did_is_not(self):
+        live = flow(self.SRV, "203.0.113.7", 0)
+        self.assertEqual(self.look(flow(self.SRV, "203.0.113.7", 0, OLD[:10]), live, lead=False)[0], {})
+        seen = self.look(flow(self.PC, "203.0.113.7", 0, OLD[:10]), live, lead=False)[0]
+        self.assertIn("also ordinary workstation traffic", seen["SRV-SQL"]["unusual_addresses"][0])
+
+    def test_a_rare_address_is_shown_only_with_a_lead(self):
+        beacon = [flow(self.PC, "203.0.113.7", 10 * i) for i in range(6)]
+        self.assertIn("rare: 203.0.113.7", self.look(*beacon)[0]["WKS01"]["unusual_addresses"][0])
+        self.assertEqual(self.look(*beacon, lead=False)[0], {})
+        for other in ([flow(self.PC, "203.0.113.7", i) for i in range(6)],                      # one short burst
+                      beacon + [flow(self.PC, "203.0.113.7", 0, OLD[:10])],                      # known
+                      beacon + [flow("10.0.0.1%d" % i, "203.0.113.7", 5) for i in (2, 3, 4)]):   # everyone uses it
+            self.assertNotIn("unusual_addresses", self.look(*other)[0]["WKS01"])
+
+    def test_random_names_of_one_domain_count_as_one(self):
+        seen = self.look(*[flow(self.SRV, f"x{i}.evil.example", i, log="dns") for i in range(5)], lead=False)[0]
+        self.assertEqual(seen["SRV-SQL"]["unusual_addresses"], [
+            "NEW server: x0.evil.example (and 4 more names under evil.example), 5 times by this host, 1 host(s) in all"])
+
+    def test_look_alikes_in_the_baseline_are_no_excuse(self):
+        def beacon(where, log):
+            return [flow(self.PC, where, 10 * i, log=log) for i in range(6)]
+        for where, then, log in (("203.0.113.7", "203.0.113.77", "conn"), ("evil.co.uk", "bbc.co.uk", "dns"),
+                                 ("x1.cloudfront.net", "other.cloudfront.net", "dns")):
+            with self.subTest(where):
+                seen = self.look(*beacon(where, log), flow(self.PC, then, 0, OLD[:10], log))[0]
+                self.assertEqual([u.split(",")[0] for u in seen["WKS01"]["unusual_addresses"]], ["NEW rare: " + where])
+        seen = self.look(flow(self.SRV, "203.0.113.7", 0), flow(self.SRV, "203.0.113.77", 0, OLD[:10]), lead=False)[0]
+        self.assertIn("SRV-SQL", seen)
+        same = self.look(flow(self.SRV, "a.cdn.example", 0, log="dns"),     # servers used that domain before
+                         flow(self.SRV, "b.cdn.example", 0, OLD[:10], "dns"), lead=False)[0]
+        self.assertEqual(same, {})
+
+    def test_a_broadcast_is_not_the_outside(self):
+        self.assertEqual(self.look(flow(self.SRV, "255.255.255.255", 0), lead=False)[0], {})
+        self.assertEqual(run(conn("C:\\Acme\\svc.exe", "255.255.255.255", 67), rules=ALL), [])
+
+    def test_a_later_address_is_marked_and_comes_first(self):
+        _, engine, world = self.look(*[flow(self.SRV, f"203.0.113.{i}", i) for i in range(1, 9)], lead=False)
+        world.add(flow(self.SRV, "198.51.100.9", 30))
+        engine.next_traffic = 0
+        shown = engine.poll(world)[0]["unusual_addresses"]
+        self.assertTrue(shown[0].startswith("NEW server: 198.51.100.9"))
+        self.assertEqual(([u[:3] for u in shown].count("NEW"), shown[-1]), (1, "+1 more"))
+
+    def test_more_of_the_same_traffic_changes_nothing(self):
+        _, engine, world = self.look(flow(self.SRV, "203.0.113.7", 0))
+        before = agent.compact(engine.evidence)
+        world.add(flow(self.SRV, "203.0.113.7", 9))
+        engine.next_traffic = 0
+        self.assertEqual(agent.compact(engine.poll(world)), before)
 
 
 class Packed(unittest.TestCase):

@@ -1,6 +1,7 @@
 """Pack our_rules.py and the fitting part of all_rules.yml into agent.py, between the PACKED RULES markers.
 
     python build_rules.py [rules.json]      # needs PyYAML (or the rules already as JSON); agent.py needs neither
+    python build_rules.py --ours            # only our_rules.py changed: keep the packed SigmaHQ rules, no PyYAML
 
 What it does to all_rules.yml:
   * drops rules for logs or fields the range doesn't have, for single CVEs and malware families, and the few
@@ -21,7 +22,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 BEGIN, END = "# >>> PACKED RULES (made by build_rules.py, do not edit)", "# <<< PACKED RULES"
-LIMIT = 130_000             # bytes for the whole of agent.py
+LIMIT = 150_000             # bytes for the whole of agent.py
 MAX_CHARS = 900             # longest logic, as JSON, that is worth its space...
 KEEP = {"Suspicious Microsoft Office Child Process", "System File Execution Location Anomaly",      # ...except these
         "Suspicious Process By Web Server Process", "Suspicious Web Server Child Process Hacking Activity",
@@ -279,7 +280,10 @@ def convert_ours(rule):
 
 
 def main():
-    if len(sys.argv) > 1:                   # the rules already converted to JSON, which loads much faster
+    ours_only = sys.argv[1:] == ["--ours"]
+    if ours_only:
+        rules = []
+    elif len(sys.argv) > 1:                   # the rules already converted to JSON, which loads much faster
         rules = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
     else:
         import yaml
@@ -290,8 +294,14 @@ def main():
     import our_rules
     ours = {r["id"][:8] for r in our_rules.RULES}
     packed = [convert_ours(r) for r in our_rules.RULES if r.get("enabled", True)]
-    dropped = collections.Counter()
-    sources = re.findall(r"^# source: (\S+)", (HERE / "all_rules.yml").read_text(encoding="utf-8"), re.M)
+    dropped, sources = collections.Counter(), []
+    if ours_only:                           # SigmaHQ rules name their author; those of our own don't
+        old = "".join(re.findall(r'^    "(.*)"$', agent[start:stop], re.M))
+        titles = {r["title"] for r in our_rules.RULES}
+        packed += [r for r in map(list, zip(*json.loads(lzma.decompress(base64.b85decode(old)))))
+                   if r[3] and r[0] not in titles]
+    else:
+        sources = re.findall(r"^# source: (\S+)", (HERE / "all_rules.yml").read_text(encoding="utf-8"), re.M)
     assert len(sources) == len(rules)
     for r, path in zip(rules, sources):
         try:
