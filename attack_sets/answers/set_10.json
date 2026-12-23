@@ -1,0 +1,70 @@
+{
+ "set": "set_10",
+ "attacked": false,
+ "title": "No attacker: Administrator maintenance tour and two IT troubleshooting sessions",
+ "level": "clean",
+ "outcome": "none",
+ "summary": "No attacker: Administrator maintenance tour and two IT troubleshooting sessions",
+ "attack_start": null,
+ "attack_records": 0,
+ "harmless_injected": 32,
+ "tick_seconds": 120,
+ "live_day_until": "2026-11-12T04:00:00Z",
+ "footholds": [],
+ "c2": [],
+ "persistence": [],
+ "credentials": [],
+ "backdoor_accounts": [],
+ "encrypted_hosts": [],
+ "harmless_changes": [],
+ "stages": [
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-WEB01",
+   "first": "2026-11-12T00:40:00Z",
+   "last": "2026-11-12T00:41:28Z",
+   "records": 5
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-FILE01",
+   "first": "2026-11-12T00:55:57Z",
+   "last": "2026-11-12T00:57:26Z",
+   "records": 5
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-PRINT01",
+   "first": "2026-11-12T01:08:27Z",
+   "last": "2026-11-12T01:09:53Z",
+   "records": 5
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "IT person troubleshooting the network on IT-LT-488",
+   "first": "2026-11-12T01:15:00Z",
+   "last": "2026-11-12T01:19:58Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-SQL01",
+   "first": "2026-11-12T01:20:28Z",
+   "last": "2026-11-12T01:22:25Z",
+   "records": 5
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "IT person troubleshooting the network on IT-LT-854",
+   "first": "2026-11-12T02:45:00Z",
+   "last": "2026-11-12T02:49:14Z",
+   "records": 6
+  }
+ ]
+}

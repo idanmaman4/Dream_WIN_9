@@ -1,12 +1,14 @@
 {
-  "nodeCount": 0,
-  "edgeCount": 0,
-  "languages": [],
-  "totalCount": 0,
+  "nodeCount": 12,
+  "edgeCount": 39,
+  "languages": [
+    "python"
+  ],
+  "totalCount": 12,
   "readyCount": 0,
   "staleCount": 0,
-  "dirty": true,
+  "dirty": false,
   "syncing": false,
-  "syncedAt": null,
+  "syncedAt": "2026-12-23T12:12:01.565Z",
   "lastFile": "fetch_logs.py"
 }

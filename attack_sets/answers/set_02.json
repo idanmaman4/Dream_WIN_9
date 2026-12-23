@@ -1,0 +1,112 @@
+{
+ "set": "set_02",
+ "attacked": true,
+ "title": "Attacker gets in but stays stuck on one workstation",
+ "level": "hard",
+ "outcome": "stalled",
+ "summary": "The attacker gets in, looks around and never gets further. Little evidence, all on one computer.",
+ "attack_start": "2026-11-12T01:26:47Z",
+ "attack_records": 93,
+ "harmless_injected": 0,
+ "tick_seconds": 120,
+ "live_day_until": "2026-11-12T04:00:00Z",
+ "footholds": [
+  {
+   "host": "WKS10",
+   "hostname": "QA-WS-663",
+   "user": "CORP\\jdoe3",
+   "process": "C:\\ProgramData\\Adobe\\ARM\\AdobeARMSvc.exe",
+   "pid": 24373,
+   "time": "2026-11-12T01:27:51Z"
+  }
+ ],
+ "c2": [
+  {
+   "value": "prodapi.co",
+   "kind": "domain",
+   "from_host": "WKS10",
+   "style": "web",
+   "since": "2026-11-12T01:27:51Z"
+  },
+  {
+   "value": "203.0.113.200",
+   "kind": "ip",
+   "from_host": "WKS10",
+   "style": "web",
+   "since": "2026-11-12T01:27:51Z"
+  }
+ ],
+ "persistence": [
+  {
+   "host": "WKS10",
+   "hostname": "QA-WS-663",
+   "artifact_id": "art-5847",
+   "type": "run_key",
+   "name": "AdobeARMSvc",
+   "command": "C:\\ProgramData\\Adobe\\ARM\\AdobeARMSvc.exe",
+   "time": "2026-11-12T01:56:03Z"
+  }
+ ],
+ "credentials": [],
+ "backdoor_accounts": [],
+ "encrypted_hosts": [],
+ "harmless_changes": [],
+ "stages": [
+  {
+   "stage": "initial access",
+   "technique": "T1189",
+   "what": "Fake update downloaded in Chrome and run by CORP\\jdoe3",
+   "first": "2026-11-12T01:26:47Z",
+   "last": "2026-11-12T01:27:38Z",
+   "records": 2
+  },
+  {
+   "stage": "execution",
+   "technique": "T1059.007",
+   "what": "The script pulls and starts the implant",
+   "first": "2026-11-12T01:27:42Z",
+   "last": "2026-11-12T01:27:51Z",
+   "records": 7
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from QA-WS-663 (web)",
+   "first": "2026-11-12T01:28:13Z",
+   "last": "2026-11-12T03:51:36Z",
+   "records": 76
+  },
+  {
+   "stage": "discovery",
+   "technique": "T1087/T1018/T1482",
+   "what": "Reconnaissance commands on QA-WS-663",
+   "first": "2026-11-12T01:41:12Z",
+   "last": "2026-11-12T01:42:28Z",
+   "records": 3
+  },
+  {
+   "stage": "persistence",
+   "technique": "T1547.001",
+   "what": "Run key AdobeARMSvc on QA-WS-663",
+   "first": "2026-11-12T01:56:03Z",
+   "last": "2026-11-12T01:56:03Z",
+   "records": 1
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1021.002",
+   "what": "Attempt on SRV-FILE01 that did not work",
+   "first": "2026-11-12T02:07:34Z",
+   "last": "2026-11-12T02:07:34Z",
+   "records": 2
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1021.002",
+   "what": "Attempt on SRV-SQL01 that did not work",
+   "first": "2026-11-12T02:23:32Z",
+   "last": "2026-11-12T02:23:32Z",
+   "records": 2
+  }
+ ]
+}

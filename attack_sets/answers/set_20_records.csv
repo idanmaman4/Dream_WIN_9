@@ -1,0 +1,480 @@
+﻿_id,file,timestamp,attacker,stage,technique,what
+487093,sysmon,2026-11-12T00:43:19Z,1,initial access,T1189,Fake update downloaded in Chrome and run by CORP\tchen3
+487130,sysmon,2026-11-12T00:44:12Z,1,initial access,T1189,Fake update downloaded in Chrome and run by CORP\tchen3
+487155,sysmon,2026-11-12T00:44:14Z,1,execution,T1059.007,The script pulls and starts the implant
+487156,network,2026-11-12T00:44:14Z,1,execution,T1059.007,The script pulls and starts the implant
+487157,sysmon,2026-11-12T00:44:15Z,1,execution,T1059.007,The script pulls and starts the implant
+487158,network,2026-11-12T00:44:15Z,1,execution,T1059.007,The script pulls and starts the implant
+487159,firewall,2026-11-12T00:44:15Z,1,execution,T1059.007,The script pulls and starts the implant
+487160,sysmon,2026-11-12T00:44:22Z,1,execution,T1059.007,The script pulls and starts the implant
+487161,sysmon,2026-11-12T00:44:25Z,1,execution,T1059.007,The script pulls and starts the implant
+487305,sysmon,2026-11-12T00:44:56Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+487306,network,2026-11-12T00:44:56Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+487307,network,2026-11-12T00:44:56Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+487308,firewall,2026-11-12T00:44:56Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+487593,sysmon,2026-11-12T00:48:25Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on SALES-LT-718
+487594,sysmon,2026-11-12T00:48:50Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on SALES-LT-718
+487595,sysmon,2026-11-12T00:49:01Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on SALES-LT-718
+487596,eventlog,2026-11-12T00:49:02Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on SALES-LT-718
+487597,sysmon,2026-11-12T00:49:32Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on SALES-LT-718
+487722,sysmon,2026-11-12T00:50:02Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on SALES-LT-718
+487800,sysmon,2026-11-12T00:50:25Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+487801,network,2026-11-12T00:50:25Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+487802,network,2026-11-12T00:50:25Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+487803,firewall,2026-11-12T00:50:25Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+488544,sysmon,2026-11-12T00:56:36Z,1,persistence,T1547.001,Run key SecurityHealthTray on SALES-LT-718
+488674,sysmon,2026-11-12T00:59:12Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+488675,network,2026-11-12T00:59:12Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+488676,network,2026-11-12T00:59:12Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+488677,firewall,2026-11-12T00:59:12Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+489437,sysmon,2026-11-12T01:06:42Z,1,credential access,T1003.001,"Passwords taken from SALES-LT-718: CORP\tchen3, CORP\svc_helpdesk"
+489438,sysmon,2026-11-12T01:06:43Z,1,credential access,T1003.001,"Passwords taken from SALES-LT-718: CORP\tchen3, CORP\svc_helpdesk"
+489439,sysmon,2026-11-12T01:06:46Z,1,credential access,T1003.001,"Passwords taken from SALES-LT-718: CORP\tchen3, CORP\svc_helpdesk"
+489593,sysmon,2026-11-12T01:08:43Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+489594,network,2026-11-12T01:08:43Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+489595,network,2026-11-12T01:08:43Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+489596,firewall,2026-11-12T01:08:43Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+490437,sysmon,2026-11-12T01:17:47Z,1,lateral movement,T1047,SALES-LT-718 to LEGAL-WS-510 as CORP\svc_helpdesk (wmi)
+490438,network,2026-11-12T01:17:47Z,1,lateral movement,T1047,SALES-LT-718 to LEGAL-WS-510 as CORP\svc_helpdesk (wmi)
+490439,eventlog,2026-11-12T01:17:48Z,1,lateral movement,T1047,SALES-LT-718 to LEGAL-WS-510 as CORP\svc_helpdesk (wmi)
+490440,sysmon,2026-11-12T01:17:49Z,1,lateral movement,T1047,SALES-LT-718 to LEGAL-WS-510 as CORP\svc_helpdesk (wmi)
+490680,sysmon,2026-11-12T01:18:10Z,1,lateral movement,T1047,SALES-LT-718 to LEGAL-WS-510 as CORP\svc_helpdesk (wmi)
+490681,network,2026-11-12T01:18:11Z,1,lateral movement,T1047,SALES-LT-718 to LEGAL-WS-510 as CORP\svc_helpdesk (wmi)
+490682,sysmon,2026-11-12T01:18:11Z,1,lateral movement,T1047,SALES-LT-718 to LEGAL-WS-510 as CORP\svc_helpdesk (wmi)
+490774,sysmon,2026-11-12T01:18:31Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+490775,network,2026-11-12T01:18:31Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+490776,network,2026-11-12T01:18:31Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+490777,firewall,2026-11-12T01:18:31Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+490836,sysmon,2026-11-12T01:19:01Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+490837,network,2026-11-12T01:19:01Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+490838,network,2026-11-12T01:19:01Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+490839,firewall,2026-11-12T01:19:01Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+491417,sysmon,2026-11-12T01:24:30Z,1,credential access,T1003.001,Passwords taken from LEGAL-WS-510: CORP\Administrator
+491580,sysmon,2026-11-12T01:27:41Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+491581,network,2026-11-12T01:27:41Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+491582,network,2026-11-12T01:27:41Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+491583,firewall,2026-11-12T01:27:41Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+491842,sysmon,2026-11-12T01:29:41Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+491843,network,2026-11-12T01:29:41Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+491844,network,2026-11-12T01:29:41Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+491845,firewall,2026-11-12T01:29:41Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+491947,sysmon,2026-11-12T01:30:31Z,1,lateral movement,T1053.005/T1021.002,LEGAL-WS-510 to SRV-PRINT01 as CORP\Administrator (task)
+491948,network,2026-11-12T01:30:31Z,1,lateral movement,T1053.005/T1021.002,LEGAL-WS-510 to SRV-PRINT01 as CORP\Administrator (task)
+491949,eventlog,2026-11-12T01:30:32Z,1,lateral movement,T1053.005/T1021.002,LEGAL-WS-510 to SRV-PRINT01 as CORP\Administrator (task)
+491950,eventlog,2026-11-12T01:30:32Z,1,lateral movement,T1053.005/T1021.002,LEGAL-WS-510 to SRV-PRINT01 as CORP\Administrator (task)
+491951,sysmon,2026-11-12T01:30:34Z,1,lateral movement,T1053.005/T1021.002,LEGAL-WS-510 to SRV-PRINT01 as CORP\Administrator (task)
+491952,sysmon,2026-11-12T01:30:56Z,1,lateral movement,T1053.005/T1021.002,LEGAL-WS-510 to SRV-PRINT01 as CORP\Administrator (task)
+491953,eventlog,2026-11-12T01:30:58Z,1,lateral movement,T1053.005/T1021.002,LEGAL-WS-510 to SRV-PRINT01 as CORP\Administrator (task)
+491954,sysmon,2026-11-12T01:30:59Z,1,lateral movement,T1053.005/T1021.002,LEGAL-WS-510 to SRV-PRINT01 as CORP\Administrator (task)
+492178,sysmon,2026-11-12T01:31:45Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+492179,network,2026-11-12T01:31:45Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+492180,network,2026-11-12T01:31:45Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+492181,firewall,2026-11-12T01:31:45Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+492415,sysmon,2026-11-12T01:34:51Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+492416,network,2026-11-12T01:34:51Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+492417,network,2026-11-12T01:34:51Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+492418,firewall,2026-11-12T01:34:51Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+492500,sysmon,2026-11-12T01:35:26Z,1,defense evasion,T1562.001/T1070.001,Protection weakened on SRV-PRINT01
+492501,sysmon,2026-11-12T01:35:46Z,1,defense evasion,T1562.001/T1070.001,Protection weakened on SRV-PRINT01
+492525,sysmon,2026-11-12T01:35:35Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+492526,network,2026-11-12T01:35:35Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+492527,network,2026-11-12T01:35:35Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+492528,firewall,2026-11-12T01:35:35Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+492984,sysmon,2026-11-12T01:39:16Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+492985,network,2026-11-12T01:39:16Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+492986,network,2026-11-12T01:39:16Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+492987,firewall,2026-11-12T01:39:16Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+493168,sysmon,2026-11-12T01:41:47Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+493169,network,2026-11-12T01:41:47Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+493170,network,2026-11-12T01:41:47Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+493171,firewall,2026-11-12T01:41:47Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+493241,network,2026-11-12T01:43:19Z,1,impact,T1486,Files encrypted on QA-WS-961
+493242,eventlog,2026-11-12T01:43:19Z,1,impact,T1486,Files encrypted on QA-WS-961
+493243,eventlog,2026-11-12T01:43:19Z,1,impact,T1486,Files encrypted on QA-WS-961
+493244,sysmon,2026-11-12T01:43:19Z,1,impact,T1486,Files encrypted on QA-WS-961
+493245,sysmon,2026-11-12T01:43:21Z,1,impact,T1486,Files encrypted on QA-WS-961
+493246,sysmon,2026-11-12T01:43:22Z,1,impact,T1486,Files encrypted on QA-WS-961
+493247,sysmon,2026-11-12T01:43:24Z,1,impact,T1486,Files encrypted on QA-WS-961
+493248,sysmon,2026-11-12T01:43:27Z,1,impact,T1486,Files encrypted on QA-WS-961
+493249,sysmon,2026-11-12T01:43:29Z,1,impact,T1486,Files encrypted on QA-WS-961
+493250,sysmon,2026-11-12T01:43:29Z,1,impact,T1486,Files encrypted on QA-WS-961
+493251,sysmon,2026-11-12T01:43:31Z,1,impact,T1486,Files encrypted on QA-WS-961
+493252,sysmon,2026-11-12T01:43:31Z,1,impact,T1486,Files encrypted on QA-WS-961
+493426,network,2026-11-12T01:43:58Z,1,impact,T1486,Files encrypted on SUP-LT-726
+493427,eventlog,2026-11-12T01:43:58Z,1,impact,T1486,Files encrypted on SUP-LT-726
+493428,eventlog,2026-11-12T01:43:58Z,1,impact,T1486,Files encrypted on SUP-LT-726
+493429,sysmon,2026-11-12T01:43:58Z,1,impact,T1486,Files encrypted on SUP-LT-726
+493430,sysmon,2026-11-12T01:43:59Z,1,impact,T1486,Files encrypted on SUP-LT-726
+493469,sysmon,2026-11-12T01:44:03Z,1,impact,T1486,Files encrypted on SUP-LT-726
+493470,sysmon,2026-11-12T01:44:04Z,1,impact,T1486,Files encrypted on SUP-LT-726
+493471,sysmon,2026-11-12T01:44:05Z,1,impact,T1486,Files encrypted on SUP-LT-726
+493472,sysmon,2026-11-12T01:44:05Z,1,impact,T1486,Files encrypted on SUP-LT-726
+493494,network,2026-11-12T01:44:11Z,1,impact,T1486,Files encrypted on SUP-LT-564
+493495,eventlog,2026-11-12T01:44:11Z,1,impact,T1486,Files encrypted on SUP-LT-564
+493496,eventlog,2026-11-12T01:44:11Z,1,impact,T1486,Files encrypted on SUP-LT-564
+493497,sysmon,2026-11-12T01:44:11Z,1,impact,T1486,Files encrypted on SUP-LT-564
+493498,sysmon,2026-11-12T01:44:16Z,1,impact,T1486,Files encrypted on SUP-LT-564
+493499,sysmon,2026-11-12T01:44:19Z,1,impact,T1486,Files encrypted on SUP-LT-564
+493500,sysmon,2026-11-12T01:44:21Z,1,impact,T1486,Files encrypted on SUP-LT-564
+493501,sysmon,2026-11-12T01:44:23Z,1,impact,T1486,Files encrypted on SUP-LT-564
+493502,sysmon,2026-11-12T01:44:23Z,1,impact,T1486,Files encrypted on SUP-LT-564
+493647,sysmon,2026-11-12T01:45:13Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+493648,network,2026-11-12T01:45:13Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+493649,network,2026-11-12T01:45:13Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+493650,firewall,2026-11-12T01:45:13Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+493748,network,2026-11-12T01:46:37Z,1,impact,T1486,Files encrypted on SRV-SQL01
+493749,eventlog,2026-11-12T01:46:37Z,1,impact,T1486,Files encrypted on SRV-SQL01
+493750,eventlog,2026-11-12T01:46:37Z,1,impact,T1486,Files encrypted on SRV-SQL01
+493751,sysmon,2026-11-12T01:46:37Z,1,impact,T1486,Files encrypted on SRV-SQL01
+493752,sysmon,2026-11-12T01:46:40Z,1,impact,T1486,Files encrypted on SRV-SQL01
+493753,sysmon,2026-11-12T01:46:42Z,1,impact,T1486,Files encrypted on SRV-SQL01
+493754,sysmon,2026-11-12T01:46:44Z,1,impact,T1486,Files encrypted on SRV-SQL01
+493755,sysmon,2026-11-12T01:46:48Z,1,impact,T1486,Files encrypted on SRV-SQL01
+493756,sysmon,2026-11-12T01:46:49Z,1,impact,T1486,Files encrypted on SRV-SQL01
+493757,sysmon,2026-11-12T01:46:49Z,1,impact,T1486,Files encrypted on SRV-SQL01
+493758,sysmon,2026-11-12T01:46:49Z,1,impact,T1486,Files encrypted on SRV-SQL01
+493862,network,2026-11-12T01:47:09Z,1,impact,T1486,Files encrypted on IT-LT-141
+493863,eventlog,2026-11-12T01:47:09Z,1,impact,T1486,Files encrypted on IT-LT-141
+493864,eventlog,2026-11-12T01:47:09Z,1,impact,T1486,Files encrypted on IT-LT-141
+493865,sysmon,2026-11-12T01:47:09Z,1,impact,T1486,Files encrypted on IT-LT-141
+493866,sysmon,2026-11-12T01:47:11Z,1,impact,T1486,Files encrypted on IT-LT-141
+493867,sysmon,2026-11-12T01:47:15Z,1,impact,T1486,Files encrypted on IT-LT-141
+493868,sysmon,2026-11-12T01:47:15Z,1,impact,T1486,Files encrypted on IT-LT-141
+493869,sysmon,2026-11-12T01:47:17Z,1,impact,T1486,Files encrypted on IT-LT-141
+493870,sysmon,2026-11-12T01:47:20Z,1,impact,T1486,Files encrypted on IT-LT-141
+493871,sysmon,2026-11-12T01:47:20Z,1,impact,T1486,Files encrypted on IT-LT-141
+493891,sysmon,2026-11-12T01:47:55Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+493892,network,2026-11-12T01:47:55Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+493893,network,2026-11-12T01:47:55Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+493894,firewall,2026-11-12T01:47:55Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+494044,sysmon,2026-11-12T01:48:22Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+494045,network,2026-11-12T01:48:22Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+494046,network,2026-11-12T01:48:22Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+494047,firewall,2026-11-12T01:48:22Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+494058,network,2026-11-12T01:49:29Z,1,impact,T1486,Files encrypted on LEGAL-WS-510
+494059,eventlog,2026-11-12T01:49:29Z,1,impact,T1486,Files encrypted on LEGAL-WS-510
+494060,eventlog,2026-11-12T01:49:29Z,1,impact,T1486,Files encrypted on LEGAL-WS-510
+494061,sysmon,2026-11-12T01:49:29Z,1,impact,T1486,Files encrypted on LEGAL-WS-510
+494062,sysmon,2026-11-12T01:49:32Z,1,impact,T1486,Files encrypted on LEGAL-WS-510
+494063,sysmon,2026-11-12T01:49:33Z,1,impact,T1486,Files encrypted on LEGAL-WS-510
+494064,sysmon,2026-11-12T01:49:34Z,1,impact,T1486,Files encrypted on LEGAL-WS-510
+494065,sysmon,2026-11-12T01:49:35Z,1,impact,T1486,Files encrypted on LEGAL-WS-510
+494066,sysmon,2026-11-12T01:49:38Z,1,impact,T1486,Files encrypted on LEGAL-WS-510
+494067,sysmon,2026-11-12T01:49:40Z,1,impact,T1486,Files encrypted on LEGAL-WS-510
+494068,sysmon,2026-11-12T01:49:41Z,1,impact,T1486,Files encrypted on LEGAL-WS-510
+494069,sysmon,2026-11-12T01:49:41Z,1,impact,T1486,Files encrypted on LEGAL-WS-510
+494157,network,2026-11-12T01:49:52Z,1,impact,T1486,Files encrypted on LEGAL-WS-996
+494158,eventlog,2026-11-12T01:49:52Z,1,impact,T1486,Files encrypted on LEGAL-WS-996
+494159,eventlog,2026-11-12T01:49:52Z,1,impact,T1486,Files encrypted on LEGAL-WS-996
+494160,sysmon,2026-11-12T01:49:52Z,1,impact,T1486,Files encrypted on LEGAL-WS-996
+494161,sysmon,2026-11-12T01:49:55Z,1,impact,T1486,Files encrypted on LEGAL-WS-996
+494162,sysmon,2026-11-12T01:49:57Z,1,impact,T1486,Files encrypted on LEGAL-WS-996
+494279,sysmon,2026-11-12T01:50:01Z,1,impact,T1486,Files encrypted on LEGAL-WS-996
+494280,sysmon,2026-11-12T01:50:04Z,1,impact,T1486,Files encrypted on LEGAL-WS-996
+494281,sysmon,2026-11-12T01:50:05Z,1,impact,T1486,Files encrypted on LEGAL-WS-996
+494282,sysmon,2026-11-12T01:50:05Z,1,impact,T1486,Files encrypted on LEGAL-WS-996
+494293,network,2026-11-12T01:50:28Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+494294,eventlog,2026-11-12T01:50:28Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+494295,eventlog,2026-11-12T01:50:28Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+494296,sysmon,2026-11-12T01:50:28Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+494297,sysmon,2026-11-12T01:50:31Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+494298,sysmon,2026-11-12T01:50:33Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+494299,sysmon,2026-11-12T01:50:35Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+494300,sysmon,2026-11-12T01:50:36Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+494301,sysmon,2026-11-12T01:50:37Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+494302,sysmon,2026-11-12T01:50:37Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+494375,network,2026-11-12T01:52:38Z,1,impact,T1486,Files encrypted on SRV-WEB01
+494376,eventlog,2026-11-12T01:52:38Z,1,impact,T1486,Files encrypted on SRV-WEB01
+494377,eventlog,2026-11-12T01:52:38Z,1,impact,T1486,Files encrypted on SRV-WEB01
+494378,sysmon,2026-11-12T01:52:38Z,1,impact,T1486,Files encrypted on SRV-WEB01
+494379,sysmon,2026-11-12T01:52:39Z,1,impact,T1486,Files encrypted on SRV-WEB01
+494380,sysmon,2026-11-12T01:52:41Z,1,impact,T1486,Files encrypted on SRV-WEB01
+494381,sysmon,2026-11-12T01:52:42Z,1,impact,T1486,Files encrypted on SRV-WEB01
+494382,sysmon,2026-11-12T01:52:43Z,1,impact,T1486,Files encrypted on SRV-WEB01
+494383,sysmon,2026-11-12T01:52:45Z,1,impact,T1486,Files encrypted on SRV-WEB01
+494384,sysmon,2026-11-12T01:52:45Z,1,impact,T1486,Files encrypted on SRV-WEB01
+494513,sysmon,2026-11-12T01:52:46Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+494514,network,2026-11-12T01:52:46Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+494515,network,2026-11-12T01:52:46Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+494516,firewall,2026-11-12T01:52:46Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+494518,network,2026-11-12T01:52:58Z,1,impact,T1486,Files encrypted on MKT-PC-134
+494519,eventlog,2026-11-12T01:52:58Z,1,impact,T1486,Files encrypted on MKT-PC-134
+494520,eventlog,2026-11-12T01:52:58Z,1,impact,T1486,Files encrypted on MKT-PC-134
+494521,sysmon,2026-11-12T01:52:58Z,1,impact,T1486,Files encrypted on MKT-PC-134
+494522,sysmon,2026-11-12T01:53:01Z,1,impact,T1486,Files encrypted on MKT-PC-134
+494523,sysmon,2026-11-12T01:53:04Z,1,impact,T1486,Files encrypted on MKT-PC-134
+494524,sysmon,2026-11-12T01:53:08Z,1,impact,T1486,Files encrypted on MKT-PC-134
+494525,sysmon,2026-11-12T01:53:09Z,1,impact,T1486,Files encrypted on MKT-PC-134
+494526,sysmon,2026-11-12T01:53:10Z,1,impact,T1486,Files encrypted on MKT-PC-134
+494527,sysmon,2026-11-12T01:53:13Z,1,impact,T1486,Files encrypted on MKT-PC-134
+494528,sysmon,2026-11-12T01:53:14Z,1,impact,T1486,Files encrypted on MKT-PC-134
+494529,sysmon,2026-11-12T01:53:14Z,1,impact,T1486,Files encrypted on MKT-PC-134
+494626,sysmon,2026-11-12T01:54:23Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+494627,network,2026-11-12T01:54:23Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+494628,network,2026-11-12T01:54:23Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+494629,firewall,2026-11-12T01:54:23Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+494730,sysmon,2026-11-12T01:55:35Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+494731,network,2026-11-12T01:55:35Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+494732,network,2026-11-12T01:55:35Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+494733,firewall,2026-11-12T01:55:35Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+494828,network,2026-11-12T01:55:08Z,1,impact,T1486,Files encrypted on EXEC-PC-686
+494829,eventlog,2026-11-12T01:55:08Z,1,impact,T1486,Files encrypted on EXEC-PC-686
+494830,eventlog,2026-11-12T01:55:08Z,1,impact,T1486,Files encrypted on EXEC-PC-686
+494831,sysmon,2026-11-12T01:55:08Z,1,impact,T1486,Files encrypted on EXEC-PC-686
+494832,sysmon,2026-11-12T01:55:08Z,1,impact,T1486,Files encrypted on EXEC-PC-686
+494833,sysmon,2026-11-12T01:55:10Z,1,impact,T1486,Files encrypted on EXEC-PC-686
+494834,sysmon,2026-11-12T01:55:10Z,1,impact,T1486,Files encrypted on EXEC-PC-686
+494835,sysmon,2026-11-12T01:55:12Z,1,impact,T1486,Files encrypted on EXEC-PC-686
+494836,sysmon,2026-11-12T01:55:14Z,1,impact,T1486,Files encrypted on EXEC-PC-686
+494837,sysmon,2026-11-12T01:55:18Z,1,impact,T1486,Files encrypted on EXEC-PC-686
+494838,sysmon,2026-11-12T01:55:21Z,1,impact,T1486,Files encrypted on EXEC-PC-686
+494839,sysmon,2026-11-12T01:55:21Z,1,impact,T1486,Files encrypted on EXEC-PC-686
+494874,network,2026-11-12T01:57:32Z,1,impact,T1486,Files encrypted on SRV-FILE01
+494875,eventlog,2026-11-12T01:57:32Z,1,impact,T1486,Files encrypted on SRV-FILE01
+494876,eventlog,2026-11-12T01:57:32Z,1,impact,T1486,Files encrypted on SRV-FILE01
+494877,sysmon,2026-11-12T01:57:32Z,1,impact,T1486,Files encrypted on SRV-FILE01
+494878,sysmon,2026-11-12T01:57:34Z,1,impact,T1486,Files encrypted on SRV-FILE01
+494879,sysmon,2026-11-12T01:57:38Z,1,impact,T1486,Files encrypted on SRV-FILE01
+494880,sysmon,2026-11-12T01:57:39Z,1,impact,T1486,Files encrypted on SRV-FILE01
+494881,sysmon,2026-11-12T01:57:42Z,1,impact,T1486,Files encrypted on SRV-FILE01
+494882,sysmon,2026-11-12T01:57:45Z,1,impact,T1486,Files encrypted on SRV-FILE01
+494883,sysmon,2026-11-12T01:57:45Z,1,impact,T1486,Files encrypted on SRV-FILE01
+494920,network,2026-11-12T01:57:52Z,1,impact,T1486,Files encrypted on EXEC-PC-344
+494921,eventlog,2026-11-12T01:57:52Z,1,impact,T1486,Files encrypted on EXEC-PC-344
+494922,eventlog,2026-11-12T01:57:52Z,1,impact,T1486,Files encrypted on EXEC-PC-344
+494923,sysmon,2026-11-12T01:57:52Z,1,impact,T1486,Files encrypted on EXEC-PC-344
+494924,sysmon,2026-11-12T01:57:53Z,1,impact,T1486,Files encrypted on EXEC-PC-344
+494925,sysmon,2026-11-12T01:57:56Z,1,impact,T1486,Files encrypted on EXEC-PC-344
+494926,sysmon,2026-11-12T01:57:57Z,1,impact,T1486,Files encrypted on EXEC-PC-344
+494927,sysmon,2026-11-12T01:57:57Z,1,impact,T1486,Files encrypted on EXEC-PC-344
+495090,sysmon,2026-11-12T01:58:00Z,1,impact,T1486,Files encrypted on EXEC-PC-344
+495091,sysmon,2026-11-12T01:58:00Z,1,impact,T1486,Files encrypted on EXEC-PC-344
+495117,network,2026-11-12T01:58:05Z,1,impact,T1486,Files encrypted on FIN-LT-168
+495118,eventlog,2026-11-12T01:58:05Z,1,impact,T1486,Files encrypted on FIN-LT-168
+495119,eventlog,2026-11-12T01:58:05Z,1,impact,T1486,Files encrypted on FIN-LT-168
+495120,sysmon,2026-11-12T01:58:05Z,1,impact,T1486,Files encrypted on FIN-LT-168
+495121,sysmon,2026-11-12T01:58:10Z,1,impact,T1486,Files encrypted on FIN-LT-168
+495122,sysmon,2026-11-12T01:58:14Z,1,impact,T1486,Files encrypted on FIN-LT-168
+495123,sysmon,2026-11-12T01:58:15Z,1,impact,T1486,Files encrypted on FIN-LT-168
+495124,sysmon,2026-11-12T01:58:18Z,1,impact,T1486,Files encrypted on FIN-LT-168
+495125,sysmon,2026-11-12T01:58:21Z,1,impact,T1486,Files encrypted on FIN-LT-168
+495126,sysmon,2026-11-12T01:58:21Z,1,impact,T1486,Files encrypted on FIN-LT-168
+495372,network,2026-11-12T02:01:34Z,1,impact,T1486,Files encrypted on OPS-WS-567
+495373,eventlog,2026-11-12T02:01:34Z,1,impact,T1486,Files encrypted on OPS-WS-567
+495374,eventlog,2026-11-12T02:01:34Z,1,impact,T1486,Files encrypted on OPS-WS-567
+495375,sysmon,2026-11-12T02:01:34Z,1,impact,T1486,Files encrypted on OPS-WS-567
+495376,sysmon,2026-11-12T02:01:38Z,1,impact,T1486,Files encrypted on OPS-WS-567
+495377,sysmon,2026-11-12T02:01:40Z,1,impact,T1486,Files encrypted on OPS-WS-567
+495378,sysmon,2026-11-12T02:01:41Z,1,impact,T1486,Files encrypted on OPS-WS-567
+495379,sysmon,2026-11-12T02:01:44Z,1,impact,T1486,Files encrypted on OPS-WS-567
+495380,sysmon,2026-11-12T02:01:44Z,1,impact,T1486,Files encrypted on OPS-WS-567
+495571,network,2026-11-12T02:02:02Z,1,impact,T1486,Files encrypted on DEV-PC-988
+495572,eventlog,2026-11-12T02:02:02Z,1,impact,T1486,Files encrypted on DEV-PC-988
+495573,eventlog,2026-11-12T02:02:02Z,1,impact,T1486,Files encrypted on DEV-PC-988
+495574,sysmon,2026-11-12T02:02:02Z,1,impact,T1486,Files encrypted on DEV-PC-988
+495575,sysmon,2026-11-12T02:02:04Z,1,impact,T1486,Files encrypted on DEV-PC-988
+495576,sysmon,2026-11-12T02:02:04Z,1,impact,T1486,Files encrypted on DEV-PC-988
+495577,sysmon,2026-11-12T02:02:07Z,1,impact,T1486,Files encrypted on DEV-PC-988
+495578,sysmon,2026-11-12T02:02:10Z,1,impact,T1486,Files encrypted on DEV-PC-988
+495579,sysmon,2026-11-12T02:02:10Z,1,impact,T1486,Files encrypted on DEV-PC-988
+495738,network,2026-11-12T02:02:21Z,1,impact,T1486,Files encrypted on DEV-PC-51
+495739,eventlog,2026-11-12T02:02:21Z,1,impact,T1486,Files encrypted on DEV-PC-51
+495740,eventlog,2026-11-12T02:02:21Z,1,impact,T1486,Files encrypted on DEV-PC-51
+495741,sysmon,2026-11-12T02:02:21Z,1,impact,T1486,Files encrypted on DEV-PC-51
+495742,sysmon,2026-11-12T02:02:26Z,1,impact,T1486,Files encrypted on DEV-PC-51
+495743,sysmon,2026-11-12T02:02:27Z,1,impact,T1486,Files encrypted on DEV-PC-51
+495744,sysmon,2026-11-12T02:02:30Z,1,impact,T1486,Files encrypted on DEV-PC-51
+495745,sysmon,2026-11-12T02:02:30Z,1,impact,T1486,Files encrypted on DEV-PC-51
+495746,sysmon,2026-11-12T02:02:31Z,1,impact,T1486,Files encrypted on DEV-PC-51
+495747,sysmon,2026-11-12T02:02:31Z,1,impact,T1486,Files encrypted on DEV-PC-51
+495793,network,2026-11-12T02:04:37Z,1,impact,T1486,Files encrypted on MKT-PC-385
+495794,eventlog,2026-11-12T02:04:37Z,1,impact,T1486,Files encrypted on MKT-PC-385
+495795,eventlog,2026-11-12T02:04:37Z,1,impact,T1486,Files encrypted on MKT-PC-385
+495796,sysmon,2026-11-12T02:04:37Z,1,impact,T1486,Files encrypted on MKT-PC-385
+495797,sysmon,2026-11-12T02:04:42Z,1,impact,T1486,Files encrypted on MKT-PC-385
+495798,sysmon,2026-11-12T02:04:43Z,1,impact,T1486,Files encrypted on MKT-PC-385
+495799,sysmon,2026-11-12T02:04:46Z,1,impact,T1486,Files encrypted on MKT-PC-385
+495800,sysmon,2026-11-12T02:04:49Z,1,impact,T1486,Files encrypted on MKT-PC-385
+495801,sysmon,2026-11-12T02:04:50Z,1,impact,T1486,Files encrypted on MKT-PC-385
+495802,sysmon,2026-11-12T02:04:51Z,1,impact,T1486,Files encrypted on MKT-PC-385
+495803,sysmon,2026-11-12T02:04:51Z,1,impact,T1486,Files encrypted on MKT-PC-385
+495830,sysmon,2026-11-12T02:04:40Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+495831,network,2026-11-12T02:04:40Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+495832,network,2026-11-12T02:04:40Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+495833,firewall,2026-11-12T02:04:40Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+495897,sysmon,2026-11-12T02:04:50Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+495898,network,2026-11-12T02:04:50Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+495899,network,2026-11-12T02:04:50Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+495900,firewall,2026-11-12T02:04:50Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+495953,sysmon,2026-11-12T02:05:18Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+495954,network,2026-11-12T02:05:18Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+495955,network,2026-11-12T02:05:18Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+495956,firewall,2026-11-12T02:05:18Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+496399,sysmon,2026-11-12T02:11:07Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+496400,network,2026-11-12T02:11:07Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+496401,network,2026-11-12T02:11:07Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+496402,firewall,2026-11-12T02:11:07Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+496801,sysmon,2026-11-12T02:14:21Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+496802,network,2026-11-12T02:14:21Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+496803,network,2026-11-12T02:14:21Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+496804,firewall,2026-11-12T02:14:21Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+496944,sysmon,2026-11-12T02:15:52Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+496945,network,2026-11-12T02:15:52Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+496946,network,2026-11-12T02:15:52Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+496947,firewall,2026-11-12T02:15:52Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+496970,sysmon,2026-11-12T02:17:48Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+496971,network,2026-11-12T02:17:48Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+496972,network,2026-11-12T02:17:48Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+496973,firewall,2026-11-12T02:17:48Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+497233,sysmon,2026-11-12T02:19:56Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+497234,network,2026-11-12T02:19:56Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+497235,network,2026-11-12T02:19:56Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+497236,firewall,2026-11-12T02:19:56Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+497659,sysmon,2026-11-12T02:23:32Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+497660,network,2026-11-12T02:23:32Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+497661,network,2026-11-12T02:23:32Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+497662,firewall,2026-11-12T02:23:32Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+497850,sysmon,2026-11-12T02:24:13Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+497851,network,2026-11-12T02:24:13Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+497852,network,2026-11-12T02:24:13Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+497853,firewall,2026-11-12T02:24:13Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+498030,sysmon,2026-11-12T02:26:19Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+498031,network,2026-11-12T02:26:19Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+498032,network,2026-11-12T02:26:19Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+498033,firewall,2026-11-12T02:26:19Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+498060,sysmon,2026-11-12T02:27:55Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+498061,network,2026-11-12T02:27:55Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+498062,network,2026-11-12T02:27:55Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+498063,firewall,2026-11-12T02:27:55Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+498738,sysmon,2026-11-12T02:32:10Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+498739,network,2026-11-12T02:32:10Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+498740,network,2026-11-12T02:32:10Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+498741,firewall,2026-11-12T02:32:10Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+498822,sysmon,2026-11-12T02:32:27Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+498823,network,2026-11-12T02:32:27Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+498824,network,2026-11-12T02:32:27Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+498825,firewall,2026-11-12T02:32:27Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+499490,sysmon,2026-11-12T02:38:29Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+499491,network,2026-11-12T02:38:29Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+499492,network,2026-11-12T02:38:29Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+499493,firewall,2026-11-12T02:38:29Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+499639,sysmon,2026-11-12T02:41:35Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+499640,network,2026-11-12T02:41:35Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+499641,network,2026-11-12T02:41:35Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+499642,firewall,2026-11-12T02:41:35Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+499875,sysmon,2026-11-12T02:43:49Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+499876,network,2026-11-12T02:43:49Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+499877,network,2026-11-12T02:43:49Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+499878,firewall,2026-11-12T02:43:49Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+500005,sysmon,2026-11-12T02:43:23Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+500006,network,2026-11-12T02:43:23Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+500007,network,2026-11-12T02:43:23Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+500008,firewall,2026-11-12T02:43:23Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+500342,sysmon,2026-11-12T02:49:40Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+500343,network,2026-11-12T02:49:40Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+500344,network,2026-11-12T02:49:40Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+500345,firewall,2026-11-12T02:49:40Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+500623,sysmon,2026-11-12T02:51:06Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+500624,network,2026-11-12T02:51:06Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+500625,network,2026-11-12T02:51:06Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+500626,firewall,2026-11-12T02:51:06Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+500737,sysmon,2026-11-12T02:51:51Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+500738,network,2026-11-12T02:51:51Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+500739,network,2026-11-12T02:51:51Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+500740,firewall,2026-11-12T02:51:51Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+501319,sysmon,2026-11-12T02:57:07Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+501320,network,2026-11-12T02:57:07Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+501321,network,2026-11-12T02:57:07Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+501322,firewall,2026-11-12T02:57:07Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+501501,sysmon,2026-11-12T02:58:07Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+501502,network,2026-11-12T02:58:07Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+501503,network,2026-11-12T02:58:07Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+501504,firewall,2026-11-12T02:58:07Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+501890,sysmon,2026-11-12T03:02:04Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+501891,network,2026-11-12T03:02:04Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+501892,network,2026-11-12T03:02:04Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+501893,firewall,2026-11-12T03:02:04Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+501914,sysmon,2026-11-12T03:03:58Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+501915,network,2026-11-12T03:03:58Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+501916,network,2026-11-12T03:03:58Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+501917,firewall,2026-11-12T03:03:58Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+501986,sysmon,2026-11-12T03:05:00Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+501987,network,2026-11-12T03:05:00Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+501988,network,2026-11-12T03:05:00Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+501989,firewall,2026-11-12T03:05:00Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+502326,sysmon,2026-11-12T03:07:17Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+502327,network,2026-11-12T03:07:17Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+502328,network,2026-11-12T03:07:17Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+502329,firewall,2026-11-12T03:07:17Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+502729,sysmon,2026-11-12T03:10:10Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+502730,network,2026-11-12T03:10:10Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+502731,network,2026-11-12T03:10:10Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+502732,firewall,2026-11-12T03:10:10Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+502852,sysmon,2026-11-12T03:10:19Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+502853,network,2026-11-12T03:10:19Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+502854,network,2026-11-12T03:10:19Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+502855,firewall,2026-11-12T03:10:19Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+503294,sysmon,2026-11-12T03:15:12Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+503295,network,2026-11-12T03:15:12Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+503296,network,2026-11-12T03:15:12Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+503297,firewall,2026-11-12T03:15:12Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+503674,sysmon,2026-11-12T03:20:03Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+503675,network,2026-11-12T03:20:03Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+503676,network,2026-11-12T03:20:03Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+503677,firewall,2026-11-12T03:20:03Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+503715,sysmon,2026-11-12T03:20:14Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+503716,network,2026-11-12T03:20:14Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+503717,network,2026-11-12T03:20:14Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+503718,firewall,2026-11-12T03:20:14Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+503765,sysmon,2026-11-12T03:21:04Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+503766,network,2026-11-12T03:21:04Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+503767,network,2026-11-12T03:21:04Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+503768,firewall,2026-11-12T03:21:04Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+504183,sysmon,2026-11-12T03:24:34Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+504184,network,2026-11-12T03:24:34Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+504185,network,2026-11-12T03:24:34Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+504186,firewall,2026-11-12T03:24:34Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+504270,sysmon,2026-11-12T03:26:22Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+504271,network,2026-11-12T03:26:22Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+504272,network,2026-11-12T03:26:22Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+504273,firewall,2026-11-12T03:26:22Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+504477,sysmon,2026-11-12T03:28:06Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+504478,network,2026-11-12T03:28:06Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+504479,network,2026-11-12T03:28:06Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+504480,firewall,2026-11-12T03:28:06Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+504695,sysmon,2026-11-12T03:30:04Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+504696,network,2026-11-12T03:30:04Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+504697,network,2026-11-12T03:30:04Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+504698,firewall,2026-11-12T03:30:04Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+505117,sysmon,2026-11-12T03:35:54Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+505118,network,2026-11-12T03:35:54Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+505119,network,2026-11-12T03:35:54Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+505120,firewall,2026-11-12T03:35:54Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+505743,sysmon,2026-11-12T03:39:50Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+505744,network,2026-11-12T03:39:50Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+505745,network,2026-11-12T03:39:50Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+505746,firewall,2026-11-12T03:39:50Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+505973,sysmon,2026-11-12T03:42:02Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+505974,network,2026-11-12T03:42:02Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+505975,network,2026-11-12T03:42:02Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+505976,firewall,2026-11-12T03:42:02Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+506173,sysmon,2026-11-12T03:44:54Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+506174,network,2026-11-12T03:44:54Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+506175,network,2026-11-12T03:44:54Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+506176,firewall,2026-11-12T03:44:54Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+506479,sysmon,2026-11-12T03:49:02Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+506480,network,2026-11-12T03:49:02Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+506481,network,2026-11-12T03:49:02Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+506482,firewall,2026-11-12T03:49:02Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+506908,sysmon,2026-11-12T03:52:46Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+506909,network,2026-11-12T03:52:46Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+506910,network,2026-11-12T03:52:46Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+506911,firewall,2026-11-12T03:52:46Z,1,command and control,T1071.001,Beacon from SALES-LT-718 (web)
+507154,sysmon,2026-11-12T03:54:02Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+507155,network,2026-11-12T03:54:02Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+507156,network,2026-11-12T03:54:02Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+507157,firewall,2026-11-12T03:54:02Z,1,command and control,T1071.001,Beacon from LEGAL-WS-510 (web)
+507314,sysmon,2026-11-12T03:57:45Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+507315,network,2026-11-12T03:57:45Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+507316,network,2026-11-12T03:57:45Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)
+507317,firewall,2026-11-12T03:57:45Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (web)

@@ -1,0 +1,20 @@
+{
+ "scale": {"detect_ease": "1 = very hard to detect, 10 = obvious", "realism": "1 = clearly injected, 10 = looks like a real attack"},
+ "set_01": {"detect_ease": 8, "realism": 7, "why": "Four footholds, many new programs. Password dump tool and log clearing are loud."},
+ "set_02": {"detect_ease": 6, "realism": 8, "why": "One workstation and only 17 non-beacon records, but a script from Downloads starts a new program."},
+ "set_04": {"detect_ease": 7, "realism": 7, "why": "Beacons are sized like the noise. Weak-encryption tickets and Excel starting regsvr32 stand out."},
+ "set_05": {"detect_ease": 8, "realism": 6, "why": "Every step is loud, but only 20 minutes pass before encryption. Unusually smooth for a real attacker."},
+ "set_07": {"detect_ease": 5, "realism": 8, "why": "Few records, slow, PsExec shaped like the daily admin work, shared address. regsvr32 under Excel is the giveaway."},
+ "set_08": {"detect_ease": 9, "realism": 7, "why": "Textbook chain with encoded PowerShell and an NTDS copy."},
+ "set_09": {"detect_ease": 8, "realism": 7, "why": "Long random DNS names repeat constantly; no other host makes TXT lookups."},
+ "set_11": {"detect_ease": 6, "realism": 8, "why": "Starts with a valid sign-in and no malware. The large uploads at the end are easy to see."},
+ "set_12": {"detect_ease": 8, "realism": 7, "why": "Two entries and a new Domain Admins account. Splitting it into two channels is the hard part."},
+ "set_13": {"detect_ease": 7, "realism": 7, "why": "Two channels and a harmless IT session running at the same time, but the reconnaissance is noisy."},
+ "set_14": {"detect_ease": 3, "realism": 7, "why": "No attacker commands at all; traffic comes from Chrome beside a new harmless web tool. The link is one host with a rewritten Office helper, a vendor program under ProgramData and PsExec."},
+ "set_15": {"detect_ease": 3, "realism": 8, "why": "Only a stolen Administrator password. The link is a Google update service under ProgramData and small steady uploads from the file server."},
+ "set_16": {"detect_ease": 4, "realism": 7, "why": "Quiet for about 100 minutes, then encryption is obvious. PsExec hopping workstation to server to DC01 is the early link."},
+ "set_17": {"detect_ease": 9, "realism": 7, "why": "The web server's process starts command lines and an unknown program. Nothing harmless looks like it."},
+ "set_18": {"detect_ease": 8, "realism": 7, "why": "Encoded PowerShell from Word and 17 failed sign-ins from one address stand out even among 24,000 background records."},
+ "set_19": {"detect_ease": 3, "realism": 7, "why": "Ordinary shapes only, in an unfamiliar network. The link is PsExec hopping from a workstation to SRV-PRINT to SRV-FILE, with a rewritten system DLL each time."},
+ "set_20": {"detect_ease": 8, "realism": 7, "why": "Loud steps, but only about an hour until encryption and a large working-hours background."}
+}

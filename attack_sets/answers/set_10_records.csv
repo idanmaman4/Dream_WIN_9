@@ -1,0 +1,33 @@
+﻿_id,file,timestamp,attacker,stage,technique,what
+483047,eventlog,2026-11-12T00:40:00Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483048,eventlog,2026-11-12T00:40:00Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483049,eventlog,2026-11-12T00:40:00Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483050,sysmon,2026-11-12T00:40:59Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483051,sysmon,2026-11-12T00:41:28Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483269,eventlog,2026-11-12T00:55:57Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483270,eventlog,2026-11-12T00:55:57Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483271,eventlog,2026-11-12T00:55:57Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483290,sysmon,2026-11-12T00:56:46Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483291,sysmon,2026-11-12T00:57:26Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483490,eventlog,2026-11-12T01:08:27Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483491,eventlog,2026-11-12T01:08:27Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483492,eventlog,2026-11-12T01:08:27Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483493,sysmon,2026-11-12T01:09:34Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483494,sysmon,2026-11-12T01:09:53Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483612,sysmon,2026-11-12T01:15:00Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483653,sysmon,2026-11-12T01:16:27Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483654,sysmon,2026-11-12T01:17:44Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483684,sysmon,2026-11-12T01:18:51Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483685,sysmon,2026-11-12T01:19:18Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483686,sysmon,2026-11-12T01:19:58Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483713,eventlog,2026-11-12T01:20:28Z,0,harmless,,Administrator maintenance on SRV-SQL01
+483714,eventlog,2026-11-12T01:20:28Z,0,harmless,,Administrator maintenance on SRV-SQL01
+483715,eventlog,2026-11-12T01:20:28Z,0,harmless,,Administrator maintenance on SRV-SQL01
+483716,sysmon,2026-11-12T01:21:42Z,0,harmless,,Administrator maintenance on SRV-SQL01
+483752,sysmon,2026-11-12T01:22:25Z,0,harmless,,Administrator maintenance on SRV-SQL01
+485247,sysmon,2026-11-12T02:45:00Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485294,sysmon,2026-11-12T02:46:20Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485295,sysmon,2026-11-12T02:46:36Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485296,sysmon,2026-11-12T02:47:16Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485332,sysmon,2026-11-12T02:48:28Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485333,sysmon,2026-11-12T02:49:14Z,0,harmless,,IT person troubleshooting the network on IT-LT-854

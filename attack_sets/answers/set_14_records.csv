@@ -1,0 +1,819 @@
+﻿_id,file,timestamp,attacker,stage,technique,what
+482328,sysmon,2026-11-12T00:02:45Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482337,sysmon,2026-11-12T00:02:59Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482345,sysmon,2026-11-12T00:03:50Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482369,sysmon,2026-11-12T00:05:28Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482398,sysmon,2026-11-12T00:05:51Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482416,sysmon,2026-11-12T00:06:37Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482428,sysmon,2026-11-12T00:06:51Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482436,sysmon,2026-11-12T00:07:01Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482454,eventlog,2026-11-12T00:08:08Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+482511,sysmon,2026-11-12T00:11:05Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482570,sysmon,2026-11-12T00:12:21Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482580,sysmon,2026-11-12T00:16:20Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482599,sysmon,2026-11-12T00:16:48Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482655,sysmon,2026-11-12T00:21:32Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482660,sysmon,2026-11-12T00:21:34Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482668,sysmon,2026-11-12T00:21:46Z,1,initial access,T1566.001,Attachment opened by CORP\mkumar3 replaces the usual Office helper file
+482679,sysmon,2026-11-12T00:22:25Z,1,initial access,T1566.001,Attachment opened by CORP\mkumar3 replaces the usual Office helper file
+482685,sysmon,2026-11-12T00:22:32Z,1,execution,T1574/T1218,Office starts the replaced helper
+482699,sysmon,2026-11-12T00:23:11Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+482700,network,2026-11-12T00:23:11Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+482701,network,2026-11-12T00:23:11Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+482702,firewall,2026-11-12T00:23:11Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+482777,sysmon,2026-11-12T00:26:53Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482814,sysmon,2026-11-12T00:26:48Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482818,sysmon,2026-11-12T00:28:25Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482848,sysmon,2026-11-12T00:30:26Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482871,sysmon,2026-11-12T00:33:01Z,0,harmless,,CORP\kpatel2 installs Tidewrite
+482872,network,2026-11-12T00:33:01Z,0,harmless,,CORP\kpatel2 installs Tidewrite
+482873,sysmon,2026-11-12T00:33:02Z,0,harmless,,CORP\kpatel2 installs Tidewrite
+482874,network,2026-11-12T00:33:02Z,0,harmless,,CORP\kpatel2 installs Tidewrite
+482875,firewall,2026-11-12T00:33:02Z,0,harmless,,CORP\kpatel2 installs Tidewrite
+482876,sysmon,2026-11-12T00:33:06Z,0,harmless,,CORP\kpatel2 installs Tidewrite
+482877,sysmon,2026-11-12T00:33:55Z,0,harmless,,CORP\kpatel2 installs Tidewrite
+482889,sysmon,2026-11-12T00:33:35Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+482890,network,2026-11-12T00:33:35Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+482891,network,2026-11-12T00:33:35Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+482892,firewall,2026-11-12T00:33:35Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+482906,sysmon,2026-11-12T00:33:41Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482910,sysmon,2026-11-12T00:33:44Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482917,sysmon,2026-11-12T00:34:11Z,0,harmless,,CORP\kpatel2 installs Tidewrite
+482918,sysmon,2026-11-12T00:34:15Z,0,harmless,,CORP\kpatel2 installs Tidewrite
+482919,sysmon,2026-11-12T00:34:17Z,0,harmless,,CORP\kpatel2 installs Tidewrite
+482923,sysmon,2026-11-12T00:34:27Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482938,sysmon,2026-11-12T00:34:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+482939,network,2026-11-12T00:34:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+482940,network,2026-11-12T00:34:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+482941,firewall,2026-11-12T00:34:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+482956,sysmon,2026-11-12T00:35:03Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+482975,sysmon,2026-11-12T00:34:31Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+482983,sysmon,2026-11-12T00:36:29Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482999,sysmon,2026-11-12T00:38:49Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483012,sysmon,2026-11-12T00:40:07Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483013,network,2026-11-12T00:40:07Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483014,network,2026-11-12T00:40:07Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483015,firewall,2026-11-12T00:40:07Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483038,sysmon,2026-11-12T00:41:27Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483039,network,2026-11-12T00:41:27Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483040,network,2026-11-12T00:41:27Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483041,firewall,2026-11-12T00:41:27Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483119,eventlog,2026-11-12T00:44:01Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+483146,sysmon,2026-11-12T00:44:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483147,network,2026-11-12T00:44:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483148,network,2026-11-12T00:44:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483149,firewall,2026-11-12T00:44:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483153,eventlog,2026-11-12T00:45:26Z,0,harmless,,Ordinary task record borrowed from the baseline week
+483156,sysmon,2026-11-12T00:45:34Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483157,network,2026-11-12T00:45:34Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483158,network,2026-11-12T00:45:34Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483159,firewall,2026-11-12T00:45:34Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483167,sysmon,2026-11-12T00:46:13Z,1,persistence,T1053.005,Scheduled task \Microsoft\AlpineInventoryHygiene on OPS-WS-62
+483168,eventlog,2026-11-12T00:46:19Z,1,persistence,T1053.005,Scheduled task \Microsoft\AlpineInventoryHygiene on OPS-WS-62
+483194,sysmon,2026-11-12T00:47:14Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483195,network,2026-11-12T00:47:14Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483196,network,2026-11-12T00:47:14Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483197,firewall,2026-11-12T00:47:14Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483227,sysmon,2026-11-12T00:48:04Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483229,sysmon,2026-11-12T00:48:17Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+483230,network,2026-11-12T00:48:17Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+483231,network,2026-11-12T00:48:17Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+483232,firewall,2026-11-12T00:48:17Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+483236,sysmon,2026-11-12T00:49:01Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+483237,network,2026-11-12T00:49:01Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+483238,network,2026-11-12T00:49:01Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+483239,firewall,2026-11-12T00:49:01Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+483263,sysmon,2026-11-12T00:49:33Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483264,network,2026-11-12T00:49:33Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483265,network,2026-11-12T00:49:33Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483266,firewall,2026-11-12T00:49:33Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483270,eventlog,2026-11-12T00:51:15Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+483286,sysmon,2026-11-12T00:52:40Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483287,network,2026-11-12T00:52:40Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483288,network,2026-11-12T00:52:40Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483289,firewall,2026-11-12T00:52:40Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483305,sysmon,2026-11-12T00:53:06Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483306,network,2026-11-12T00:53:06Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483307,network,2026-11-12T00:53:06Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483308,firewall,2026-11-12T00:53:06Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483313,sysmon,2026-11-12T00:53:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483314,network,2026-11-12T00:53:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483315,network,2026-11-12T00:53:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483316,firewall,2026-11-12T00:53:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483336,eventlog,2026-11-12T00:54:13Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+483340,sysmon,2026-11-12T00:55:14Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483341,network,2026-11-12T00:55:14Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483342,network,2026-11-12T00:55:14Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483343,firewall,2026-11-12T00:55:14Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483359,sysmon,2026-11-12T00:55:34Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483374,sysmon,2026-11-12T00:55:36Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483379,sysmon,2026-11-12T00:57:24Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483392,sysmon,2026-11-12T00:57:25Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483403,sysmon,2026-11-12T00:58:21Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483404,network,2026-11-12T00:58:21Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483405,network,2026-11-12T00:58:21Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483406,firewall,2026-11-12T00:58:21Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483421,sysmon,2026-11-12T00:58:24Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483423,sysmon,2026-11-12T00:59:01Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483424,network,2026-11-12T00:59:01Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483425,network,2026-11-12T00:59:01Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483426,firewall,2026-11-12T00:59:01Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483434,sysmon,2026-11-12T00:59:41Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483456,sysmon,2026-11-12T00:59:58Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483457,network,2026-11-12T00:59:58Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483458,network,2026-11-12T00:59:58Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483459,firewall,2026-11-12T00:59:58Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483463,eventlog,2026-11-12T01:00:00Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483464,eventlog,2026-11-12T01:00:00Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483465,eventlog,2026-11-12T01:00:00Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483466,sysmon,2026-11-12T01:00:34Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483467,sysmon,2026-11-12T01:01:23Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483492,sysmon,2026-11-12T01:01:00Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483497,sysmon,2026-11-12T01:01:03Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483498,network,2026-11-12T01:01:03Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483499,network,2026-11-12T01:01:03Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483500,firewall,2026-11-12T01:01:03Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483514,sysmon,2026-11-12T01:02:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483515,network,2026-11-12T01:02:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483516,network,2026-11-12T01:02:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483517,firewall,2026-11-12T01:02:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483557,sysmon,2026-11-12T01:04:06Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483559,sysmon,2026-11-12T01:05:06Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483577,sysmon,2026-11-12T01:06:03Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483578,sysmon,2026-11-12T01:06:06Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483579,network,2026-11-12T01:06:06Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483580,network,2026-11-12T01:06:06Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483581,firewall,2026-11-12T01:06:06Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483583,sysmon,2026-11-12T01:06:40Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483587,sysmon,2026-11-12T01:07:35Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483588,network,2026-11-12T01:07:35Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483589,network,2026-11-12T01:07:35Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483590,firewall,2026-11-12T01:07:35Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483593,sysmon,2026-11-12T01:07:54Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483599,sysmon,2026-11-12T01:06:37Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+483600,network,2026-11-12T01:06:37Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+483601,network,2026-11-12T01:06:37Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+483602,firewall,2026-11-12T01:06:37Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+483642,sysmon,2026-11-12T01:07:07Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483643,network,2026-11-12T01:07:07Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483644,network,2026-11-12T01:07:07Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483645,firewall,2026-11-12T01:07:07Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483647,eventlog,2026-11-12T01:08:52Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483648,eventlog,2026-11-12T01:08:52Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483649,eventlog,2026-11-12T01:08:52Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483650,sysmon,2026-11-12T01:09:25Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483664,sysmon,2026-11-12T01:09:36Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483665,network,2026-11-12T01:09:36Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483666,network,2026-11-12T01:09:36Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483667,firewall,2026-11-12T01:09:36Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483675,sysmon,2026-11-12T01:10:24Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483680,sysmon,2026-11-12T01:10:37Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483681,network,2026-11-12T01:10:37Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483682,network,2026-11-12T01:10:37Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483683,firewall,2026-11-12T01:10:37Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483691,sysmon,2026-11-12T01:10:44Z,1,credential access,T1003.001,"Passwords read from memory on OPS-WS-62: CORP\mkumar3, CORP\Administrator"
+483697,sysmon,2026-11-12T01:10:52Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483698,network,2026-11-12T01:10:52Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483699,network,2026-11-12T01:10:52Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483700,firewall,2026-11-12T01:10:52Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483707,sysmon,2026-11-12T01:11:02Z,0,harmless,,CORP\asmith2 installs PlanPeak
+483708,network,2026-11-12T01:11:02Z,0,harmless,,CORP\asmith2 installs PlanPeak
+483709,sysmon,2026-11-12T01:11:03Z,0,harmless,,CORP\asmith2 installs PlanPeak
+483710,network,2026-11-12T01:11:03Z,0,harmless,,CORP\asmith2 installs PlanPeak
+483711,firewall,2026-11-12T01:11:03Z,0,harmless,,CORP\asmith2 installs PlanPeak
+483712,sysmon,2026-11-12T01:11:08Z,0,harmless,,CORP\asmith2 installs PlanPeak
+483713,sysmon,2026-11-12T01:11:31Z,0,harmless,,CORP\asmith2 installs PlanPeak
+483714,sysmon,2026-11-12T01:11:41Z,0,harmless,,CORP\asmith2 installs PlanPeak
+483715,sysmon,2026-11-12T01:11:43Z,0,harmless,,CORP\asmith2 installs PlanPeak
+483716,sysmon,2026-11-12T01:11:48Z,0,harmless,,CORP\asmith2 installs PlanPeak
+483723,sysmon,2026-11-12T01:11:06Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+483724,network,2026-11-12T01:11:06Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+483725,network,2026-11-12T01:11:06Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+483726,firewall,2026-11-12T01:11:06Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+483727,sysmon,2026-11-12T01:12:08Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+483728,network,2026-11-12T01:12:08Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+483729,network,2026-11-12T01:12:08Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+483730,firewall,2026-11-12T01:12:08Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+483731,sysmon,2026-11-12T01:12:57Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+483732,network,2026-11-12T01:12:57Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+483733,network,2026-11-12T01:12:57Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+483734,firewall,2026-11-12T01:12:57Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+483778,sysmon,2026-11-12T01:14:33Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483779,network,2026-11-12T01:14:33Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483780,network,2026-11-12T01:14:33Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483781,firewall,2026-11-12T01:14:33Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483791,sysmon,2026-11-12T01:14:42Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483792,network,2026-11-12T01:14:42Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483793,network,2026-11-12T01:14:42Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483794,firewall,2026-11-12T01:14:42Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483816,sysmon,2026-11-12T01:15:18Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483817,network,2026-11-12T01:15:18Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483818,network,2026-11-12T01:15:18Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483819,firewall,2026-11-12T01:15:18Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483834,sysmon,2026-11-12T01:16:29Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483864,sysmon,2026-11-12T01:18:04Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483873,sysmon,2026-11-12T01:18:46Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483874,network,2026-11-12T01:18:46Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483875,network,2026-11-12T01:18:46Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483876,firewall,2026-11-12T01:18:46Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+483880,sysmon,2026-11-12T01:19:18Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483881,network,2026-11-12T01:19:18Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483882,network,2026-11-12T01:19:18Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483883,firewall,2026-11-12T01:19:18Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+483891,eventlog,2026-11-12T01:19:18Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+483892,eventlog,2026-11-12T01:19:18Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+483893,eventlog,2026-11-12T01:19:18Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+483906,sysmon,2026-11-12T01:19:34Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+483907,network,2026-11-12T01:19:34Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+483908,network,2026-11-12T01:19:34Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+483909,firewall,2026-11-12T01:19:34Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+483918,sysmon,2026-11-12T01:20:02Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483919,network,2026-11-12T01:20:02Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483920,network,2026-11-12T01:20:02Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483921,firewall,2026-11-12T01:20:02Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+483938,sysmon,2026-11-12T01:20:09Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483939,network,2026-11-12T01:20:09Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483940,network,2026-11-12T01:20:09Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483941,firewall,2026-11-12T01:20:09Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+483952,sysmon,2026-11-12T01:20:42Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+483953,sysmon,2026-11-12T01:21:17Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+483958,sysmon,2026-11-12T01:21:42Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+483959,network,2026-11-12T01:21:42Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+483960,network,2026-11-12T01:21:42Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+483961,firewall,2026-11-12T01:21:42Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+483969,eventlog,2026-11-12T01:22:34Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+483988,sysmon,2026-11-12T01:22:46Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483994,sysmon,2026-11-12T01:23:00Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+483995,network,2026-11-12T01:23:00Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+483996,network,2026-11-12T01:23:00Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+483997,firewall,2026-11-12T01:23:00Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+484007,sysmon,2026-11-12T01:24:40Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484008,network,2026-11-12T01:24:40Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484009,network,2026-11-12T01:24:40Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484010,firewall,2026-11-12T01:24:40Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484014,sysmon,2026-11-12T01:24:45Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484016,sysmon,2026-11-12T01:25:00Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+484043,sysmon,2026-11-12T01:26:09Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+484044,sysmon,2026-11-12T01:26:54Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+484045,sysmon,2026-11-12T01:27:59Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+484049,sysmon,2026-11-12T01:26:19Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484062,sysmon,2026-11-12T01:26:32Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484063,network,2026-11-12T01:26:32Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484064,network,2026-11-12T01:26:32Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484065,firewall,2026-11-12T01:26:32Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484082,sysmon,2026-11-12T01:26:43Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484096,sysmon,2026-11-12T01:26:28Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484097,network,2026-11-12T01:26:28Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484098,network,2026-11-12T01:26:28Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484099,firewall,2026-11-12T01:26:28Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484101,sysmon,2026-11-12T01:28:14Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484102,network,2026-11-12T01:28:14Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484103,network,2026-11-12T01:28:14Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484104,firewall,2026-11-12T01:28:14Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484108,sysmon,2026-11-12T01:28:14Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+484109,network,2026-11-12T01:28:14Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+484110,network,2026-11-12T01:28:14Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+484111,firewall,2026-11-12T01:28:14Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+484115,sysmon,2026-11-12T01:28:42Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+484116,sysmon,2026-11-12T01:29:35Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+484124,eventlog,2026-11-12T01:28:45Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+484131,network,2026-11-12T01:29:08Z,1,lateral movement,T1021.002/T1569.002,PsExec from OPS-WS-62 to SRV-SQL01 as Administrator
+484132,eventlog,2026-11-12T01:29:08Z,1,lateral movement,T1021.002/T1569.002,PsExec from OPS-WS-62 to SRV-SQL01 as Administrator
+484133,eventlog,2026-11-12T01:29:08Z,1,lateral movement,T1021.002/T1569.002,PsExec from OPS-WS-62 to SRV-SQL01 as Administrator
+484134,eventlog,2026-11-12T01:29:08Z,1,lateral movement,T1021.002/T1569.002,PsExec from OPS-WS-62 to SRV-SQL01 as Administrator
+484135,sysmon,2026-11-12T01:29:09Z,1,lateral movement,T1021.002/T1569.002,PsExec from OPS-WS-62 to SRV-SQL01 as Administrator
+484136,sysmon,2026-11-12T01:29:32Z,1,lateral movement,T1021.002/T1569.002,PsExec from OPS-WS-62 to SRV-SQL01 as Administrator
+484143,eventlog,2026-11-12T01:29:11Z,0,harmless,,Administrator maintenance on SRV-FILE01
+484144,eventlog,2026-11-12T01:29:11Z,0,harmless,,Administrator maintenance on SRV-FILE01
+484145,eventlog,2026-11-12T01:29:11Z,0,harmless,,Administrator maintenance on SRV-FILE01
+484154,network,2026-11-12T01:29:52Z,1,command and control,T1071.001,Beacon from SRV-SQL01 (quiet)
+484157,sysmon,2026-11-12T01:30:04Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+484158,network,2026-11-12T01:30:04Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+484159,network,2026-11-12T01:30:04Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+484160,firewall,2026-11-12T01:30:04Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+484174,sysmon,2026-11-12T01:30:15Z,0,harmless,,Administrator maintenance on SRV-FILE01
+484175,sysmon,2026-11-12T01:30:59Z,0,harmless,,Administrator maintenance on SRV-FILE01
+484180,sysmon,2026-11-12T01:30:47Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484185,sysmon,2026-11-12T01:31:23Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484186,network,2026-11-12T01:31:23Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484187,network,2026-11-12T01:31:23Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484188,firewall,2026-11-12T01:31:23Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484237,sysmon,2026-11-12T01:34:23Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484238,network,2026-11-12T01:34:23Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484239,network,2026-11-12T01:34:23Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484240,firewall,2026-11-12T01:34:23Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484258,sysmon,2026-11-12T01:35:03Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484259,network,2026-11-12T01:35:03Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484260,network,2026-11-12T01:35:03Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484261,firewall,2026-11-12T01:35:03Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484274,eventlog,2026-11-12T01:35:44Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+484278,sysmon,2026-11-12T01:35:52Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+484279,network,2026-11-12T01:35:52Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+484280,network,2026-11-12T01:35:52Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+484281,firewall,2026-11-12T01:35:52Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+484298,sysmon,2026-11-12T01:36:03Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484326,sysmon,2026-11-12T01:36:29Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+484327,network,2026-11-12T01:36:29Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+484328,network,2026-11-12T01:36:29Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+484329,firewall,2026-11-12T01:36:29Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+484349,eventlog,2026-11-12T01:36:26Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+484352,sysmon,2026-11-12T01:38:19Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+484353,network,2026-11-12T01:38:19Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+484354,network,2026-11-12T01:38:19Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+484355,firewall,2026-11-12T01:38:19Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+484358,sysmon,2026-11-12T01:38:57Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484359,network,2026-11-12T01:38:57Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484360,network,2026-11-12T01:38:57Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484361,firewall,2026-11-12T01:38:57Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484379,sysmon,2026-11-12T01:39:56Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+484380,network,2026-11-12T01:39:56Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+484381,network,2026-11-12T01:39:56Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+484382,firewall,2026-11-12T01:39:56Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+484399,sysmon,2026-11-12T01:40:45Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484400,network,2026-11-12T01:40:45Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484401,network,2026-11-12T01:40:45Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484402,firewall,2026-11-12T01:40:45Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484411,sysmon,2026-11-12T01:41:11Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484412,network,2026-11-12T01:41:11Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484413,network,2026-11-12T01:41:11Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484414,firewall,2026-11-12T01:41:11Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484456,sysmon,2026-11-12T01:43:11Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484483,eventlog,2026-11-12T01:44:50Z,0,harmless,,Ordinary task record borrowed from the baseline week
+484486,sysmon,2026-11-12T01:44:54Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+484487,network,2026-11-12T01:44:54Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+484488,network,2026-11-12T01:44:54Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+484489,firewall,2026-11-12T01:44:54Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+484492,sysmon,2026-11-12T01:45:48Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484493,network,2026-11-12T01:45:48Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484494,network,2026-11-12T01:45:48Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484495,firewall,2026-11-12T01:45:48Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484521,sysmon,2026-11-12T01:46:03Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484528,sysmon,2026-11-12T01:46:11Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484529,network,2026-11-12T01:46:11Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484530,network,2026-11-12T01:46:11Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484531,firewall,2026-11-12T01:46:11Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484535,sysmon,2026-11-12T01:46:30Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484538,sysmon,2026-11-12T01:46:46Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484539,network,2026-11-12T01:46:46Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484540,network,2026-11-12T01:46:46Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484541,firewall,2026-11-12T01:46:46Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484542,sysmon,2026-11-12T01:46:51Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+484543,network,2026-11-12T01:46:51Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+484544,network,2026-11-12T01:46:51Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+484545,firewall,2026-11-12T01:46:51Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+484554,sysmon,2026-11-12T01:47:33Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484560,sysmon,2026-11-12T01:47:08Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+484561,network,2026-11-12T01:47:08Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+484562,network,2026-11-12T01:47:08Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+484563,firewall,2026-11-12T01:47:08Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+484565,network,2026-11-12T01:48:09Z,1,command and control,T1071.001,Beacon from SRV-SQL01 (quiet)
+484567,sysmon,2026-11-12T01:48:26Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484568,sysmon,2026-11-12T01:48:35Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484571,sysmon,2026-11-12T01:48:38Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+484572,network,2026-11-12T01:48:38Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+484573,network,2026-11-12T01:48:38Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+484574,firewall,2026-11-12T01:48:38Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+484585,sysmon,2026-11-12T01:48:44Z,1,persistence,T1053.005,Scheduled task \DataOps\FourthCollectorUpdate on SRV-SQL01
+484586,eventlog,2026-11-12T01:48:50Z,1,persistence,T1053.005,Scheduled task \DataOps\FourthCollectorUpdate on SRV-SQL01
+484611,sysmon,2026-11-12T01:50:24Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484612,network,2026-11-12T01:50:24Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484613,network,2026-11-12T01:50:24Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484614,firewall,2026-11-12T01:50:24Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484629,sysmon,2026-11-12T01:50:36Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484630,network,2026-11-12T01:50:36Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484631,network,2026-11-12T01:50:36Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484632,firewall,2026-11-12T01:50:36Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484633,sysmon,2026-11-12T01:50:50Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484655,sysmon,2026-11-12T01:51:52Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484664,sysmon,2026-11-12T01:53:56Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484665,network,2026-11-12T01:53:56Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484666,network,2026-11-12T01:53:56Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484667,firewall,2026-11-12T01:53:56Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484695,sysmon,2026-11-12T01:53:29Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+484696,network,2026-11-12T01:53:29Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+484697,network,2026-11-12T01:53:29Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+484698,firewall,2026-11-12T01:53:29Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+484702,sysmon,2026-11-12T01:55:12Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484703,network,2026-11-12T01:55:12Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484704,network,2026-11-12T01:55:12Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484705,firewall,2026-11-12T01:55:12Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484708,sysmon,2026-11-12T01:55:29Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484709,network,2026-11-12T01:55:29Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484710,network,2026-11-12T01:55:29Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484711,firewall,2026-11-12T01:55:29Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484723,sysmon,2026-11-12T01:55:34Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484732,eventlog,2026-11-12T01:55:43Z,0,harmless,,Ordinary task record borrowed from the baseline week
+484786,sysmon,2026-11-12T01:58:09Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+484787,network,2026-11-12T01:58:09Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+484788,network,2026-11-12T01:58:09Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+484789,firewall,2026-11-12T01:58:09Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on SUP-LT-447
+484797,sysmon,2026-11-12T01:58:14Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484798,network,2026-11-12T01:58:14Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484799,network,2026-11-12T01:58:14Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484800,firewall,2026-11-12T01:58:14Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484806,sysmon,2026-11-12T01:58:50Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484807,network,2026-11-12T01:58:50Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484808,network,2026-11-12T01:58:50Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484809,firewall,2026-11-12T01:58:50Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484812,sysmon,2026-11-12T01:59:31Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484813,network,2026-11-12T01:59:31Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484814,network,2026-11-12T01:59:31Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484815,firewall,2026-11-12T01:59:31Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484824,sysmon,2026-11-12T01:59:40Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484840,sysmon,2026-11-12T02:00:04Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+484841,network,2026-11-12T02:00:04Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+484842,network,2026-11-12T02:00:04Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+484843,firewall,2026-11-12T02:00:04Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+484859,sysmon,2026-11-12T02:03:51Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484860,network,2026-11-12T02:03:51Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484861,network,2026-11-12T02:03:51Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484862,firewall,2026-11-12T02:03:51Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+484906,sysmon,2026-11-12T02:04:33Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484907,network,2026-11-12T02:04:33Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484908,network,2026-11-12T02:04:33Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484909,firewall,2026-11-12T02:04:33Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+484911,network,2026-11-12T02:04:34Z,1,command and control,T1071.001,Beacon from SRV-SQL01 (quiet)
+484912,sysmon,2026-11-12T02:04:45Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484913,network,2026-11-12T02:04:45Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484914,network,2026-11-12T02:04:45Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484915,firewall,2026-11-12T02:04:45Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+484916,eventlog,2026-11-12T02:05:22Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+484941,sysmon,2026-11-12T02:07:17Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484985,sysmon,2026-11-12T02:08:01Z,0,harmless,,CORP\tchen installs Clipnest
+484986,network,2026-11-12T02:08:01Z,0,harmless,,CORP\tchen installs Clipnest
+484987,sysmon,2026-11-12T02:08:02Z,0,harmless,,CORP\tchen installs Clipnest
+484988,network,2026-11-12T02:08:02Z,0,harmless,,CORP\tchen installs Clipnest
+484989,firewall,2026-11-12T02:08:02Z,0,harmless,,CORP\tchen installs Clipnest
+484990,sysmon,2026-11-12T02:08:07Z,0,harmless,,CORP\tchen installs Clipnest
+484991,sysmon,2026-11-12T02:08:43Z,0,harmless,,CORP\tchen installs Clipnest
+484992,sysmon,2026-11-12T02:09:03Z,0,harmless,,CORP\tchen installs Clipnest
+484993,sysmon,2026-11-12T02:09:05Z,0,harmless,,CORP\tchen installs Clipnest
+484994,sysmon,2026-11-12T02:09:10Z,0,harmless,,CORP\tchen installs Clipnest
+484997,sysmon,2026-11-12T02:09:30Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+484998,network,2026-11-12T02:09:30Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+484999,network,2026-11-12T02:09:30Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485000,firewall,2026-11-12T02:09:30Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485009,sysmon,2026-11-12T02:09:38Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485010,network,2026-11-12T02:09:38Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485011,network,2026-11-12T02:09:38Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485012,firewall,2026-11-12T02:09:38Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485040,sysmon,2026-11-12T02:09:03Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485041,network,2026-11-12T02:09:03Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485042,network,2026-11-12T02:09:03Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485043,firewall,2026-11-12T02:09:03Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485051,sysmon,2026-11-12T02:10:13Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+485052,network,2026-11-12T02:10:13Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+485053,network,2026-11-12T02:10:13Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+485054,firewall,2026-11-12T02:10:13Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+485060,sysmon,2026-11-12T02:10:19Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+485061,network,2026-11-12T02:10:19Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+485062,network,2026-11-12T02:10:19Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+485063,firewall,2026-11-12T02:10:19Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+485078,eventlog,2026-11-12T02:12:26Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+485083,sysmon,2026-11-12T02:13:12Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485117,sysmon,2026-11-12T02:13:12Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+485118,network,2026-11-12T02:13:12Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+485119,network,2026-11-12T02:13:12Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+485120,firewall,2026-11-12T02:13:12Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on QA-WS-330
+485136,sysmon,2026-11-12T02:15:05Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485141,sysmon,2026-11-12T02:15:34Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485142,network,2026-11-12T02:15:34Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485143,network,2026-11-12T02:15:34Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485144,firewall,2026-11-12T02:15:34Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485167,sysmon,2026-11-12T02:15:58Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485168,network,2026-11-12T02:15:58Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485169,network,2026-11-12T02:15:58Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485170,firewall,2026-11-12T02:15:58Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485171,sysmon,2026-11-12T02:15:36Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+485172,network,2026-11-12T02:15:36Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+485173,network,2026-11-12T02:15:36Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+485174,firewall,2026-11-12T02:15:36Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+485178,sysmon,2026-11-12T02:16:32Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485179,sysmon,2026-11-12T02:17:57Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485207,sysmon,2026-11-12T02:17:58Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485208,network,2026-11-12T02:17:58Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485209,network,2026-11-12T02:17:58Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485210,firewall,2026-11-12T02:17:58Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485230,eventlog,2026-11-12T02:18:15Z,0,harmless,,Ordinary task record borrowed from the baseline week
+485264,sysmon,2026-11-12T02:20:00Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+485265,sysmon,2026-11-12T02:21:25Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+485271,sysmon,2026-11-12T02:20:23Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485278,sysmon,2026-11-12T02:20:55Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485283,sysmon,2026-11-12T02:21:08Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485284,network,2026-11-12T02:21:08Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485285,network,2026-11-12T02:21:08Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485286,firewall,2026-11-12T02:21:08Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485305,eventlog,2026-11-12T02:21:46Z,0,harmless,,Ordinary task record borrowed from the baseline week
+485312,sysmon,2026-11-12T02:22:17Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+485313,network,2026-11-12T02:22:17Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+485314,network,2026-11-12T02:22:17Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+485315,firewall,2026-11-12T02:22:17Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+485321,network,2026-11-12T02:22:21Z,1,command and control,T1071.001,Beacon from SRV-SQL01 (quiet)
+485328,sysmon,2026-11-12T02:22:48Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+485336,sysmon,2026-11-12T02:23:12Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+485337,network,2026-11-12T02:23:12Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+485338,network,2026-11-12T02:23:12Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+485339,firewall,2026-11-12T02:23:12Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+485343,sysmon,2026-11-12T02:23:15Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485353,sysmon,2026-11-12T02:23:38Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485354,network,2026-11-12T02:23:38Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485355,network,2026-11-12T02:23:38Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485356,firewall,2026-11-12T02:23:38Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485374,sysmon,2026-11-12T02:23:16Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+485375,network,2026-11-12T02:23:16Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+485376,network,2026-11-12T02:23:16Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+485377,firewall,2026-11-12T02:23:16Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+485381,sysmon,2026-11-12T02:24:03Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+485382,sysmon,2026-11-12T02:25:29Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+485384,sysmon,2026-11-12T02:24:15Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485386,sysmon,2026-11-12T02:24:18Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485387,network,2026-11-12T02:24:18Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485388,network,2026-11-12T02:24:18Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485389,firewall,2026-11-12T02:24:18Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485390,sysmon,2026-11-12T02:24:33Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485391,network,2026-11-12T02:24:33Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485392,network,2026-11-12T02:24:33Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485393,firewall,2026-11-12T02:24:33Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485409,sysmon,2026-11-12T02:24:36Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485410,sysmon,2026-11-12T02:26:38Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485411,sysmon,2026-11-12T02:26:44Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+485415,sysmon,2026-11-12T02:27:31Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485417,sysmon,2026-11-12T02:27:31Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+485418,network,2026-11-12T02:27:31Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+485419,network,2026-11-12T02:27:31Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+485420,firewall,2026-11-12T02:27:31Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+485430,sysmon,2026-11-12T02:26:36Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485434,sysmon,2026-11-12T02:27:23Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485451,sysmon,2026-11-12T02:29:03Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485452,network,2026-11-12T02:29:03Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485453,network,2026-11-12T02:29:03Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485454,firewall,2026-11-12T02:29:03Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485482,sysmon,2026-11-12T02:29:55Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485483,network,2026-11-12T02:29:55Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485484,network,2026-11-12T02:29:55Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485485,firewall,2026-11-12T02:29:55Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485524,eventlog,2026-11-12T02:31:55Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+485560,sysmon,2026-11-12T02:32:22Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485561,network,2026-11-12T02:32:22Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485562,network,2026-11-12T02:32:22Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485563,firewall,2026-11-12T02:32:22Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485583,sysmon,2026-11-12T02:32:16Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485584,network,2026-11-12T02:32:16Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485585,network,2026-11-12T02:32:16Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485586,firewall,2026-11-12T02:32:16Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485587,eventlog,2026-11-12T02:35:04Z,0,harmless,,Ordinary task record borrowed from the baseline week
+485602,sysmon,2026-11-12T02:35:05Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+485603,network,2026-11-12T02:35:05Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+485604,network,2026-11-12T02:35:05Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+485605,firewall,2026-11-12T02:35:05Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+485606,sysmon,2026-11-12T02:35:35Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+485607,network,2026-11-12T02:35:35Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+485608,network,2026-11-12T02:35:35Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+485609,firewall,2026-11-12T02:35:35Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+485617,sysmon,2026-11-12T02:35:53Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485618,network,2026-11-12T02:35:53Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485619,network,2026-11-12T02:35:53Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485620,firewall,2026-11-12T02:35:53Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485625,sysmon,2026-11-12T02:36:26Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485626,network,2026-11-12T02:36:26Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485627,network,2026-11-12T02:36:26Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485628,firewall,2026-11-12T02:36:26Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485638,sysmon,2026-11-12T02:37:46Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+485639,network,2026-11-12T02:37:46Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+485640,network,2026-11-12T02:37:46Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+485641,firewall,2026-11-12T02:37:46Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on OPS-WS-62
+485645,sysmon,2026-11-12T02:37:48Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485680,sysmon,2026-11-12T02:38:54Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485693,sysmon,2026-11-12T02:39:49Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485694,network,2026-11-12T02:39:49Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485695,network,2026-11-12T02:39:49Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485696,firewall,2026-11-12T02:39:49Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485705,sysmon,2026-11-12T02:39:02Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485706,network,2026-11-12T02:39:02Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485707,network,2026-11-12T02:39:02Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485708,firewall,2026-11-12T02:39:02Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485723,network,2026-11-12T02:40:48Z,1,command and control,T1071.001,Beacon from SRV-SQL01 (quiet)
+485725,sysmon,2026-11-12T02:40:49Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485732,sysmon,2026-11-12T02:41:44Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+485733,network,2026-11-12T02:41:44Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+485734,network,2026-11-12T02:41:44Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+485735,firewall,2026-11-12T02:41:44Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+485750,sysmon,2026-11-12T02:42:03Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485752,eventlog,2026-11-12T02:42:06Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+485762,sysmon,2026-11-12T02:42:10Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485763,network,2026-11-12T02:42:10Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485764,network,2026-11-12T02:42:10Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485765,firewall,2026-11-12T02:42:10Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485774,sysmon,2026-11-12T02:43:50Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485797,sysmon,2026-11-12T02:43:52Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485798,network,2026-11-12T02:43:52Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485799,network,2026-11-12T02:43:52Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485800,firewall,2026-11-12T02:43:52Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485817,sysmon,2026-11-12T02:44:10Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485818,network,2026-11-12T02:44:10Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485819,network,2026-11-12T02:44:10Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485820,firewall,2026-11-12T02:44:10Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485822,sysmon,2026-11-12T02:45:11Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485849,sysmon,2026-11-12T02:45:25Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485875,sysmon,2026-11-12T02:47:10Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485876,network,2026-11-12T02:47:10Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485877,network,2026-11-12T02:47:10Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485878,firewall,2026-11-12T02:47:10Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485903,sysmon,2026-11-12T02:48:56Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485924,sysmon,2026-11-12T02:48:59Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485936,sysmon,2026-11-12T02:50:17Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485937,network,2026-11-12T02:50:17Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485938,network,2026-11-12T02:50:17Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485939,firewall,2026-11-12T02:50:17Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+485942,sysmon,2026-11-12T02:50:26Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485945,sysmon,2026-11-12T02:50:49Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485946,network,2026-11-12T02:50:49Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485947,network,2026-11-12T02:50:49Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485948,firewall,2026-11-12T02:50:49Z,0,harmless,,New web tool board.mapleflow.app opened in Chrome on FIN-LT-799
+485951,sysmon,2026-11-12T02:51:31Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+485952,network,2026-11-12T02:51:31Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+485953,network,2026-11-12T02:51:31Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+485954,firewall,2026-11-12T02:51:31Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+485955,sysmon,2026-11-12T02:51:46Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485957,sysmon,2026-11-12T02:51:54Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485958,network,2026-11-12T02:51:54Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485959,network,2026-11-12T02:51:54Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485960,firewall,2026-11-12T02:51:54Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+485973,sysmon,2026-11-12T02:53:09Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486063,network,2026-11-12T02:55:29Z,1,command and control,T1071.001,Beacon from SRV-SQL01 (quiet)
+486064,sysmon,2026-11-12T02:55:39Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486065,network,2026-11-12T02:55:39Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486066,network,2026-11-12T02:55:39Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486067,firewall,2026-11-12T02:55:39Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486072,sysmon,2026-11-12T02:57:06Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486073,network,2026-11-12T02:57:06Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486074,network,2026-11-12T02:57:06Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486075,firewall,2026-11-12T02:57:06Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486091,sysmon,2026-11-12T02:57:42Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486096,sysmon,2026-11-12T02:57:45Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486118,sysmon,2026-11-12T02:58:24Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+486119,network,2026-11-12T02:58:24Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+486120,network,2026-11-12T02:58:24Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+486121,firewall,2026-11-12T02:58:24Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+486125,sysmon,2026-11-12T02:58:47Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486128,sysmon,2026-11-12T02:58:51Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486129,network,2026-11-12T02:58:51Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486130,network,2026-11-12T02:58:51Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486131,firewall,2026-11-12T02:58:51Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486152,sysmon,2026-11-12T02:59:12Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486159,sysmon,2026-11-12T03:01:25Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486160,network,2026-11-12T03:01:25Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486161,network,2026-11-12T03:01:25Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486162,firewall,2026-11-12T03:01:25Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486196,sysmon,2026-11-12T03:02:14Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486207,sysmon,2026-11-12T03:02:21Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486208,network,2026-11-12T03:02:21Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486209,network,2026-11-12T03:02:21Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486210,firewall,2026-11-12T03:02:21Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486233,sysmon,2026-11-12T03:03:21Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+486234,network,2026-11-12T03:03:21Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+486235,network,2026-11-12T03:03:21Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+486236,firewall,2026-11-12T03:03:21Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+486278,network,2026-11-12T03:06:46Z,1,command and control,T1071.001,Beacon from SRV-SQL01 (quiet)
+486289,sysmon,2026-11-12T03:07:04Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+486290,network,2026-11-12T03:07:04Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+486291,network,2026-11-12T03:07:04Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+486292,firewall,2026-11-12T03:07:04Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+486300,sysmon,2026-11-12T03:07:34Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486301,network,2026-11-12T03:07:34Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486302,network,2026-11-12T03:07:34Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486303,firewall,2026-11-12T03:07:34Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486353,sysmon,2026-11-12T03:09:04Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486354,network,2026-11-12T03:09:04Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486355,network,2026-11-12T03:09:04Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486356,firewall,2026-11-12T03:09:04Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486361,sysmon,2026-11-12T03:09:10Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486412,sysmon,2026-11-12T03:12:00Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486427,eventlog,2026-11-12T03:12:47Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+486429,sysmon,2026-11-12T03:13:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486430,network,2026-11-12T03:13:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486431,network,2026-11-12T03:13:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486432,firewall,2026-11-12T03:13:37Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486455,sysmon,2026-11-12T03:14:20Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+486456,network,2026-11-12T03:14:20Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+486457,network,2026-11-12T03:14:20Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+486458,firewall,2026-11-12T03:14:20Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+486468,sysmon,2026-11-12T03:15:01Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486490,sysmon,2026-11-12T03:14:01Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486491,network,2026-11-12T03:14:01Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486492,network,2026-11-12T03:14:01Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486493,firewall,2026-11-12T03:14:01Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486498,sysmon,2026-11-12T03:16:11Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+486499,network,2026-11-12T03:16:11Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+486500,network,2026-11-12T03:16:11Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+486501,firewall,2026-11-12T03:16:11Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+486518,sysmon,2026-11-12T03:16:20Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486519,network,2026-11-12T03:16:20Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486520,network,2026-11-12T03:16:20Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486521,firewall,2026-11-12T03:16:20Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486532,network,2026-11-12T03:16:49Z,1,command and control,T1071.001,Beacon from SRV-SQL01 (quiet)
+486533,firewall,2026-11-12T03:16:49Z,1,command and control,T1071.001,Beacon from SRV-SQL01 (quiet)
+486537,sysmon,2026-11-12T03:19:16Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486538,network,2026-11-12T03:19:16Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486539,network,2026-11-12T03:19:16Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486540,firewall,2026-11-12T03:19:16Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486558,sysmon,2026-11-12T03:19:43Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486636,sysmon,2026-11-12T03:21:34Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486637,network,2026-11-12T03:21:34Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486638,network,2026-11-12T03:21:34Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486639,firewall,2026-11-12T03:21:34Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486651,sysmon,2026-11-12T03:22:08Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486655,sysmon,2026-11-12T03:23:16Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486656,network,2026-11-12T03:23:16Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486657,network,2026-11-12T03:23:16Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486658,firewall,2026-11-12T03:23:16Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486691,sysmon,2026-11-12T03:24:26Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486694,sysmon,2026-11-12T03:24:50Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+486695,network,2026-11-12T03:24:50Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+486696,network,2026-11-12T03:24:50Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+486697,firewall,2026-11-12T03:24:50Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+486698,eventlog,2026-11-12T03:26:56Z,0,harmless,,Ordinary task record borrowed from the baseline week
+486703,sysmon,2026-11-12T03:29:18Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486704,network,2026-11-12T03:29:18Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486705,network,2026-11-12T03:29:18Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486706,firewall,2026-11-12T03:29:18Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486726,sysmon,2026-11-12T03:30:01Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+486727,network,2026-11-12T03:30:01Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+486728,network,2026-11-12T03:30:01Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+486729,firewall,2026-11-12T03:30:01Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+486736,network,2026-11-12T03:30:27Z,1,command and control,T1071.001,Beacon from SRV-SQL01 (quiet)
+486747,sysmon,2026-11-12T03:30:41Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486748,network,2026-11-12T03:30:41Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486749,network,2026-11-12T03:30:41Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486750,firewall,2026-11-12T03:30:41Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486774,eventlog,2026-11-12T03:29:31Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+486813,sysmon,2026-11-12T03:31:13Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486852,sysmon,2026-11-12T03:32:11Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+486853,network,2026-11-12T03:32:11Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+486854,network,2026-11-12T03:32:11Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+486855,firewall,2026-11-12T03:32:11Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+486858,sysmon,2026-11-12T03:35:01Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486859,network,2026-11-12T03:35:01Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486860,network,2026-11-12T03:35:01Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486861,firewall,2026-11-12T03:35:01Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486862,sysmon,2026-11-12T03:35:27Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486873,sysmon,2026-11-12T03:35:40Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486874,network,2026-11-12T03:35:40Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486875,network,2026-11-12T03:35:40Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486876,firewall,2026-11-12T03:35:40Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486901,sysmon,2026-11-12T03:37:30Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486934,sysmon,2026-11-12T03:39:30Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486935,network,2026-11-12T03:39:30Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486936,network,2026-11-12T03:39:30Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486937,firewall,2026-11-12T03:39:30Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+486974,sysmon,2026-11-12T03:39:07Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486990,sysmon,2026-11-12T03:41:08Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486991,network,2026-11-12T03:41:08Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486992,network,2026-11-12T03:41:08Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+486993,firewall,2026-11-12T03:41:08Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487037,sysmon,2026-11-12T03:43:39Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487048,sysmon,2026-11-12T03:43:46Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487049,network,2026-11-12T03:43:46Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487050,network,2026-11-12T03:43:46Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487051,firewall,2026-11-12T03:43:46Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487065,sysmon,2026-11-12T03:44:50Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+487066,network,2026-11-12T03:44:50Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+487067,network,2026-11-12T03:44:50Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+487068,firewall,2026-11-12T03:44:50Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+487073,sysmon,2026-11-12T03:44:59Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+487074,network,2026-11-12T03:44:59Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+487075,network,2026-11-12T03:44:59Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+487076,firewall,2026-11-12T03:44:59Z,1,command and control,T1071.001,Beacon from OPS-WS-62 (web)
+487104,network,2026-11-12T03:46:17Z,1,command and control,T1071.001,Beacon from SRV-SQL01 (quiet)
+487122,sysmon,2026-11-12T03:46:57Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487123,network,2026-11-12T03:46:57Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487124,network,2026-11-12T03:46:57Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487125,firewall,2026-11-12T03:46:57Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487141,sysmon,2026-11-12T03:47:22Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+487154,sysmon,2026-11-12T03:46:41Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487165,sysmon,2026-11-12T03:46:51Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487179,sysmon,2026-11-12T03:47:04Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+487180,network,2026-11-12T03:47:04Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+487181,network,2026-11-12T03:47:04Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+487182,firewall,2026-11-12T03:47:04Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+487193,sysmon,2026-11-12T03:50:50Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487198,sysmon,2026-11-12T03:50:50Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+487215,sysmon,2026-11-12T03:51:14Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487216,network,2026-11-12T03:51:14Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487217,network,2026-11-12T03:51:14Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487218,firewall,2026-11-12T03:51:14Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487256,sysmon,2026-11-12T03:53:08Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487257,sysmon,2026-11-12T03:53:57Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487258,network,2026-11-12T03:53:57Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487259,network,2026-11-12T03:53:57Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487260,firewall,2026-11-12T03:53:57Z,0,harmless,,Tidewrite on ENG-PC-560 talks to its vendor
+487267,sysmon,2026-11-12T03:54:13Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+487268,network,2026-11-12T03:54:13Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+487269,network,2026-11-12T03:54:13Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+487270,firewall,2026-11-12T03:54:13Z,0,harmless,,Clipnest on DEV-PC-119 talks to its vendor
+487280,sysmon,2026-11-12T03:55:07Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+487281,network,2026-11-12T03:55:07Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+487282,network,2026-11-12T03:55:07Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+487283,firewall,2026-11-12T03:55:07Z,0,harmless,,PlanPeak on HR-WS-508 talks to its vendor
+487295,sysmon,2026-11-12T03:56:18Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487341,network,2026-11-12T03:57:50Z,1,command and control,T1071.001,Beacon from SRV-SQL01 (quiet)

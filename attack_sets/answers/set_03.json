@@ -1,0 +1,256 @@
+{
+ "set": "set_03",
+ "attacked": false,
+ "title": "No attacker: support agent installed on nine workstations",
+ "level": "clean",
+ "outcome": "none",
+ "summary": "No attacker: support agent installed on nine workstations",
+ "attack_start": null,
+ "attack_records": 0,
+ "harmless_injected": 384,
+ "tick_seconds": 120,
+ "live_day_until": "2026-11-12T04:00:00Z",
+ "footholds": [],
+ "c2": [],
+ "persistence": [],
+ "credentials": [],
+ "backdoor_accounts": [],
+ "encrypted_hosts": [],
+ "harmless_changes": [
+  {
+   "host": "WKS02",
+   "hostname": "QA-WS-330",
+   "artifact_id": "art-5618",
+   "type": "service",
+   "name": "LakesideAgent",
+   "command": "C:\\Program Files\\Lakeside Support\\LsAgent.exe",
+   "time": "2026-11-12T00:27:42Z"
+  },
+  {
+   "host": "WKS05",
+   "hostname": "LEGAL-WS-95",
+   "artifact_id": "art-6134",
+   "type": "service",
+   "name": "LakesideAgent",
+   "command": "C:\\Program Files\\Lakeside Support\\LsAgent.exe",
+   "time": "2026-11-12T00:29:09Z"
+  },
+  {
+   "host": "WKS08",
+   "hostname": "DEV-PC-119",
+   "artifact_id": "art-6874",
+   "type": "service",
+   "name": "LakesideAgent",
+   "command": "C:\\Program Files\\Lakeside Support\\LsAgent.exe",
+   "time": "2026-11-12T00:33:03Z"
+  },
+  {
+   "host": "WKS12",
+   "hostname": "FIN-LT-799",
+   "artifact_id": "art-6535",
+   "type": "service",
+   "name": "LakesideAgent",
+   "command": "C:\\Program Files\\Lakeside Support\\LsAgent.exe",
+   "time": "2026-11-12T00:35:56Z"
+  },
+  {
+   "host": "WKS15",
+   "hostname": "HR-WS-508",
+   "artifact_id": "art-7851",
+   "type": "service",
+   "name": "LakesideAgent",
+   "command": "C:\\Program Files\\Lakeside Support\\LsAgent.exe",
+   "time": "2026-11-12T00:39:40Z"
+  },
+  {
+   "host": "WKS19",
+   "hostname": "SALES-LT-320",
+   "artifact_id": "art-6376",
+   "type": "service",
+   "name": "LakesideAgent",
+   "command": "C:\\Program Files\\Lakeside Support\\LsAgent.exe",
+   "time": "2026-11-12T00:41:09Z"
+  },
+  {
+   "host": "WKS21",
+   "hostname": "OPS-WS-62",
+   "artifact_id": "art-6304",
+   "type": "service",
+   "name": "LakesideAgent",
+   "command": "C:\\Program Files\\Lakeside Support\\LsAgent.exe",
+   "time": "2026-11-12T00:44:31Z"
+  },
+  {
+   "host": "WKS24",
+   "hostname": "EXEC-PC-393",
+   "artifact_id": "art-6673",
+   "type": "service",
+   "name": "LakesideAgent",
+   "command": "C:\\Program Files\\Lakeside Support\\LsAgent.exe",
+   "time": "2026-11-12T00:46:05Z"
+  },
+  {
+   "host": "WKS03",
+   "hostname": "EXEC-PC-339",
+   "artifact_id": "art-5530",
+   "type": "service",
+   "name": "LakesideAgent",
+   "command": "C:\\Program Files\\Lakeside Support\\LsAgent.exe",
+   "time": "2026-11-12T00:49:31Z"
+  }
+ ],
+ "stages": [
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator installs a support agent on QA-WS-330",
+   "first": "2026-11-12T00:27:05Z",
+   "last": "2026-11-12T00:27:42Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Support agent on QA-WS-330 talks to its vendor",
+   "first": "2026-11-12T00:28:30Z",
+   "last": "2026-11-12T03:46:54Z",
+   "records": 40
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator installs a support agent on LEGAL-WS-95",
+   "first": "2026-11-12T00:28:47Z",
+   "last": "2026-11-12T00:29:09Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Support agent on LEGAL-WS-95 talks to its vendor",
+   "first": "2026-11-12T00:29:20Z",
+   "last": "2026-11-12T03:40:41Z",
+   "records": 36
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator installs a support agent on DEV-PC-119",
+   "first": "2026-11-12T00:32:55Z",
+   "last": "2026-11-12T00:33:03Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Support agent on DEV-PC-119 talks to its vendor",
+   "first": "2026-11-12T00:33:10Z",
+   "last": "2026-11-12T03:51:51Z",
+   "records": 40
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator installs a support agent on FIN-LT-799",
+   "first": "2026-11-12T00:35:30Z",
+   "last": "2026-11-12T00:35:56Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Support agent on FIN-LT-799 talks to its vendor",
+   "first": "2026-11-12T00:36:30Z",
+   "last": "2026-11-12T03:34:27Z",
+   "records": 36
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator installs a support agent on HR-WS-508",
+   "first": "2026-11-12T00:39:11Z",
+   "last": "2026-11-12T00:39:40Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Support agent on HR-WS-508 talks to its vendor",
+   "first": "2026-11-12T00:40:17Z",
+   "last": "2026-11-12T03:34:48Z",
+   "records": 36
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator installs a support agent on SALES-LT-320",
+   "first": "2026-11-12T00:40:49Z",
+   "last": "2026-11-12T00:41:09Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Support agent on SALES-LT-320 talks to its vendor",
+   "first": "2026-11-12T00:42:03Z",
+   "last": "2026-11-12T03:43:56Z",
+   "records": 36
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator installs a support agent on OPS-WS-62",
+   "first": "2026-11-12T00:43:55Z",
+   "last": "2026-11-12T00:44:31Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Support agent on OPS-WS-62 talks to its vendor",
+   "first": "2026-11-12T00:44:45Z",
+   "last": "2026-11-12T03:48:53Z",
+   "records": 36
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator installs a support agent on EXEC-PC-393",
+   "first": "2026-11-12T00:45:58Z",
+   "last": "2026-11-12T00:46:05Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Support agent on EXEC-PC-393 talks to its vendor",
+   "first": "2026-11-12T00:46:52Z",
+   "last": "2026-11-12T03:39:58Z",
+   "records": 32
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator installs a support agent on EXEC-PC-339",
+   "first": "2026-11-12T00:49:20Z",
+   "last": "2026-11-12T00:49:31Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Support agent on EXEC-PC-339 talks to its vendor",
+   "first": "2026-11-12T00:49:59Z",
+   "last": "2026-11-12T03:43:23Z",
+   "records": 32
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "IT person troubleshooting the network on IT-LT-854",
+   "first": "2026-11-12T02:30:00Z",
+   "last": "2026-11-12T02:33:19Z",
+   "records": 6
+  }
+ ]
+}

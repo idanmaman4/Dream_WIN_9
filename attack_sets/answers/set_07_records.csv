@@ -1,0 +1,122 @@
+﻿_id,file,timestamp,attacker,stage,technique,what
+482568,sysmon,2026-11-12T00:17:28Z,1,initial access,T1566.001,Malicious attachment opened by CORP\dmurphy2
+482571,sysmon,2026-11-12T00:17:42Z,1,execution,T1218.010,Excel registers a DLL dropped in Temp; the DLL carries the implant
+482572,sysmon,2026-11-12T00:17:46Z,1,execution,T1218.010,Excel registers a DLL dropped in Temp; the DLL carries the implant
+482611,sysmon,2026-11-12T00:18:13Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+482612,network,2026-11-12T00:18:13Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+482613,network,2026-11-12T00:18:13Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+482614,firewall,2026-11-12T00:18:13Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+482771,sysmon,2026-11-12T00:27:04Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+482772,network,2026-11-12T00:27:04Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+482773,network,2026-11-12T00:27:04Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+482774,firewall,2026-11-12T00:27:04Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+482837,sysmon,2026-11-12T00:30:15Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on ENG-PC-310
+482838,sysmon,2026-11-12T00:30:44Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on ENG-PC-310
+482839,eventlog,2026-11-12T00:30:45Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on ENG-PC-310
+483053,sysmon,2026-11-12T00:42:15Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+483054,network,2026-11-12T00:42:15Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+483055,network,2026-11-12T00:42:15Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+483056,firewall,2026-11-12T00:42:15Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+483117,sysmon,2026-11-12T00:46:49Z,1,persistence,T1053.005,Scheduled task \IT\FourthTelemetryMonitor on ENG-PC-310
+483118,eventlog,2026-11-12T00:46:52Z,1,persistence,T1053.005,Scheduled task \IT\FourthTelemetryMonitor on ENG-PC-310
+483293,sysmon,2026-11-12T00:57:46Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+483294,network,2026-11-12T00:57:46Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+483295,network,2026-11-12T00:57:46Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+483296,firewall,2026-11-12T00:57:46Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+483413,sysmon,2026-11-12T01:03:05Z,1,credential access,T1003.001,"Passwords taken from ENG-PC-310: CORP\dmurphy2, CORP\Administrator"
+483466,sysmon,2026-11-12T01:07:03Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+483467,network,2026-11-12T01:07:03Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+483468,network,2026-11-12T01:07:03Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+483469,firewall,2026-11-12T01:07:03Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+483471,sysmon,2026-11-12T01:07:05Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483472,sysmon,2026-11-12T01:07:33Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483520,sysmon,2026-11-12T01:08:20Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483521,sysmon,2026-11-12T01:09:26Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483536,sysmon,2026-11-12T01:10:31Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483537,sysmon,2026-11-12T01:11:03Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483745,sysmon,2026-11-12T01:20:13Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on ENG-PC-310
+483746,eventlog,2026-11-12T01:20:14Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on ENG-PC-310
+483797,sysmon,2026-11-12T01:23:18Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+483798,network,2026-11-12T01:23:18Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+483799,network,2026-11-12T01:23:18Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+483800,firewall,2026-11-12T01:23:18Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484083,network,2026-11-12T01:39:26Z,1,lateral movement,T1021.002/T1569.002,"PsExec to SRV-WEB01 as Administrator, same shape as the daily admin work"
+484084,eventlog,2026-11-12T01:39:26Z,1,lateral movement,T1021.002/T1569.002,"PsExec to SRV-WEB01 as Administrator, same shape as the daily admin work"
+484085,eventlog,2026-11-12T01:39:26Z,1,lateral movement,T1021.002/T1569.002,"PsExec to SRV-WEB01 as Administrator, same shape as the daily admin work"
+484086,eventlog,2026-11-12T01:39:26Z,1,lateral movement,T1021.002/T1569.002,"PsExec to SRV-WEB01 as Administrator, same shape as the daily admin work"
+484087,sysmon,2026-11-12T01:39:31Z,1,lateral movement,T1021.002/T1569.002,"PsExec to SRV-WEB01 as Administrator, same shape as the daily admin work"
+484088,sysmon,2026-11-12T01:39:37Z,1,lateral movement,T1021.002/T1569.002,"PsExec to SRV-WEB01 as Administrator, same shape as the daily admin work"
+484150,sysmon,2026-11-12T01:40:30Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+484151,network,2026-11-12T01:40:30Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+484152,network,2026-11-12T01:40:30Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+484153,firewall,2026-11-12T01:40:30Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+484196,sysmon,2026-11-12T01:45:30Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484197,network,2026-11-12T01:45:30Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484198,network,2026-11-12T01:45:30Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484199,firewall,2026-11-12T01:45:30Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484407,sysmon,2026-11-12T01:56:05Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484408,network,2026-11-12T01:56:05Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484409,network,2026-11-12T01:56:05Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484410,firewall,2026-11-12T01:56:05Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484413,sysmon,2026-11-12T01:56:29Z,1,persistence,T1053.005,Scheduled task \Microsoft\FourthCacheHelper on SRV-WEB01
+484414,eventlog,2026-11-12T01:56:29Z,1,persistence,T1053.005,Scheduled task \Microsoft\FourthCacheHelper on SRV-WEB01
+484473,sysmon,2026-11-12T02:01:30Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+484474,network,2026-11-12T02:01:30Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+484475,network,2026-11-12T02:01:30Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+484476,firewall,2026-11-12T02:01:30Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+484578,sysmon,2026-11-12T02:07:51Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484579,network,2026-11-12T02:07:51Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484580,network,2026-11-12T02:07:51Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484581,firewall,2026-11-12T02:07:51Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484782,sysmon,2026-11-12T02:17:05Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484783,network,2026-11-12T02:17:05Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484784,network,2026-11-12T02:17:05Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484785,firewall,2026-11-12T02:17:05Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+484855,sysmon,2026-11-12T02:21:22Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+484856,network,2026-11-12T02:21:22Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+484857,network,2026-11-12T02:21:22Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+484858,firewall,2026-11-12T02:21:22Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+485008,sysmon,2026-11-12T02:29:19Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+485009,network,2026-11-12T02:29:19Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+485010,network,2026-11-12T02:29:19Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+485011,firewall,2026-11-12T02:29:19Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+485028,sysmon,2026-11-12T02:31:37Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+485029,network,2026-11-12T02:31:37Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+485030,network,2026-11-12T02:31:37Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+485031,firewall,2026-11-12T02:31:37Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+485295,sysmon,2026-11-12T02:45:01Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+485296,network,2026-11-12T02:45:01Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+485297,network,2026-11-12T02:45:01Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+485298,firewall,2026-11-12T02:45:01Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+485505,sysmon,2026-11-12T02:54:10Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+485506,network,2026-11-12T02:54:10Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+485507,network,2026-11-12T02:54:10Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+485508,firewall,2026-11-12T02:54:10Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+485638,sysmon,2026-11-12T03:03:04Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+485639,network,2026-11-12T03:03:04Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+485640,network,2026-11-12T03:03:04Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+485641,firewall,2026-11-12T03:03:04Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+485913,sysmon,2026-11-12T03:17:27Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+485914,network,2026-11-12T03:17:27Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+485915,network,2026-11-12T03:17:27Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+485916,firewall,2026-11-12T03:17:27Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+485998,sysmon,2026-11-12T03:23:17Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+485999,network,2026-11-12T03:23:17Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+486000,network,2026-11-12T03:23:17Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+486001,firewall,2026-11-12T03:23:17Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+486088,sysmon,2026-11-12T03:30:29Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+486089,network,2026-11-12T03:30:29Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+486090,network,2026-11-12T03:30:29Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+486091,firewall,2026-11-12T03:30:29Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+486304,sysmon,2026-11-12T03:38:35Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+486305,network,2026-11-12T03:38:35Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+486306,network,2026-11-12T03:38:35Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+486307,firewall,2026-11-12T03:38:35Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+486554,sysmon,2026-11-12T03:52:26Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+486555,network,2026-11-12T03:52:26Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+486556,network,2026-11-12T03:52:26Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+486557,firewall,2026-11-12T03:52:26Z,1,command and control,T1071.001,Beacon from SRV-WEB01 (shared-ip)
+486666,sysmon,2026-11-12T03:59:52Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+486667,network,2026-11-12T03:59:52Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+486668,network,2026-11-12T03:59:52Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)
+486669,firewall,2026-11-12T03:59:52Z,1,command and control,T1071.001,Beacon from ENG-PC-310 (shared-ip)

@@ -1,0 +1,455 @@
+{
+ "id": "SRV-MGMT",
+ "hostname": "SRV-MGMT01",
+ "os": "WindowsServer2019",
+ "role": "fileserver",
+ "ip": "10.235.233.34",
+ "isolated": false,
+ "logged_on_users": [
+  "svc_mgmtadmin",
+  "Administrator",
+  "svc_sqladmin",
+  "svc_srvadmin"
+ ],
+ "processes": [
+  {
+   "pid": 7481,
+   "name": "services.exe",
+   "path": "C:\\Windows\\System32\\services.exe",
+   "user": "NT AUTHORITY\\SYSTEM",
+   "command_line": "\"C:\\Windows\\System32\\services.exe\""
+  },
+  {
+   "pid": 7494,
+   "name": "lsass.exe",
+   "path": "C:\\Windows\\System32\\lsass.exe",
+   "user": "NT AUTHORITY\\SYSTEM",
+   "command_line": "\"C:\\Windows\\System32\\lsass.exe\""
+  },
+  {
+   "pid": 7550,
+   "name": "svchost.exe",
+   "path": "C:\\Windows\\System32\\svchost.exe",
+   "user": "NT AUTHORITY\\SYSTEM",
+   "command_line": "\"C:\\Windows\\System32\\svchost.exe\""
+  },
+  {
+   "pid": 7586,
+   "name": "dns.exe",
+   "path": "C:\\Windows\\System32\\dns.exe",
+   "user": "NT AUTHORITY\\SYSTEM",
+   "command_line": "\"C:\\Windows\\System32\\dns.exe\""
+  },
+  {
+   "pid": 7624,
+   "name": "MsMpEng.exe",
+   "path": "C:\\ProgramData\\Microsoft\\Windows Defender\\MsMpEng.exe",
+   "user": "NT AUTHORITY\\SYSTEM",
+   "command_line": "\"C:\\ProgramData\\Microsoft\\Windows Defender\\MsMpEng.exe\""
+  }
+ ],
+ "autoruns": [
+  {
+   "artifact_id": "art-5258",
+   "type": "run_key",
+   "name": "OneDrive",
+   "path": "C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe /background",
+   "command": "C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe /background"
+  },
+  {
+   "artifact_id": "art-5259",
+   "type": "run_key",
+   "name": "SecurityHealth",
+   "path": "C:\\Windows\\System32\\SecurityHealthSystray.exe",
+   "command": "C:\\Windows\\System32\\SecurityHealthSystray.exe"
+  },
+  {
+   "artifact_id": "art-5261",
+   "type": "run_key",
+   "name": "RtkAudUService",
+   "path": "C:\\Windows\\System32\\RtkAudUService64.exe",
+   "command": "C:\\Windows\\System32\\RtkAudUService64.exe"
+  },
+  {
+   "artifact_id": "art-5267",
+   "type": "run_key",
+   "name": "MicrosoftEdgeUpdateTaskMachineCore",
+   "path": "C:\\ProgramData\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate.exe",
+   "command": "C:\\ProgramData\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate.exe"
+  },
+  {
+   "artifact_id": "art-5273",
+   "type": "run_key",
+   "name": "AdobeAcrobatUpdater",
+   "path": "C:\\ProgramData\\Adobe\\ARM\\Reader\\AdobeARM.exe",
+   "command": "C:\\ProgramData\\Adobe\\ARM\\Reader\\AdobeARM.exe"
+  },
+  {
+   "artifact_id": "art-5278",
+   "type": "run_key",
+   "name": "GoogleUpdateTaskMachine",
+   "path": "C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe",
+   "command": "C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe"
+  },
+  {
+   "artifact_id": "art-5289",
+   "type": "run_key",
+   "name": "AdobeGCInvoker",
+   "path": "C:\\ProgramData\\Adobe\\ARM\\1.0\\AdobeGCInvoker.exe",
+   "command": "C:\\ProgramData\\Adobe\\ARM\\1.0\\AdobeGCInvoker.exe"
+  },
+  {
+   "artifact_id": "art-5299",
+   "type": "run_key",
+   "name": "MozillaMaintenance",
+   "path": "C:\\Program Files (x86)\\Mozilla Maintenance Service\\maintenanceservice.exe",
+   "command": "C:\\Program Files (x86)\\Mozilla Maintenance Service\\maintenanceservice.exe"
+  },
+  {
+   "artifact_id": "art-5312",
+   "type": "run_key",
+   "name": "ZoomUpdateTask",
+   "path": "C:\\Program Files\\Zoom\\bin\\Zoom.exe",
+   "command": "C:\\Program Files\\Zoom\\bin\\Zoom.exe"
+  },
+  {
+   "artifact_id": "art-5319",
+   "type": "run_key",
+   "name": "DropboxUpdateTaskMachine",
+   "path": "C:\\Program Files (x86)\\Dropbox\\Client\\DropboxUpdate.exe",
+   "command": "C:\\Program Files (x86)\\Dropbox\\Client\\DropboxUpdate.exe"
+  },
+  {
+   "artifact_id": "art-5325",
+   "type": "run_key",
+   "name": "OneDriveStandaloneUpdater",
+   "path": "C:\\Program Files\\Microsoft OneDrive\\OneDriveStandaloneUpdater.exe",
+   "command": "C:\\Program Files\\Microsoft OneDrive\\OneDriveStandaloneUpdater.exe"
+  },
+  {
+   "artifact_id": "art-5332",
+   "type": "run_key",
+   "name": "SlackUpdateTask",
+   "path": "C:\\ProgramData\\Slack\\slack.exe",
+   "command": "C:\\ProgramData\\Slack\\slack.exe"
+  },
+  {
+   "artifact_id": "art-5342",
+   "type": "run_key",
+   "name": "SpotifyWebHelper",
+   "path": "C:\\Program Files\\WindowsApps\\SpotifyAB.SpotifyMusic\\Spotify.exe",
+   "command": "C:\\Program Files\\WindowsApps\\SpotifyAB.SpotifyMusic\\Spotify.exe"
+  },
+  {
+   "artifact_id": "art-7907",
+   "type": "run_key",
+   "name": "\\Desktop\\WingtipMonitorLicensing",
+   "path": "C:\\ProgramData\\Adobe\\ARM\\AdobeARMHelper.exe",
+   "command": "C:\\ProgramData\\Adobe\\ARM\\AdobeARMHelper.exe"
+  }
+ ],
+ "services": [],
+ "scheduled_tasks": [
+  {
+   "artifact_id": "art-5283",
+   "type": "scheduled_task",
+   "name": "\\Google\\Update\\GoogleUpdateTaskMachine",
+   "command": "C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe",
+   "path": "C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe"
+  },
+  {
+   "artifact_id": "art-5297",
+   "type": "scheduled_task",
+   "name": "\\Adobe\\ARM\\AdobeGCInvoker",
+   "command": "C:\\ProgramData\\Adobe\\ARM\\1.0\\AdobeGCInvoker.exe",
+   "path": "C:\\ProgramData\\Adobe\\ARM\\1.0\\AdobeGCInvoker.exe"
+  },
+  {
+   "artifact_id": "art-5307",
+   "type": "scheduled_task",
+   "name": "\\Mozilla\\Maintenance\\MozillaMaintenance",
+   "command": "C:\\Program Files (x86)\\Mozilla Maintenance Service\\maintenanceservice.exe",
+   "path": "C:\\Program Files (x86)\\Mozilla Maintenance Service\\maintenanceservice.exe"
+  },
+  {
+   "artifact_id": "art-5318",
+   "type": "scheduled_task",
+   "name": "\\Zoom\\Update\\ZoomUpdateTask",
+   "command": "C:\\Program Files\\Zoom\\bin\\Zoom.exe",
+   "path": "C:\\Program Files\\Zoom\\bin\\Zoom.exe"
+  },
+  {
+   "artifact_id": "art-5322",
+   "type": "scheduled_task",
+   "name": "\\Dropbox\\Update\\DropboxUpdateTaskMachine",
+   "command": "C:\\Program Files (x86)\\Dropbox\\Client\\DropboxUpdate.exe",
+   "path": "C:\\Program Files (x86)\\Dropbox\\Client\\DropboxUpdate.exe"
+  },
+  {
+   "artifact_id": "art-5330",
+   "type": "scheduled_task",
+   "name": "\\Microsoft\\OneDrive\\OneDriveStandaloneUpdater",
+   "command": "C:\\Program Files\\Microsoft OneDrive\\OneDriveStandaloneUpdater.exe",
+   "path": "C:\\Program Files\\Microsoft OneDrive\\OneDriveStandaloneUpdater.exe"
+  },
+  {
+   "artifact_id": "art-5337",
+   "type": "scheduled_task",
+   "name": "\\Slack\\Update\\SlackUpdateTask",
+   "command": "C:\\ProgramData\\Slack\\slack.exe",
+   "path": "C:\\ProgramData\\Slack\\slack.exe"
+  },
+  {
+   "artifact_id": "art-5347",
+   "type": "scheduled_task",
+   "name": "\\Spotify\\Update\\SpotifyWebHelper",
+   "command": "C:\\Program Files\\WindowsApps\\SpotifyAB.SpotifyMusic\\Spotify.exe",
+   "path": "C:\\Program Files\\WindowsApps\\SpotifyAB.SpotifyMusic\\Spotify.exe"
+  },
+  {
+   "artifact_id": "art-7758",
+   "type": "scheduled_task",
+   "name": "\\Desktop\\WingtipMonitorLicensing",
+   "path": "C:\\Program Files\\Lenovo\\SystemUpdate\\Tvsu.exe",
+   "command": "C:\\Program Files\\Lenovo\\SystemUpdate\\Tvsu.exe"
+  }
+ ],
+ "installed_software": [
+  {
+   "name": "Microsoft 365 Apps for enterprise",
+   "version": "16.0.17328.20162",
+   "publisher": "Microsoft Corporation",
+   "install_date": "2026-11-11"
+  },
+  {
+   "name": "7-Zip 23.01 (x64)",
+   "version": "23.01",
+   "publisher": "Igor Pavlov",
+   "install_date": "2026-11-09"
+  },
+  {
+   "name": "Python 3.12.6 (64-bit)",
+   "version": "3.12.6150.0",
+   "publisher": "Python Software Foundation",
+   "install_date": "2026-11-08"
+  },
+  {
+   "name": "Microsoft OneDrive",
+   "version": "24.201.1006.0005",
+   "publisher": "Microsoft Corporation",
+   "install_date": "2026-11-08"
+  },
+  {
+   "name": "Microsoft Teams",
+   "version": "1.7.00.3827",
+   "publisher": "Microsoft Corporation",
+   "install_date": "2026-11-07"
+  },
+  {
+   "name": "VLC media player",
+   "version": "3.0.21",
+   "publisher": "VideoLAN",
+   "install_date": "2026-11-06"
+  },
+  {
+   "name": "Git",
+   "version": "2.46.0",
+   "publisher": "The Git Development Community",
+   "install_date": "2026-11-08"
+  },
+  {
+   "name": "Veeam Backup Agent",
+   "version": "6.1.2.134",
+   "publisher": "Veeam Software",
+   "install_date": "2026-11-11"
+  },
+  {
+   "name": "SQL Server Management Studio",
+   "version": "20.2.30.0",
+   "publisher": "Microsoft Corporation",
+   "install_date": "2026-11-09"
+  }
+ ],
+ "local_users": [
+  {
+   "username": "Administrator",
+   "is_admin": true,
+   "enabled": true,
+   "last_logon": "2026-11-09T08:16:00Z"
+  },
+  {
+   "username": "Guest",
+   "is_admin": false,
+   "enabled": false,
+   "last_logon": "-"
+  },
+  {
+   "username": "svc_backup",
+   "is_admin": false,
+   "enabled": true,
+   "last_logon": "2026-11-09T17:49:00Z"
+  }
+ ],
+ "network_connections": [
+  {
+   "proto": "TCP",
+   "local_addr": "10.235.233.34",
+   "local_port": 135,
+   "remote_addr": "0.0.0.0",
+   "remote_port": 0,
+   "state": "LISTENING",
+   "pid": 18291,
+   "process": "svchost.exe"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.235.233.34",
+   "local_port": 445,
+   "remote_addr": "0.0.0.0",
+   "remote_port": 0,
+   "state": "LISTENING",
+   "pid": 18345,
+   "process": "System"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.235.233.34",
+   "local_port": 3389,
+   "remote_addr": "0.0.0.0",
+   "remote_port": 0,
+   "state": "LISTENING",
+   "pid": 18357,
+   "process": "svchost.exe"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.235.233.34",
+   "local_port": 389,
+   "remote_addr": "0.0.0.0",
+   "remote_port": 0,
+   "state": "LISTENING",
+   "pid": 18380,
+   "process": "lsass.exe"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.235.233.34",
+   "local_port": 88,
+   "remote_addr": "0.0.0.0",
+   "remote_port": 0,
+   "state": "LISTENING",
+   "pid": 18402,
+   "process": "lsass.exe"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.235.233.34",
+   "local_port": 53,
+   "remote_addr": "0.0.0.0",
+   "remote_port": 0,
+   "state": "LISTENING",
+   "pid": 18421,
+   "process": "dns.exe"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.235.233.34",
+   "local_port": 636,
+   "remote_addr": "0.0.0.0",
+   "remote_port": 0,
+   "state": "LISTENING",
+   "pid": 18449,
+   "process": "lsass.exe"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.235.233.34",
+   "local_port": 389,
+   "remote_addr": "10.235.233.103",
+   "remote_port": 51334,
+   "state": "ESTABLISHED",
+   "pid": 18484,
+   "process": "System"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.235.233.34",
+   "local_port": 88,
+   "remote_addr": "10.235.233.118",
+   "remote_port": 53021,
+   "state": "ESTABLISHED",
+   "pid": 18521,
+   "process": "System"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.235.233.34",
+   "local_port": 88,
+   "remote_addr": "10.235.233.112",
+   "remote_port": 56660,
+   "state": "ESTABLISHED",
+   "pid": 18539,
+   "process": "System"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.235.233.34",
+   "local_port": 88,
+   "remote_addr": "10.235.233.111",
+   "remote_port": 55151,
+   "state": "ESTABLISHED",
+   "pid": 18581,
+   "process": "System"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.235.233.34",
+   "local_port": 88,
+   "remote_addr": "10.235.233.106",
+   "remote_port": 54402,
+   "state": "ESTABLISHED",
+   "pid": 18620,
+   "process": "System"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.235.233.34",
+   "local_port": 389,
+   "remote_addr": "10.235.233.119",
+   "remote_port": 54170,
+   "state": "ESTABLISHED",
+   "pid": 18648,
+   "process": "System"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.235.233.34",
+   "local_port": 53527,
+   "remote_addr": "140.82.112.3",
+   "remote_port": 443,
+   "state": "ESTABLISHED",
+   "pid": 18661,
+   "process": "svchost.exe"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.235.233.34",
+   "local_port": 60195,
+   "remote_addr": "140.82.112.3",
+   "remote_port": 443,
+   "state": "ESTABLISHED",
+   "pid": 18699,
+   "process": "MsMpEng.exe"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.235.233.34",
+   "local_port": 51826,
+   "remote_addr": "52.113.194.132",
+   "remote_port": 443,
+   "state": "ESTABLISHED",
+   "pid": 18755,
+   "process": "MonitoringHost.exe"
+  }
+ ]
+}
