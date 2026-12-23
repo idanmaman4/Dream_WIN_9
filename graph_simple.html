@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Log graph</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;grid-template:auto 1fr/210px 1fr 340px;font:13px/1.4 system-ui;background:#f6f7f9;color:#1b1f24}
+header{grid-column:1/-1;display:flex;gap:10px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1px solid #d9dde3}
+aside{overflow:auto;padding:10px;background:#fff}main{position:relative;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+button,select,input{font:inherit;padding:4px 8px;border:1px solid #ccd2da;border-radius:6px;background:#fff}button{cursor:pointer}
+#tip{position:absolute;pointer-events:none;background:#1b1f24;color:#fff;padding:3px 8px;border-radius:5px;max-width:420px;font-size:12px}
+label{display:flex;gap:6px;align-items:center}label i{width:10px;height:10px;border-radius:3px;flex:none}label b{margin-left:auto;font-weight:400;color:#667}
+.row{border-top:1px solid #e4e7ec;padding:5px 0;overflow-wrap:anywhere;cursor:pointer}.row:hover{background:#f1f4f8}.new{color:#c4161c;font-weight:600}.soft{color:#667}h2{font-size:15px;margin:0 0 4px;overflow-wrap:anywhere}h3{font-size:12px;margin:12px 0 4px;color:#667}
+[hidden]{display:none!important}</style></head><body>
+<header><b>Log graph</b><select id="data" aria-label="Data set"></select><input id="q" type="search" list="names" placeholder="Search machine, account, program, IP" size="34" aria-label="Search"><datalist id="names"></datalist>
+<label><input type="checkbox" id="onlynew">Only new today</label><button id="fit">Show everything</button><span id="info" class="soft"></span></header>
+<aside><b>Kinds of links</b><br><button id="all">All</button> <button id="none">None</button><div id="legend"></div></aside>
+<main><canvas id="c"></canvas><div id="tip" hidden></div></main><aside id="panel"></aside>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),c=$("c"),x=c.getContext("2d"),RED="#d11a20",W=1920,H=1040;
+let G,N,E,at,pos,tiles,agg,sel=null,hov=null,off=new Set(),view={s:1,x:0,y:0},name,story,mark=null,dirty=true;
+const el=(t,s,k)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;if(k)e.className=k;return e};
+const api=async(p,q={})=>{const r=await fetch("/api/"+p+"?"+new URLSearchParams({data:name||"",...q})),j=await r.json();if(!r.ok)throw Error(j.error);return j};
+const TC={process:"#00a67d",account:"#f47230",address:"#257de0",domain:"#5aa2ee",door:"#1c4f91",service:"#ee7fac",task:"#c95d8c",file:"#f2a600",program_file:"#c98900",folder:"#e3c477",drive:"#8a6200",site:"#6a4ce2",url:"#9887ef",share:"#008a17",ticket_service:"#7a8391",bundle:"#7a8391",product:"#55606e",group:"#a3410c",machine:"#1b1f24"};
+const col=e=>e.status=="new"&&!e.routine?RED:G.families[G.edge_types[e.type].family].color_light;
+const hidden=e=>off.has(e.type)||($("onlynew").checked&&(e.status!="new"||e.routine));
+function layout(){pos={};tiles={};const by=t=>G.nodes.filter(n=>t.includes(n.type)&&!n.host).sort((a,b)=>(b.base+b.live)-(a.base+a.live));
+ const col1=(L,X,y0,y1)=>L.forEach((n,i)=>pos[n.id]=[X,y0+(i+.5)*Math.min(26,(y1-y0)/L.length)]);
+ col1(by(["account"]).sort((a,b)=>a.label.localeCompare(b.label)),30,40,780);col1(by(["group","ticket_service","share","product"]),30,820,1030);
+ const ms=G.nodes.filter(n=>n.type=="machine").sort((a,b)=>((a.role=="dc"?0:a.role=="workstation"?2:1)-(b.role=="dc"?0:b.role=="workstation"?2:1))||a.label.localeCompare(b.label)),C=7,R=Math.ceil(ms.length/C),tw=158,th=Math.min(148,740/R);
+ ms.forEach((m,i)=>{const X=210+i%C*tw,Y=40+(i/C|0)*th;tiles[m.id]={x:X,y:Y,w:tw-12,h:th-12,m};pos[m.id]=[X+8,Y+10]});
+ // inside a machine: the process tree on top (parent left, child right), then doors, services, tasks
+ const order=["door","service","task","account","share"];
+ ms.forEach(m=>{const t=tiles[m.id],F=forest(m.id),rows=F.rows.length||1,deep=Math.max(1,...F.rows.map(r=>r[1])),O=G.nodes.filter(n=>n.host==m.id&&n.type!="process").sort((a,b)=>order.indexOf(a.type)-order.indexOf(b.type)||a.label.localeCompare(b.label)),k=22,or=Math.ceil(O.length/k),ph=t.h-26-or*6;
+  F.rows.forEach(([n,d],i)=>pos[n.id]=[t.x+8+d*(t.w-45)/deep,t.y+20+(i+.5)*ph/rows]);
+  O.forEach((n,i)=>pos[n.id]=[t.x+8+(i%k)*(t.w-14)/k,t.y+t.h-or*6+(i/k|0)*6])});
+ const kids={};G.nodes.forEach(n=>{if(n.parent)(kids[n.parent]=kids[n.parent]||[]).push(n)});
+ const tree=(roots,put)=>{let leaf=0,deep=1;const go=(n,d)=>{deep=Math.max(deep,d);const k=(kids[n.id]||[]).sort((a,b)=>a.label.localeCompare(b.label));const v=k.length?k.map(q=>go(q,d+1)).reduce((a,b)=>a+b)/k.length:leaf++;put[n.id]=[v,d];return v};roots.forEach(r=>go(r,0));return[Math.max(leaf,1),deep]};
+ let p={},[l,d]=tree(by(["drive"]),p);for(const i in p)pos[i]=[215+p[i][0]*1085/l,805+p[i][1]*215/d];
+ const ext=by(["address","domain","bundle"]);col1(ext.filter(n=>n.type!="address"),1345,40,1030);col1(ext.filter(n=>n.type=="address"),1510,40,1030);
+ p={};[l,d]=tree(by(["site"]),p);for(const i in p)pos[i]=[1650+p[i][1]*230/d,40+(p[i][0]+.5)*990/l];
+ G.nodes.forEach(n=>{if(!pos[n.id])pos[n.id]=[20,1035]})}
+// each program hangs under the parent that started it most often; rows come out in reading order
+function forest(m){const P=G.nodes.filter(n=>n.host==m&&n.type=="process"),ids=new Set(P.map(n=>n.id)),up={},kids={},rows=[],seen=new Set();
+ P.forEach(n=>{const e=(at[n.id]||[]).filter(e=>e.type=="CREATED"&&e.b==n.id&&e.a!=n.id&&ids.has(e.a)).sort((a,b)=>b.count-a.count)[0];if(e){up[n.id]=e;(kids[e.a]=kids[e.a]||[]).push(n)}});
+ const go=(n,d)=>{if(seen.has(n.id))return;seen.add(n.id);rows.push([n,d,up[n.id]]);(kids[n.id]||[]).sort((a,b)=>a.label.localeCompare(b.label)).forEach(k=>go(k,d+1))};
+ P.filter(n=>!up[n.id]).sort((a,b)=>(kids[b.id]||[]).length-(kids[a.id]||[]).length).forEach(n=>go(n,0));P.forEach(n=>go(n,0));return{rows}}
+const box=n=>n.host||(n.type=="url"||n.type=="site"?root(n).id:n.id);
+const root=n=>{while(n.parent)n=N[n.parent];return n};
+function build(){N=Object.fromEntries(G.nodes.map(n=>[n.id,n]));E=Object.fromEntries(G.edges.map(e=>[e.id,e]));at={};G.edges.forEach(e=>{(at[e.a]=at[e.a]||[]).push(e);if(e.a!=e.b)(at[e.b]=at[e.b]||[]).push(e)});layout();
+ agg={};G.edges.forEach(e=>{if(e.part_of||G.edge_types[e.type].structural)return;const a=box(N[e.a]),b=box(N[e.b]);if(a==b)return;const isNew=e.status=="new"&&!e.routine,k=[a,b,e.type,isNew].join("|"),g=agg[k]=agg[k]||{a,b,type:e.type,status:isNew?"new":"both",count:0};g.count+=e.count});agg=Object.values(agg).sort((a,b)=>(a.status=="new")-(b.status=="new"));
+ const n={};G.edges.forEach(e=>n[e.type]=(n[e.type]||0)+1);const L=$("legend");L.replaceChildren();
+ for(const[f,F]of Object.entries(G.families)){const ts=Object.keys(n).filter(t=>G.edge_types[t].family==f);if(!ts.length)continue;L.append(el("h3",F.label));ts.forEach(t=>{const l=el("label"),b=el("input"),i=el("i");b.type="checkbox";b.checked=!off.has(t);b.onchange=()=>{b.checked?off.delete(t):off.add(t);dirty=true};i.style.background=F.color_light;l.title=G.edge_types[t].about;l.append(b,i,el("span",G.edge_types[t].label),el("b",n[t].toLocaleString()));L.append(l)})}
+ $("names").replaceChildren(...G.nodes.slice(0,3000).map(n=>{const o=el("option");o.value=n.host&&n.type!="machine"?n.label+" @ "+N[n.host].label:n.label;n.key=o.value;return o}));
+ $("info").textContent=`${G.nodes.length.toLocaleString()} things, ${G.edges.length.toLocaleString()} links, today = ${G.meta.live_day}`}
+function line(e,a,b,w,al,i=0,lab){const[ax,ay]=pos[a],[bx,by]=pos[b],dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy)||1,k=(.12*d+i*9)*(a<b?1:-1)*.8,mx=(ax+bx)/2-dy/d*k,my=(ay+by)/2+dx/d*k;x.globalAlpha=al;x.strokeStyle=x.fillStyle=col(e);x.lineWidth=w;x.beginPath();x.moveTo(ax,ay);x.quadraticCurveTo(mx,my,bx,by);x.stroke();
+ if(lab){const t=Math.atan2(by-my,bx-mx),s=5/Math.sqrt(view.s)+w;x.beginPath();x.moveTo(bx,by);x.lineTo(bx-s*Math.cos(t-.4),by-s*Math.sin(t-.4));x.lineTo(bx-s*Math.cos(t+.4),by-s*Math.sin(t+.4));x.fill();labels.push([(ax+2*mx+bx)/4,(ay+2*my+by)/4,G.edge_types[e.type].label+" ×"+e.count.toLocaleString(),col(e)])}}
+// parent -> child inside a machine, drawn like a folder tree
+function elbow(e,al,lab){const[ax,ay]=pos[e.a],[bx,by]=pos[e.b];x.globalAlpha=al;x.strokeStyle=x.fillStyle=col(e);x.lineWidth=(e.status=="new"&&!e.routine?1:.35)+Math.log10(1+e.count)*.15;if(bx<=ax)return line(e,e.a,e.b,x.lineWidth,al*.6,1);x.beginPath();x.moveTo(ax,ay);x.lineTo(ax,by);x.lineTo(bx-2.5,by);x.stroke();
+ if(view.s>2){x.beginPath();x.moveTo(bx-2,by);x.lineTo(bx-4.5,by-1.3);x.lineTo(bx-4.5,by+1.3);x.fill()}if(view.s>4.5||(lab&&view.s>1.2))labels.push([(ax+bx)/2,by-.6,"started ×"+e.count.toLocaleString(),col(e)])}
+let labels=[];
+function draw(){requestAnimationFrame(draw);if(!dirty||!G)return;dirty=false;const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!=w*r||c.height!=h*r){c.width=w*r;c.height=h*r}
+ x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);x.setTransform(r*view.s,0,0,r*view.s,r*view.x,r*view.y);labels=[];const f=sel||hov,z=view.s;let es=mark?mark.edges.map(i=>E[i]).filter(Boolean):null,near=null;
+ if(!es&&f){const inside=f.type=="machine";es=(at[f.id]||[]).slice();if(inside)G.nodes.forEach(n=>{if(n.host==f.id&&n.type=="door")es.push(...(at[n.id]||[]))});es=es.filter(e=>!hidden(e)&&e.type!="RUNS_ON")}
+ const open=!mark&&sel&&sel.type=="machine";let back=[];if(open){back=es;es=G.edges.filter(e=>["CREATED","READ_MEMORY"].includes(e.type)&&N[e.b].host==sel.id&&!hidden(e))}
+ if(es){near=new Set(f?[f.id]:mark.nodes);es.forEach(e=>{near.add(e.a);near.add(e.b)});for(const i of[...near])if(N[i].host)near.add(N[i].host);if(open)G.nodes.forEach(n=>{if(n.host==sel.id&&n.type=="process")near.add(n.id)})}
+ x.globalAlpha=1;for(const t of Object.values(tiles)){x.fillStyle="#fff";x.strokeStyle=t.m.flag?RED:"#c3cad3";x.lineWidth=(t.m.flag?2:1)/Math.max(1,z*.7);x.beginPath();x.roundRect(t.x,t.y,t.w,t.h,6);x.fill();x.stroke()}
+ if(!es)agg.forEach(e=>{if(!hidden(e))line(e,e.a,e.b,.4+Math.log10(1+e.count)*.5,e.status=="new"?.75:.07)});
+ G.edges.forEach(e=>{if(hidden(e))return;if(e.type=="CONTAINS"&&!es)line(e,e.a,e.b,.5,.5);else if(e.type=="CREATED")elbow(e,es&&!es.includes(e)?.1:.85,!!es&&es.includes(e))});
+ back.forEach(e=>{if(!G.edge_types[e.type].structural)line(e,e.a,e.b,.5/Math.sqrt(z),e.status=="new"&&!e.routine?.35:.08)});
+ if(es){const m={};es.filter(e=>!(e.type=="CREATED"&&pos[e.b][0]>pos[e.a][0])).slice(0,900).forEach(e=>{const k=[e.a,e.b].sort().join();m[k]=(m[k]??-1)+1;line(e,e.a,e.b,(.6+Math.log10(1+e.count)*.7)/Math.sqrt(z),.85,m[k],true)})}
+ for(const n of G.nodes){if(n.type=="machine")continue;const[X,Y]=pos[n.id],R=n.type=="process"?1.6:n.host?2:3.2;x.globalAlpha=near&&!near.has(n.id)?.18:1;x.fillStyle=TC[n.type]||"#777";x.beginPath();["process","account","address","machine"].includes(n.type)?x.arc(X,Y,R,0,7):x.rect(X-R,Y-R,2*R,2*R);x.fill();if(n.flag||(n.status=="new"&&n.type=="process")){x.strokeStyle=RED;x.lineWidth=1;x.stroke()}}
+ x.setTransform(r,0,0,r,0,0);const used=[],S=(X,Y)=>[X*z+view.x,Y*z+view.y],put=(t,X,Y,size,color,bold,force)=>{x.font=(bold?"600 ":"")+size+"px system-ui";const q=x.measureText(t).width;if(X>w||Y>h||X+q<0||Y<0)return true;if(!force&&used.some(u=>X<u[2]&&X+q>u[0]&&Y-size<u[3]&&Y>u[1]))return false;used.push([X,Y-size,X+q,Y]);x.lineWidth=3;x.strokeStyle="#f6f7f9";x.strokeText(t,X,Y);x.fillStyle=color;x.fillText(t,X,Y);return true};
+ x.globalAlpha=1;for(const[t,X,Y]of[["ACCOUNTS",20,30],["MACHINES",210,30],["FILES  (drive, folders, files)",210,797],["NAMES",1340,30],["ADDRESSES",1500,30],["WEBSITES",1640,30],["SHARES, TICKETS, OTHER",20,812]]){const q=S(X,Y);put(t,q[0],q[1],11,"#667",true)}
+ for(const t of Object.values(tiles)){const q=S(t.x+6,t.y+13);x.globalAlpha=near&&!near.has(t.m.id)?.4:1;put(t.m.label+(z>1.6&&t.m.role?"  ("+t.m.role+")":""),q[0],q[1],Math.min(15,Math.max(10,11*z)),t.m.flag?RED:"#1b1f24",true,true)}
+ x.globalAlpha=1;
+ const L=near?[...near].map(i=>N[i]).sort((a,b)=>(b===f)-(a===f)||(b.type=="process")-(a.type=="process")):G.nodes;for(const n of L){if(n.type=="machine")continue;if(!near&&(n.host||["url","file","program_file","folder"].includes(n.type))&&z<2.6)continue;const q=S(pos[n.id][0],pos[n.id][1]);{const t=n.label.slice(0,48),sz=near?12:Math.min(12,9+z),bold=!!f&&n.id==f.id,g=4+2*z,base=q[1]+(n.type=="process"?-2:4);
+  // a named thing is never dropped just because its neighbour is close: try right, left, above, below
+  if(!put(t,q[0]+g,base,sz,"#1b1f24",bold)&&near&&near.size<60){const tw=x.measureText(t).width;(q[0]-g-tw>0&&put(t,q[0]-g-tw,base,sz,"#1b1f24",bold))||put(t,q[0]-tw/2,q[1]-g-6,sz,"#1b1f24",bold)||put(t,q[0]-tw/2,q[1]+g+13,sz,"#1b1f24",bold)}}}
+ x.globalAlpha=1;labels.slice(0,250).forEach(l=>{const q=S(l[0],l[1]);put(l[2],q[0]-20,q[1],11,l[3],true)});}
+const pick=(X,Y)=>{const a=(X-view.x)/view.s,b=(Y-view.y)/view.s;let best=null,d=9/Math.sqrt(view.s);for(const n of G.nodes){const p=pos[n.id],q=Math.hypot(p[0]-a,p[1]-b);if(n.type!="machine"&&q<d){d=q;best=n}}if(best)return best;for(const t of Object.values(tiles))if(a>t.x&&a<t.x+t.w&&b>t.y&&b<t.y+t.h)return t.m;return null};
+const fit=()=>{view.s=Math.min(c.clientWidth/W,c.clientHeight/H);view.x=(c.clientWidth-W*view.s)/2;view.y=(c.clientHeight-H*view.s)/2;dirty=true};
+const go=(ids)=>{const P=ids.map(i=>pos[i]).filter(Boolean);if(!P.length)return;const a=Math.min(...P.map(p=>p[0]))-60,b=Math.max(...P.map(p=>p[0]))+110,d=Math.min(...P.map(p=>p[1]))-40,e=Math.max(...P.map(p=>p[1]))+40;view.s=Math.min(6,c.clientWidth/(b-a),c.clientHeight/(e-d));view.x=c.clientWidth/2-(a+b)/2*view.s;view.y=c.clientHeight/2-(d+e)/2*view.s;dirty=true};
+const cnt=e=>`${e.count.toLocaleString()} times: ${e.base.toLocaleString()} on normal days, ${e.live.toLocaleString()} today`;
+function home(){const p=$("panel");p.replaceChildren(el("h2","What happened"),el("p",story.summary));story.findings.forEach((f,i)=>{const r=el("div",null,"row");r.append(el("div",`${i+1}. ${f.start.slice(11,16)}  ${f.title}`,f.level>2?"new":""),el("div",f.text,"soft"));r.onclick=()=>{sel=null;mark=f;go(f.nodes);dirty=true};p.append(r)});
+ p.append(el("h3","How to read this"));["Every box is a machine. Inside it is the tree of its programs: the parent is on the left, the program it started is on the right. The squares at the bottom are doors, services and tasks.","A line is something that happened between two things. Thicker means more often.","Red is new today and not routine.","Point at anything to see only its links. Click it for an explanation.","Scroll to zoom, drag to move, Esc to go back."].forEach(t=>p.append(el("p",t)))}
+async function show(n){sel=n;mark=null;dirty=true;const p=$("panel");p.replaceChildren(el("h2",n.label),el("p","Loading..."));let d;try{d=await api("node",{id:n.id})}catch(e){p.append(el("p",e.message,"new"));return}if(sel!=n)return;
+ const b=el("button","Back");b.onclick=clear;p.replaceChildren(b,el("h2",n.label),el("p",G.node_types[n.type].label+". "+d.about));d.facts.forEach(f=>p.append(el("div",f[0]+": "+f[1],f[0]=="warning"?"new":"soft")));if(d.runs.length){p.append(el("h3","Who started it ("+(d.run_count>d.runs.length?"newest "+d.runs.length+" of "+d.run_count.toLocaleString():d.run_count)+")"));d.runs.forEach(r=>{const q=el("div",null,"row"),h=el("div");q.style.cursor="default";h.append(el("b",r.parent)," started it, as account ",el("b",r.account));q.append(h,el("div",r.time.replace("T"," ").replace("Z",""),"soft"),el("div",r.command,"soft"));p.append(q)})}
+ if(d.members.length)p.append(el("p","For example: "+d.members.join(", "),"soft"));if(n.type=="machine"){p.append(el("h3","Process tree: who started what"));forest(n.id).rows.forEach(([k,dp,e])=>{const r=el("div",(dp?"└ ":"")+k.label+(e?"  ×"+e.count.toLocaleString():""),e&&e.status=="new"&&!e.routine?"row new":"row");r.style.cssText=`padding:1px 0 1px ${dp*18}px;border:0;font-family:ui-monospace,monospace;font-size:12px`;r.onclick=()=>{show(k);go([k.id,...(at[k.id]||[]).filter(q=>q.type=="CREATED").flatMap(q=>[q.a,q.b])])};p.append(r)})}
+ p.append(el("h3",d.edges.length+" links"));
+ d.edges.slice(0,150).forEach(e=>{const r=el("div",null,"row");r.append(el("div",e.sentence,e.status=="new"&&!e.routine?"new":""));if(!G.edge_types[e.type].structural)r.append(el("div",cnt(e),"soft"));r.onclick=()=>edge(e.id,n);p.append(r)})}
+async function edge(id,n){const d=await api("edge",{id}),p=$("panel"),b=el("button","Back");b.onclick=()=>show(n);p.replaceChildren(b,el("h2",d.sentence),el("p",cnt(d)),el("p",d.about),el("p",d.note||"","soft"));d.details.forEach(k=>p.append(el("div",k[1]+"x  "+k[0],"row")));p.append(el("h3","Example records"));d.samples.forEach(s=>{const q=el("pre",JSON.stringify(s,null,1));q.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px";p.append(q)})}
+function clear(){sel=mark=null;home();fit()}
+async function load(n){name=n;$("info").textContent="Loading, a few seconds...";try{const[g,s]=await Promise.all([api("graph"),api("story")]);G=g;story=s;sel=hov=mark=null;build();home();fit()}catch(e){$("info").textContent="Problem: "+e.message}}
+let drag=null;c.onpointerdown=e=>{drag=[e.offsetX,e.offsetY,view.x,view.y,0];c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!G)return;if(drag){drag[4]=Math.max(drag[4],Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1]));view.x=drag[2]+e.offsetX-drag[0];view.y=drag[3]+e.offsetY-drag[1];dirty=true;return}const n=pick(e.offsetX,e.offsetY);if(n!=hov){hov=n;dirty=true}const t=$("tip");t.hidden=!n;if(n){t.textContent=`${n.label} (${G.node_types[n.type].label})  ${n.base.toLocaleString()} on normal days, ${n.live.toLocaleString()} today`;t.style.left=Math.min(e.offsetX+14,c.clientWidth-300)+"px";t.style.top=e.offsetY+14+"px"}};
+c.onpointerup=e=>{const m=drag&&drag[4]<4;drag=null;if(m&&G){const n=pick(e.offsetX,e.offsetY);n?(show(n),n.type=="machine"&&go(G.nodes.filter(k=>k.host==n.id).map(k=>k.id))):clear()}};c.onpointerleave=()=>{hov=null;$("tip").hidden=true;dirty=true};
+c.addEventListener("wheel",e=>{e.preventDefault();const k=Math.exp(-e.deltaY*.0015),s=Math.min(14,Math.max(.3,view.s*k)),q=s/view.s;view.x=e.offsetX-(e.offsetX-view.x)*q;view.y=e.offsetY-(e.offsetY-view.y)*q;view.s=s;dirty=true},{passive:false});
+$("fit").onclick=clear;$("onlynew").onchange=()=>dirty=true;$("all").onclick=()=>{off.clear();build();dirty=true};$("none").onclick=()=>{Object.keys(G.edge_types).forEach(t=>off.add(t));build();dirty=true};onkeydown=e=>{if(e.key=="Escape"&&G)clear()};onresize=()=>dirty=true;
+$("q").onchange=()=>{const v=$("q").value.trim().toLowerCase();if(!v||!G)return;const n=G.nodes.find(n=>n.key.toLowerCase()==v)||G.nodes.find(n=>n.label.toLowerCase().includes(v));if(n){show(n);go([n.id,...(at[n.id]||[]).slice(0,60).flatMap(e=>[e.a,e.b])])}else $("info").textContent="Nothing is called "+v};
+(async()=>{const d=await(await fetch("/api/datasets")).json();d.datasets.forEach(s=>{const o=el("option",s.title);o.value=s.name;$("data").append(o)});$("data").onchange=()=>load($("data").value);const w=new URLSearchParams(location.search).get("data");if(d.datasets.some(s=>s.name==w))$("data").value=w;load($("data").value)})();draw();
+</script></body></html>

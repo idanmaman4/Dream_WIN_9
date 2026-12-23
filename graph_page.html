@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security log map</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--page:#f4f5f7;--card:#fff;--ink:#191919;--soft:#5c6370;--line:#dcdfe4;--hover:#eef1f5;--accent:#1b64be;--on-accent:#fff;--new:#d3122a;--warn:#8f5b00;--shadow:0 6px 24px rgba(20,25,35,.16)}
+:root[data-theme=dark]{color-scheme:dark;--page:#101215;--card:#1b1e23;--ink:#eef0f3;--soft:#a3abb7;--line:#343942;--hover:#282d35;--accent:#6aabf1;--on-accent:#0b0b0b;--new:#ff5a68;--warn:#fbb315;--shadow:0 6px 24px rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+button:hover{background:var(--hover)}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=text],select{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:5px 9px;min-width:0}
+#app{display:grid;height:100%;grid-template:auto 1fr/1fr 340px}
+#app.wide{grid-template-columns:1fr 0}
+#app.wide #dock{display:none}
+header{grid-column:1/-1;display:flex;gap:8px;align-items:center;padding:7px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+header h1{font-size:15px;margin:0;white-space:nowrap}
+header .gap{flex:1}
+#data{max-width:250px}
+.find{position:relative;width:250px;flex:0 1 250px}
+.find input{width:100%}
+.sug{position:absolute;z-index:30;top:calc(100% + 4px);left:0;min-width:100%;width:330px;max-height:340px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow);margin:0;padding:4px;list-style:none}
+.pane .sug{width:100%}
+.sug li{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:6px;cursor:pointer}
+.sug li[aria-selected=true],.sug li:hover{background:var(--hover)}
+.sug .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sug small{margin-left:auto;color:var(--soft);white-space:nowrap}
+.seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--line)}
+.seg button:last-child{border:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);font-weight:600}
+main{user-select:none;-webkit-user-select:none;position:relative;overflow:hidden;min-width:0;min-height:0}
+canvas.layer{position:absolute;inset:0;width:100%;height:100%;display:block}
+#base{transition:opacity .13s}
+#over{pointer-events:none}
+#hit{position:absolute;inset:0;cursor:grab;touch-action:none}
+#hit:focus-visible{outline-offset:-3px}
+#hit.drag{cursor:grabbing}#hit.hot{cursor:pointer}
+.zoom{position:absolute;left:12px;bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:5px;z-index:5}
+#zfit{grid-column:1/-1}
+.zoom button{padding:4px 9px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#back{position:absolute;left:12px;top:12px;z-index:6;display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px 7px 7px;box-shadow:var(--shadow);max-width:80%}
+#back span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tip{position:fixed;z-index:40;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:7px 10px;pointer-events:none;font-size:13px;overflow-wrap:anywhere}
+#tip b{display:block}
+#tip i{font-style:normal;color:var(--soft)}
+#help{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(500px,92%);z-index:20;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:18px 22px}
+#help h2{margin:0 0 8px;font-size:18px}
+#help ol{margin:0 0 14px;padding-left:20px}
+#help li{margin:6px 0}
+#wait{position:absolute;inset:0;z-index:25;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:var(--page);text-align:center;padding:30px;font-size:16px}
+#dock{display:flex;flex-direction:column;background:var(--card);border-left:1px solid var(--line);min-height:0;min-width:0}
+#tabs{display:flex;border-bottom:1px solid var(--line)}
+#tabs button{flex:1 1 auto;border:0;border-radius:0;padding:10px 3px;border-bottom:3px solid transparent;color:var(--soft);font-size:13px}
+#tabs button[aria-selected=true]{color:var(--ink);font-weight:650;border-bottom-color:var(--accent)}
+.pane{overflow:auto;padding:14px;flex:1;overflow-wrap:anywhere}
+.pane h2{font-size:17px;margin:0 0 4px;display:flex;gap:8px;align-items:center}
+.pane h3{font-size:13px;margin:16px 0 5px}
+.pane p{margin:6px 0}
+.soft{color:var(--soft)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.new{color:var(--new);font-weight:650}
+.warn{color:var(--warn);font-weight:650}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.counts div{border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.counts b{display:block;font-size:20px;line-height:1.25}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:6px 0}
+dt{color:var(--soft)}dd{margin:0}
+.list{list-style:none;margin:0;padding:0}
+.list button{display:flex;gap:8px;width:100%;text-align:left;border:0;padding:4px 6px;white-space:normal;align-items:baseline;background:none}
+.list button:hover{background:var(--hover)}
+.list .t{flex:1;min-width:0}
+.list .n{color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.story{list-style:none;margin:10px 0;padding:0}
+.story button{display:grid;grid-template-columns:28px 1fr;gap:3px 9px;width:100%;text-align:left;white-space:normal;margin-bottom:7px;padding:9px;align-items:start}
+.story button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.story .num{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:700;display:grid;place-items:center;font-size:13px}
+.story .d{grid-column:2;font-size:13px;min-width:0}
+.fam{border-top:1px solid var(--line);padding:7px 0 5px}
+label.k{display:flex;gap:7px;align-items:center;padding:2px 4px;border-radius:5px;cursor:pointer;font-size:13px}
+label.k:hover{background:var(--hover)}
+label.k .n{margin-left:auto;color:var(--soft);font-variant-numeric:tabular-nums}
+label.k canvas{flex:none}
+label.k.big{font-weight:650;font-size:14px}
+label.k input{margin:0;accent-color:var(--accent)}
+pre{background:var(--hover);padding:8px;border-radius:7px;font-size:11.5px;white-space:pre-wrap;max-height:300px;overflow:auto}
+details summary{cursor:pointer;margin:12px 0 4px;font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:1180px){header h1{display:none}.find{flex-basis:170px}}
+@media(prefers-reduced-motion:reduce){#base{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <h1>Security log map</h1>
+  <select id="data" aria-label="Data set"></select>
+  <div class="find" id="find"></div>
+  <div class="seg" id="when" role="group" aria-label="Which days to show">
+    <button data-w="all" aria-pressed="true">Everything</button><button data-w="live" aria-pressed="false">Today</button><button data-w="new" aria-pressed="false">New today</button>
+  </div>
+  <span class="gap"></span>
+  <button id="bpath">Find a path</button>
+  <button id="bhelp">How to read this</button>
+  <button id="btheme" aria-label="Switch light or dark colours">Dark</button>
+  <button id="bdock" aria-expanded="true">Hide panel</button>
+</header>
+<main id="stage">
+  <canvas id="base" class="layer"></canvas><canvas id="over" class="layer"></canvas>
+  <div id="hit" tabindex="0" role="application" aria-label="Map of everything in the logs. Arrow keys move, plus and minus zoom, 0 shows everything. Use the search box to open one thing."></div>
+  <div id="back" hidden><button class="main" id="bback">&larr; Back</button><span id="backt"></span></div>
+  <div class="zoom"><button id="zout" aria-label="Zoom out">&minus;</button><button id="zin" aria-label="Zoom in">+</button><button id="zfit">Show all</button></div>
+  <section id="help" hidden aria-label="How to read this">
+    <h2>How to read this</h2>
+    <ol>
+      <li><b>Every box in the middle is one computer.</b> The small shapes inside it are its programs.</li>
+      <li><b>Around it:</b> accounts on the left, files below, the internet and the website on the right.</li>
+      <li><b>A line means &ldquo;this did something to that&rdquo;.</b> Its colour is the kind of action. <b>&times;421</b> means it happened 421 times.</li>
+      <li><b class="new">Red means new today:</b> it never happened on the normal days before.</li>
+      <li><b>Point</b> at something to see its connections, <b>click</b> it to read about it, <b>double-click</b> to see only it. The black numbers are the steps under &ldquo;What happened&rdquo;.</li>
+    </ol>
+    <button class="main" id="helpok">Got it</button>
+  </section>
+  <div id="wait" role="status">Loading&hellip;</div>
+</main>
+<aside id="dock">
+  <div id="tabs" role="tablist"></div>
+  <div class="pane" id="p-story" role="tabpanel"></div>
+  <div class="pane" id="p-info" role="tabpanel" hidden></div>
+  <div class="pane" id="p-key" role="tabpanel" hidden></div>
+  <div class="pane" id="p-path" role="tabpanel" hidden></div>
+</aside>
+</div>
+<div id="tip" hidden></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+function startedBy(d) {                     // who started this program: the question people ask first
+  const box = el("div", {}, el("h3", {}, "Who started it (" + (d.run_count > d.runs.length ? "newest " + d.runs.length + " of " + num(d.run_count) : num(d.run_count)) + ")"));
+  for (const r of d.runs) box.append(el("p", {}, el("b", {}, r.parent), " started it, as account ", el("b", {}, r.account), el("br", {}), r.time.replace("T", " ").replace("Z", ""), el("br", {}), el("code", {}, r.command)));
+  return box;
+}
+function el(tag, props, ...kids) {           // all data goes through text nodes, never through HTML
+  const x = document.createElement(tag);
+  for (const k in props || {}) k === "class" ? x.className = props[k] : k.startsWith("on") ? x.addEventListener(k.slice(2), props[k]) : k in x && k !== "list" ? x[k] = props[k] : x.setAttribute(k, props[k]);
+  for (const c of kids.flat()) if (c != null && c !== false) x.append(c instanceof Node ? c : String(c));
+  return x;
+}
+const num = n => Number(n || 0).toLocaleString("en-US");
+const plural = (n, one, many) => num(n) + " " + (n === 1 ? one : many || one + "s");
+const when = s => s ? String(s).replace("T", " ").replace(/(\.\d+)?Z?$/, "") : "unknown";
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const STATUS = {new: "New today, never seen on normal days", both: "Seen on normal days and today", old: "Seen on normal days, not today"};
+const LEVEL = ["", "Low", "Medium", "High"];
+
+// ---------------------------------------------------------------- state
+let G = null, L = null, story = null, dataName = "";
+let filter = {when: "all", routine: false, edgeOff: new Set(), nodeOff: new Set()};
+let view = {s: 1, x: 0, y: 0}, focus = null, sel = null, hover = null, mark = null, marked = -1;
+let W = 0, H = 0, dpr = 1, dirty = 0, dark = false, C = {};
+const base = $("base"), over = $("over"), hit = $("hit"), bctx = base.getContext("2d"), octx = over.getContext("2d");
+const FONT = 'system-ui,-apple-system,"Segoe UI",sans-serif';
+const measure = document.createElement("canvas").getContext("2d");
+
+function setTheme(d) {
+  dark = d; document.documentElement.dataset.theme = d ? "dark" : "light";
+  C = d ? {page: "#101215", zone: "#16191d", tile: "#1f2329", edge: "#3b414b", ink: "#eef0f3", soft: "#a3abb7", red: "#ff5a68", warn: "#fbb315", chip: "#1b1e23", tree: "#4d5561", pick: "#6aabf1"}
+        : {page: "#f4f5f7", zone: "#fafbfc", tile: "#ffffff", edge: "#c8cdd5", ink: "#191919", soft: "#5c6370", red: "#d3122a", warn: "#f2a600", chip: "#ffffff", tree: "#c3c8d0", pick: "#1b64be"};
+  $("btheme").textContent = d ? "Light" : "Dark";
+  if (G) { buildKey(); redraw(3); }
+}
+const famColor = f => { const x = G.families[f]; return x ? (dark ? x.color_dark : x.color_light) : C.soft; };
+const typeColor = t => famColor(ET(t).family);
+const ET = t => G.edge_types[t] || {label: t.toLowerCase().replace(/_/g, " "), family: "structure", structural: false, sentence: "{a} is linked to {b}", about: ""};
+const NT = t => G.node_types[t] || {label: t, plural: t, shape: "circle", about: ""};
+const NODE_FAMILY = {process: "programs", program_file: "files", file: "files", folder: "files", drive: "files", share: "files", door: "network", domain: "network", address: "network", bundle: "network", site: "web", url: "web", account: "signin", group: "directory", ticket_service: "signin", service: "lasting", task: "lasting", product: "protection"};
+const nodeColor = n => NODE_FAMILY[n.type] ? famColor(NODE_FAMILY[n.type]) : C.ink;
+const count = e => filter.when === "all" ? e.count : e.live;
+function total(es) {                           // a program's traffic is already inside its machine's line: count it once
+  const ids = new Set(es.map(e => e.id)); return es.reduce((s, e) => s + (e.part_of && ids.has(e.part_of) ? 0 : count(e)), 0);
+}
+const edgeText = e => (e.fresh ? "NEW " : "") + ET(e.type).label + (ET(e.type).structural ? "" : " \u00d7" + num(count(e)));
+const sentence = e => ET(e.type).sentence.replace(/\{([ab])\}/g, (_, k) => k === "a" ? fullName(e.A) : fullName(e.B));
+const fullName = n => n.host && n.host !== n.id && n.H && !n.label.includes(n.H.label) ? n.label + " on " + n.H.label : n.label;
+const other = (e, n) => e.A === n ? e.B : e.A;
+const nodeOn = n => !filter.nodeOff.has(n.type) && (filter.when === "all" || n.on || (filter.when === "live" ? n.live > 0 : n.fresh));
+const edgeOn = e => !filter.edgeOff.has(e.type) && !filter.nodeOff.has(e.A.type) && !filter.nodeOff.has(e.B.type) && (filter.when === "all" || (filter.when === "live" ? e.live > 0 : e.fresh || (filter.routine && e.status === "new")));
+
+// ---------------------------------------------------------------- data
+let turn = 0;
+async function api(path, params, text) {
+  const q = new URLSearchParams(params || {});
+  if (dataName) q.set("data", dataName);
+  let r;
+  try { r = await fetch("/api/" + path + "?" + q); } catch (e) { throw new Error("The program behind this page does not answer. Is graph_server.py still running?"); }
+  const body = text && r.ok ? await r.text() : await r.json().catch(() => ({error: "The server sent something this page cannot read."}));
+  if (!r.ok) throw new Error(body.error || "The server answered with error " + r.status + ".");
+  return body;
+}
+function waiting(text, again) {
+  $("wait").hidden = !text; $("wait").replaceChildren();
+  if (text) $("wait").append(el("div", {}, text));
+  if (again) $("wait").append(el("button", {class: "main", onclick: again}, "Try again"));
+}
+async function start() {
+  waiting("Loading\u2026");
+  try {
+    const d = await (await fetch("/api/datasets")).json();
+    if (!d.datasets) throw 0;
+    const want = new URLSearchParams(location.search).get("data");
+    dataName = want || d.current || (d.datasets[0] || {}).name || "";
+    const known = d.datasets.some(x => x.name === dataName);
+    $("data").replaceChildren(...(known ? [] : [el("option", {value: dataName}, dataName + " (unknown)")]), ...d.datasets.map(x => el("option", {value: x.name}, x.title || x.name)));
+    $("data").value = dataName;
+  } catch (e) { return waiting("The program behind this page does not answer. Is graph_server.py still running?", start); }
+  load();
+}
+async function load() {
+  const my = ++turn; waiting("Loading the map. A big set of logs can take a little while\u2026");
+  G = null; focus = sel = hover = mark = story = null; marked = -1; openFocus.trail = []; $("back").hidden = true; $("tip").hidden = true;
+  filter.edgeOff.clear(); filter.nodeOff.clear();
+  bctx.clearRect(0, 0, base.width, base.height); octx.clearRect(0, 0, over.width, over.height);
+  for (const p of ["story", "info", "key", "path"]) $("p-" + p).replaceChildren();
+  let g;
+  try { g = await api("graph"); } catch (e) { if (my === turn) waiting(e.message, load); return; }
+  if (my !== turn) return;
+  if (!g.nodes || !g.nodes.length) return waiting("There is nothing in this data set.", load);
+  prepare(g); buildKey(); infoEmpty(); pathPane();
+  waiting(""); openTab("story"); resize(true); fromHash();
+  let st; try { st = await api("story"); } catch (e) { st = {summary: "", findings: [], error: e.message}; }
+  if (my !== turn) return;
+  story = st; for (const f of st.findings || []) for (const i of f.edges || []) { const e = G.eById.get(i); if (e) e.hot = true; }
+  bundle(); for (const q of [sel, mark]) if (q) q.set = null; storyPane(); placePins(); redraw(3); if (/(^|&)step=/.test(location.hash.slice(1))) fromHash();
+}
+function prepare(g) {
+  G = g; G.byId = new Map(g.nodes.map(n => [n.id, n])); G.eById = new Map();
+  for (const n of g.nodes) { n.E = []; n.label = String(n.label); n.H = null; n.P = G.byId.get(n.parent) || null; n.role = {dc: "domain controller"}[n.role] || n.role; }
+  for (const n of g.nodes) n.H = n.type === "machine" ? n : G.byId.get(n.host) || null;
+  g.edges = g.edges.filter(e => { e.A = G.byId.get(e.a); e.B = G.byId.get(e.b); if (!e.A || !e.B) return false; e.fresh = e.status === "new" && !e.routine && !ET(e.type).structural; e.A.E.push(e); if (e.A !== e.B) e.B.E.push(e); G.eById.set(e.id, e); return true; });
+  // a thing is worth red only if something about it is new and not everyday
+  for (const n of g.nodes) { const real = n.E.filter(e => !ET(e.type).structural); n.fresh = n.status === "new" && !n.routine && (!real.length || real.some(e => e.fresh)); }
+}
+
+// ---------------------------------------------------------------- layout: fixed places, no physics
+const PITCH = 16, CELL = 152, PAD = 9, R = 4.6;
+let HEAD = 40, SUB = 30, TOP = 60;             // title heights; grown when the map is small, so titles never touch
+function shorten(text, w, font) {
+  measure.font = font || "10px " + FONT;
+  if (measure.measureText(text).width <= w) return text;
+  let a = 1, b = text.length;
+  while (a < b) { const m = (a + b + 1) >> 1; measure.measureText(text.slice(0, m) + "\u2026").width <= w ? a = m : b = m - 1; }
+  return text.slice(0, a) + "\u2026";
+}
+function treeRows(nodes, parentOf) {         // depth-first rows with an indent, like a file list
+  const inside = new Set(nodes), kids = new Map(), up = new Map(), rows = [];
+  for (const n of nodes) {
+    let p = parentOf(n); if (!p || !inside.has(p) || p === n) p = null;
+    for (let q = p; q; q = up.get(q)) if (q === n) { p = null; break; }
+    up.set(n, p);
+    if (p) kids.has(p) ? kids.get(p).push(n) : kids.set(p, [n]);
+  }
+  const size = new Map(), weigh = n => { let s = 1; for (const k of kids.get(n) || []) s += weigh(k); size.set(n, s); return s; };
+  const roots = nodes.filter(n => !up.get(n)); roots.forEach(weigh);
+  const order = (a, b) => (size.get(a) > 1 ? 1 : 0) - (size.get(b) > 1 ? 1 : 0) || a.label.localeCompare(b.label);
+  const walk = (n, d) => { rows.push({n, d}); n.up = up.get(n); for (const k of (kids.get(n) || []).sort(order)) walk(k, d + 1); };
+  roots.sort((a, b) => size.get(b) - size.get(a) || a.label.localeCompare(b.label)).forEach(n => walk(n, 0));
+  return rows;
+}
+const flat = nodes => nodes.map(n => (n.up = null, {n, d: 0}));
+function put(rows, x, y, perCol, box, pitch, repeat) {   // rows -> columns
+  let c = 0, r = 0;
+  for (const w of rows) {
+    if (r >= perCol) { c++; r = 0; if (repeat && w.n.up) { const d = Math.min(w.d, 6) - 1; L.again.push({x: x + c * CELL + 7 + d * 9, y: y + pitch / 2, c, text: shorten(w.n.up.label + " (more)", CELL - 14 - d * 9), n: w.n.up}); w.n.top = L.again[L.again.length - 1]; r = perCol > 1 ? 1 : 0; } }
+    const n = w.n, d = Math.min(w.d, 6);
+    n.x = x + c * CELL + 7 + d * 9; n.y = y + r * pitch + pitch / 2; n.col = c;
+    n.w = CELL - 20 - d * 9; n.short = shorten(n.label, n.w - 4); n.box = box;
+    r++;
+  }
+}
+function layout() {
+  const g = G, vw = W, vh = H; HEAD = 40; SUB = 30; TOP = 62;
+  const rank = m => { const r = (m.role || "").toLowerCase(); return /domain contr|^dc/.test(r) || (!r && /^DC/i.test(m.label)) ? 0 : /work|client|desktop|laptop/.test(r) || (!r && /^WS|WKS|PC/i.test(m.label)) ? 2 : 1; };
+  const machines = g.nodes.filter(n => n.type === "machine").sort((a, b) => rank(a) - rank(b) || a.label.localeCompare(b.label, "en", {numeric: true}));
+  const inTile = new Map(machines.map(m => [m, []])), rest = {people: [], svc: [], comp: [], groups: [], files: [], names: [], addr: [], site: [], share: [], service: [], ticket: [], other: []};
+  const isPerson = n => !/^(svc|sa|adm|service|admin|system|local service|network service|anonymous|krbtgt|guest|defaultaccount|dwm|umfd|nt |iis|www|root|nobody|sshd|mysql)/i.test(n.label.replace(/^.*\\/, "")) && !/admin|svc|service|system|account/i.test(n.label);
+  for (const n of g.nodes) {
+    n.x = n.y = NaN; n.box = null; n.up = n.top = null;
+    if (n.type === "machine") continue;
+    if (n.H && inTile.has(n.H)) { inTile.get(n.H).push(n); continue; }
+    const t = n.type, p = n.P && n.P.type;
+    rest[t === "account" ? (n.label.endsWith("$") ? "comp" : isPerson(n) ? "people" : "svc") : t === "group" ? "groups" : /file|folder|drive/.test(t) || (t === "bundle" && /folder|drive/.test(p)) ? "files" : t === "domain" || (t === "bundle" && /domain|name/i.test(n.label)) ? "names" : t === "address" ? "addr" : t === "site" || t === "url" || (t === "bundle" && /site|url/.test(p)) ? "site" : t === "bundle" ? "addr" : t === "share" ? "share" : t === "service" || t === "task" ? "service" : t === "ticket_service" ? "ticket" : "other"].push(n);
+  }
+  const tiles = machines.map(m => {
+    const all = inTile.get(m), doors = all.filter(n => n.type === "door").sort((a, b) => a.label.localeCompare(b.label)), inner = all.filter(n => n.type !== "door");
+    const by = new Map();
+    for (const n of inner) for (const e of n.E) if (e.type === "CREATED" && e.B === n && (!by.has(n) || by.get(n).count < e.count)) by.set(n, e);
+    const rows = [...treeRows(inner.filter(n => n.type === "process"), n => by.has(n) ? by.get(n).A : null), ...treeRows(inner.filter(n => n.type !== "process").sort((a, b) => a.type < b.type ? -1 : 1), n => n.P)];
+    return {kind: "tile", m, rows, doors, label: m.label, id: m.id};
+  });
+  const fileRows = treeRows(rest.files, n => n.P), siteRows = treeRows(rest.site, n => n.P);
+  // busiest first, so the short lines are the heavy ones; addresses sit beside the names that point to them
+  for (const k of ["people", "svc", "groups", "names", "share", "ticket", "comp"]) rest[k].sort((a, b) => b.E.length - a.E.length || a.label.localeCompare(b.label));
+  const at = new Map(rest.names.map((n, i) => [n, i])), bary = new Map(rest.addr.map(n => { let s = 0, c = 0; for (const e of n.E) if (at.has(other(e, n))) { s += at.get(other(e, n)); c++; } return [n, c ? s / c : 1e6]; }));
+  rest.addr.sort((a, b) => bary.get(a) - bary.get(b) || a.label.localeCompare(b.label));
+  const leftA = [["People", rest.people], ["Service and admin accounts", rest.svc], ["Computer accounts", rest.comp], ["Groups", rest.groups]].filter(x => x[1].length);
+  const leftB = [["Shared folders", rest.share], ["Services and tasks", rest.service], ["Ticket services", rest.ticket], ["Other", rest.other]].filter(x => x[1].length);
+  const secH = (list, k) => list.reduce((s, x) => s + SUB + Math.ceil(x[1].length / k) * PITCH + PAD, 0);
+  const DOORW = 47, GUT = 62;
+  const rowsOf = (t, k) => {                    // rows per column, with room for the repeated parent at the top of a column
+    for (let per = Math.max(1, Math.ceil(t.rows.length / k)); ; per++) { let c = 0, i = 0; for (const w of t.rows) { if (i >= per) { c++; i = w.n.up ? 1 : 0; } i++; } if (c < k) return per; }
+  };
+  const tileH = (t, k) => HEAD + rowsOf(t, k) * PITCH + 8 + (Math.ceil(t.doors.length / Math.max(1, Math.floor((k * CELL + 2 * PAD - 60) / DOORW)))) * 17;
+  let best = null;
+  for (let pass = 0; pass < 2; pass++) {
+  if (best) { HEAD = clamp(15 / best.s, 36, 64); SUB = clamp(13 / best.s, 26, 54); TOP = clamp(33 / best.s, 40, 130); best = null; }
+  for (let nc = 2; nc <= 10; nc++) for (let k = 1; k <= 4; k++) for (let kl = 2; kl <= 4; kl++) for (let kr = 2; kr <= 7; kr++) {
+    const tw = k * CELL + 2 * PAD, hs = [];
+    for (let i = 0; i < tiles.length; i += nc) hs.push(Math.max(...tiles.slice(i, i + nc).map(t => tileH(t, k))));
+    const mw = nc * tw + (nc - 1) * GUT, fc = Math.max(1, Math.floor((mw - 2 * PAD) / CELL)), fr = Math.ceil(fileRows.length / fc) + 2;
+    const mid = TOP + hs.reduce((a, b) => a + b, 0) + hs.length * GUT + (fileRows.length ? HEAD + fr * PITCH + PAD : 0);
+    const lh = (leftA.length ? HEAD + secH(leftA, kl) : 0) + (leftB.length ? 20 + HEAD + secH(leftB, kl) : 0);
+    const kn = clamp(Math.round(kr * rest.names.length / Math.max(1, rest.names.length + rest.addr.length)), 1, kr - 1), nr = Math.max(Math.ceil(rest.names.length / kn), Math.ceil(rest.addr.length / (kr - kn)));
+    const rh = HEAD + SUB + nr * PITCH + PAD + (siteRows.length ? 20 + HEAD + Math.ceil(siteRows.length / kr) * PITCH + PAD : 0);
+    const hh = Math.max(mid, lh, rh), ww = mw + kl * CELL + 2 * PAD + kr * CELL + 2 * PAD + 2 * GUT;
+    const s = Math.min(vw / (ww + 24), vh / (hh + 24)), score = s * Math.min(1, tw * s / 138);   // boxes wide enough to show the full machine name
+    if (!best || score > best.score * 1.005) best = {s, score, kn, nc, k, kl, kr, tw, hs, mw, fc, fr, mid, lh, rh, hh, ww, nr};
+  }
+  }
+  const b = best;
+  L = {zones: [], boxes: [], tiles, again: [], Hg: [], Vg: [], pins: []};
+  // spread what is left over into the gaps between boxes, so the map fills the screen
+  const TW = Math.max(b.ww, vw / b.s - 24), TH = Math.max(b.hh, vh / b.s - 24);
+  const gv = GUT + (TW - b.ww) / (b.nc + 1), rowsN = b.hs.length, spare = TH - b.mid, gh = Math.min(GUT + spare / (rowsN + .001), 130), filePitch = Math.min(PITCH * 1.5, PITCH + Math.max(0, TH - b.mid - (gh - GUT) * rowsN) / Math.max(1, b.fr));
+  const lw = b.kl * CELL + 2 * PAD, rw = b.kr * CELL + 2 * PAD;
+  const box = (o) => (L.boxes.push(o), o);
+  const zone = (label, hint, x, y, w, h) => L.zones.push({label, hint, x, y, w, h});
+  // left column
+  const nl = leftA.concat(leftB).reduce((s, x) => s + Math.ceil(x[1].length / b.kl), 0), lp = Math.min(PITCH * 2.2, PITCH + Math.max(0, TH - b.lh) / Math.max(1, nl));
+  let y = 0;
+  for (const [list, name, hint] of [[leftA, "Accounts", "who signs in"], [leftB, "Shared things", "used by many machines"]]) {
+    if (!list.length) continue;
+    const y0 = y; y += HEAD;
+    for (const [label, nodes] of list) {
+      const rows = Math.ceil(nodes.length / b.kl), bx = box({kind: "left", label, x: PAD, y, w: lw - 2 * PAD, h: SUB + rows * lp, id: "sec:" + label});
+      put(flat(nodes), PAD, y + SUB, rows, bx, lp); y += SUB + rows * lp + PAD;
+    }
+    zone(name, hint, 0, y0, lw, y - y0); y += 20;
+  }
+  // machines
+  const mx = lw + gv; y = TOP;
+  zone("Machines", "each box is one computer, with its programs inside", mx, 0, TW - lw - rw - 2 * gv, 0);
+  const mz = L.zones[L.zones.length - 1];
+  for (let c = 0; c <= b.nc; c++) L.Vg.push({v: true, i: c, pos: lw + gv / 2 + c * (b.tw + gv), w: gv});
+  L.Vg[b.nc].pos = TW - rw - gv / 2;
+  for (let r = 0; r < rowsN; r++) {
+    for (let c = 0; c < b.nc && r * b.nc + c < tiles.length; c++) {
+      const t = tiles[r * b.nc + c]; Object.assign(t, {x: mx + c * (b.tw + gv), y, w: b.tw, h: b.hs[r], row: r}); box(t);
+      const per = Math.max(1, Math.floor((b.tw - 60) / DOORW)), doorRows = Math.ceil(t.doors.length / per);
+      put(t.rows, t.x + PAD, t.y + HEAD, rowsOf(t, b.k), t, Math.min(PITCH * 1.35, (t.h - HEAD - 8 - doorRows * 17) / rowsOf(t, b.k)), true);
+      t.doorEnd = t.x + Math.min(per, t.doors.length) * DOORW + 8;
+      t.doors.forEach((d, i) => { d.x = t.x + 8 + (i % per) * DOORW + 21; d.y = t.y + t.h - Math.floor(i / per) * 17; d.w = 42; d.isDoor = true; d.short = shorten(d.label.replace(/ (on|at) .*$/, ""), 40, "bold 9px " + FONT); d.box = {kind: "door", tile: t, d, x: d.x - 21, y: d.y - 8, w: 42, h: 16, id: d.id, label: d.label}; });
+      Object.assign(t.m, {x: t.x + 15, y: t.y + HEAD / 2, box: t, w: b.tw - 30, short: t.m.label});
+    }
+    y += b.hs[r] + gh; L.Hg.push({v: false, i: r, pos: y - gh / 2, w: gh});
+  }
+  mz.h = y - gh + 6;
+  if (!rowsN) L.Hg.push({v: false, i: 0, pos: y + gh / 2, w: gh});
+  // files
+  if (fileRows.length) {
+    const fx = mx, fw = TW - lw - rw - 2 * gv, step = (fw - 2 * PAD) / b.fc; zone("Files", "drive, then folder, then file", fx, y, fw, HEAD + b.fr * filePitch + PAD);
+    const cols = []; for (let c = 0; c < b.fc; c++) cols.push(box({kind: "bottom", label: "Files", x: fx + PAD + c * step, y, w: step, h: HEAD + b.fr * filePitch, id: "files:" + c}));
+    put(fileRows, fx + PAD, y + HEAD, b.fr, null, filePitch, true);
+    for (const a of L.again) if (a.y > y) a.x += a.c * (step - CELL);
+    for (const w of fileRows) { w.n.x += w.n.col * (step - CELL); w.n.box = cols[Math.min(w.n.col, b.fc - 1)]; }
+  }
+  // right column
+  const rx = TW - rw, siteH = siteRows.length ? HEAD + Math.ceil(siteRows.length / b.kr) * PITCH + PAD : 0, rp = Math.min(PITCH * 2.2, PITCH + Math.max(0, TH - b.rh) / Math.max(1, b.nr));
+  const nh = HEAD + SUB + b.nr * rp + PAD;
+  if (rest.names.length || rest.addr.length) {
+    zone("Internet", "names and addresses outside", rx, 0, rw, nh);
+    const bx = box({kind: "right", label: "Internet", x: rx + PAD, y: HEAD, w: rw - 2 * PAD, h: nh - HEAD - PAD, id: "net", subs: [["Names", rx + PAD], ["Addresses", rx + PAD + b.kn * CELL]]});
+    put(flat(rest.names), rx + PAD, HEAD + SUB, b.nr, bx, rp); put(flat(rest.addr), rx + PAD + b.kn * CELL, HEAD + SUB, b.nr, bx, rp);
+  }
+  if (siteRows.length) {
+    const sy = nh + 20; zone("Website", "site, then each part of the address", rx, sy, rw, siteH);
+    put(siteRows, rx + PAD, sy + HEAD, Math.ceil(siteRows.length / b.kr), box({kind: "right", label: "Website", x: rx + PAD, y: sy + HEAD - 6, w: rw - 2 * PAD, h: siteH - HEAD, id: "site"}), PITCH);
+  }
+  let x1 = 0, y1 = 0; for (const z of L.zones) { x1 = Math.max(x1, z.x + z.w); y1 = Math.max(y1, z.y + z.h); }
+  L.W = x1; L.H = y1; L.nodes = g.nodes.filter(n => n.x === n.x);
+  // grid index for pointing at things
+  L.grid = new Map();
+  for (const n of L.nodes) { if (n.type === "machine") continue; const a = n.isDoor ? n.x - 21 : n.x - R, z = n.isDoor ? n.x + 21 : n.x + n.w; for (let i = Math.floor(a / 80); i <= Math.floor(z / 80); i++) { const k = i + "," + Math.floor(n.y / 40); L.grid.has(k) ? L.grid.get(k).push(n) : L.grid.set(k, [n]); } }
+  placePins();
+}
+function placePins() {
+  if (!L) return; L.pins = []; const used = new Map();
+  (story && story.findings || []).forEach((f, i) => {
+    const m = G.nodes.find(n => n.type === "machine" && (n.id === f.machine || n.label === f.machine)) || (f.nodes || []).map(x => (G.byId.get(x) || {}).H).find(Boolean);
+    if (!m || !m.box) return;
+    const k = used.get(m) || 0; used.set(m, k + 1); L.pins.push({i, m, k});
+  });
+  for (const p of L.pins) p.of = used.get(p.m);
+}
+
+// ---------------------------------------------------------------- lines: merged per (box, box, kind) and routed through the gaps
+function bundle() {
+  const map = new Map(); L.inner = []; L.bundles = [];
+  for (const n of G.nodes) n.on = false;
+  for (const e of G.edges) { e.on = edgeOn(e); e.line = null; if (e.on) e.A.on = e.B.on = true; }
+  const parts = [];
+  for (const e of G.edges) {
+    if (!e.on) continue;
+    const a = e.A.box, b = e.B.box; if (!a || !b) continue;
+    const whole = e.part_of && G.eById.get(e.part_of); if (whole && whole !== e && whole.on) { parts.push([e, whole]); continue; }
+    const ta = a.tile || a, tb = b.tile || b;
+    if (ta === tb || (a.kind === "bottom" && b.kind === "bottom")) { if (!ET(e.type).structural && e.A.type !== "machine" && e.B.type !== "machine") L.inner.push(e); continue; }
+    const key = a.id + "\n" + b.id + "\n" + e.type + (e.fresh ? "\n!" : "");
+    let u = map.get(key);
+    if (!u) { map.set(key, u = {a, b, ta, tb, type: e.type, isNew: e.fresh, soft: ET(e.type).structural, lane: e.type + (e.fresh ? "!" : ""), count: 0, edges: [], parts: [], hot: false}); L.bundles.push(u); }
+    u.count += count(e); u.edges.push(e); e.line = u; if (e.hot) u.hot = true;
+  }
+  for (const [e, w] of parts) if (w.line) { w.line.parts.push(e); if (e.hot && w.fresh) w.line.hot = true; }
+  const fams = Object.keys(G.families), types = Object.keys(G.edge_types), order = new Map();
+  const lanes = [...new Set(L.bundles.map(u => u.lane))].sort((p, q) => { const x = p.replace("!", ""), y = q.replace("!", ""); return (p !== x) - (q !== y) || fams.indexOf(ET(x).family) - fams.indexOf(ET(y).family) || types.indexOf(x) - types.indexOf(y); });
+  lanes.forEach((l, i) => order.set(l, (i + .5) / lanes.length));
+  const port = (bx, u) => {
+    const t = order.get(u.lane);
+    if (bx.kind === "door") return [bx.d.x + (t - .5) * 20, bx.tile.y + bx.tile.h + 8];
+    if (bx.kind === "tile") { const a = Math.max(bx.x + 12, bx.doorEnd || 0); return [a + t * (bx.x + bx.w - 12 - a), bx.y + bx.h]; }
+    if (bx.kind === "bottom") return [bx.x + 10 + t * (bx.w - 20), bx.y];
+    return [bx.kind === "left" ? bx.x + bx.w + PAD : bx.x - PAD, bx.y + 6 + t * Math.max(4, Math.min(bx.h, 520) - 12)];
+  };
+  const gate = bx => bx.kind === "left" ? L.Vg[0] : bx.kind === "right" ? L.Vg[L.Vg.length - 1] : bx.kind === "bottom" ? L.Hg[L.Hg.length - 1] : L.Hg[(bx.tile || bx).row];
+  const near = (list, a, b) => list.reduce((m, g) => Math.abs(a - g.pos) + Math.abs(g.pos - b) < Math.abs(a - m.pos) + Math.abs(m.pos - b) - .5 ? g : m);
+  for (const g of L.Vg.concat(L.Hg)) g.lanes = new Map();
+  for (const u of L.bundles) {
+    u.p = port(u.a, u); u.q = port(u.b, u);
+    const g = gate(u.a), h = gate(u.b);
+    u.way = g === h ? [g] : g.v !== h.v ? [g, h] : g.v ? [g, near(L.Hg, u.p[1], u.q[1]), h] : [g, near(L.Vg, u.p[0], u.q[0]), h];
+    for (const x of u.way) { let l = x.lanes.get(u.lane); if (!l) x.lanes.set(u.lane, l = {type: u.type, isNew: u.isNew, soft: u.soft, count: 0, lo: 1e9, hi: -1e9, gut: x}); l.count += u.count; if (u.hot) l.hot = true; }
+  }
+  for (const g of L.Vg.concat(L.Hg)) { const ks = [...g.lanes.keys()].sort((a, b) => order.get(a) - order.get(b)), d = Math.min(7, (g.w - 16) / Math.max(1, ks.length)); ks.forEach((k, i) => g.lanes.get(k).at = g.pos + (i - (ks.length - 1) / 2) * d); }
+  L.segs = new Map();
+  for (const u of L.bundles) {
+    const at = u.way.map(g => g.lanes.get(u.lane).at), pts = [u.p];
+    u.way.forEach((g, i) => { if (!i) pts.push(g.v ? [at[0], u.p[1]] : [u.p[0], at[0]]); const nx = u.way[i + 1]; pts.push(nx ? (g.v ? [at[i], at[i + 1]] : [at[i + 1], at[i]]) : g.v ? [at[i], u.q[1]] : [u.q[0], at[i]]); });
+    pts.push(u.q); u.pts = pts;
+    u.way.forEach((g, i) => { const l = g.lanes.get(u.lane), a = pts[i + 1], b = pts[i + 2], k = g.v ? 1 : 0; l.lo = Math.min(l.lo, a[k], b[k]); l.hi = Math.max(l.hi, a[k], b[k]); });
+    for (let i = 1; i < pts.length; i++) {      // index the segments for pointing
+      const [ax, ay] = pts[i - 1], [bx, by] = pts[i];
+      for (let x = Math.floor(Math.min(ax, bx) / 200); x <= Math.floor(Math.max(ax, bx) / 200); x++) for (let y = Math.floor(Math.min(ay, by) / 200); y <= Math.floor(Math.max(ay, by) / 200); y++) { const k = x + "," + y; L.segs.has(k) ? L.segs.get(k).push([u, ax, ay, bx, by]) : L.segs.set(k, [[u, ax, ay, bx, by]]); }
+    }
+  }
+}
+
+// ---------------------------------------------------------------- drawing
+const sx = x => x * view.s + view.x, sy = y => y * view.s + view.y;
+function redraw(what) { if (!dirty) requestAnimationFrame(paint); dirty |= what; }
+function paint() {
+  const d = dirty; dirty = 0; if (!d || !G || !L || !W) return;
+  if (d & 1) { bctx.setTransform(dpr, 0, 0, dpr, 0, 0); bctx.clearRect(0, 0, W, H); focus ? drawFocus(bctx) : drawMap(bctx); }
+  octx.setTransform(dpr, 0, 0, dpr, 0, 0); octx.clearRect(0, 0, W, H);
+  const h = focus ? null : hover || mark || sel, lit = h ? lightUp(h) : null;
+  base.style.opacity = lit ? (dark ? .15 : .16) : 1;
+  if (lit) drawLit(octx, lit);
+  if (focus && hover) drawFocusHover(octx);
+}
+function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)); }
+function glyph(c, shape, x, y, r, color, isNew) {
+  c.fillStyle = color; c.strokeStyle = color; c.lineWidth = Math.max(1, r * .28); c.beginPath();
+  const poly = (...p) => { p.forEach((v, i) => i % 2 || (i ? c.lineTo(x + v * r, y + p[i + 1] * r) : c.moveTo(x + v * r, y + p[i + 1] * r))); c.closePath(); };
+  const ring = (r0) => { c.moveTo(x + r0, y); c.arc(x, y, r0, 0, 7); };
+  let line = false;
+  switch (shape) {
+    case "square": poly(-1, -.85, 1, -.85, 1, .45, .25, .45, .25, .75, .6, .75, .6, 1, -.6, 1, -.6, .75, -.25, .75, -.25, .45, -1, .45); break;
+    case "person": c.arc(x, y - r * .42, r * .5, 0, 7); c.moveTo(x + r * .9, y + r); c.arc(x, y + r, r * .9, 0, Math.PI, true); c.closePath(); break;
+    case "ring": ring(r * .8); line = true; break;
+    case "gear": if (r < 4) { c.arc(x, y, r * .9, 0, 7); break; } for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, q = i % 4 < 2 ? r : r * .74; c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } c.closePath(); c.moveTo(x + r * .3, y); c.arc(x, y, r * .3, 0, 7, true); break;
+    case "hexagon": poly(-1, 0, -.5, -.88, .5, -.88, 1, 0, .5, .88, -.5, .88); break;
+    case "page": poly(-.75, -1, .25, -1, .75, -.5, .75, 1, -.75, 1); break;
+    case "folder": poly(-1, -.75, -.2, -.75, .05, -.45, 1, -.45, 1, .75, -1, .75); break;
+    case "rounded": c.roundRect(x - r, y - r * .65, r * 2, r * 1.3, r * .5); break;
+    case "door": c.moveTo(x - r * .7, y + r); c.lineTo(x - r * .7, y - r * .3); c.arc(x, y - r * .3, r * .7, Math.PI, 0); c.lineTo(x + r * .7, y + r); c.closePath(); break;
+    case "diamond": poly(0, -1.05, 1.05, 0, 0, 1.05, -1.05, 0); break;
+    case "clock": ring(r * .85); c.moveTo(x, y - r * .5); c.lineTo(x, y); c.lineTo(x + r * .4, y); line = true; break;
+    case "globe": ring(r * .85); if (r > 3) { c.moveTo(x - r * .85, y); c.lineTo(x + r * .85, y); c.moveTo(x + r * .4, y); c.ellipse(x, y, r * .4, r * .85, 0, 0, 7); } line = true; break;
+    case "triangle": poly(0, -1, 1, .8, -1, .8); break;
+    case "stack": c.rect(x - r, y - r * .2, r * 1.4, r * 1.2); c.fill(); c.beginPath(); c.moveTo(x - r * .5, y - r * .6); c.lineTo(x + r * .75, y - r * .6); c.lineTo(x + r * .75, y + r * .6); c.moveTo(x - r * .1, y - r); c.lineTo(x + r * 1.1, y - r); c.lineTo(x + r * 1.1, y + r * .2); line = true; break;
+    default: c.arc(x, y, r * .85, 0, 7);
+  }
+  line ? c.stroke() : c.fill("evenodd");
+  if (isNew) { c.strokeStyle = C.red; c.lineWidth = Math.max(1.2, r * .3); c.beginPath(); c.arc(x, y, r * 1.45, 0, 7); c.stroke(); }
+}
+function warnMark(c, x, y, r, level) {        // a triangle with "!": a warning, whatever the colour
+  c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r * 1.1, y + r * .85); c.lineTo(x - r * 1.1, y + r * .85); c.closePath();
+  c.fillStyle = level > 2 ? C.warn : C.chip; c.fill(); c.strokeStyle = C.warn; c.lineWidth = 1.4; c.lineJoin = "round"; c.stroke();
+  c.fillStyle = level > 2 ? "#191919" : C.ink; c.font = "bold " + r * 1.4 + "px " + FONT; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("!", x, y + r * .2); c.textAlign = "left";
+}
+class Room {                                   // remembers which screen places are taken
+  constructor() { this.m = new Map(); }
+  free(x, y, w, h) { for (let i = Math.floor(x / 60); i <= Math.floor((x + w) / 60); i++) for (let j = Math.floor(y / 30); j <= Math.floor((y + h) / 30); j++) for (const q of this.m.get(i + "," + j) || []) if (x < q[0] + q[2] && q[0] < x + w && y < q[1] + q[3] && q[1] < y + h) return false; return true; }
+  take(x, y, w, h) { const q = [x, y, w, h]; for (let i = Math.floor(x / 60); i <= Math.floor((x + w) / 60); i++) for (let j = Math.floor(y / 30); j <= Math.floor((y + h) / 30); j++) { const k = i + "," + j; this.m.has(k) ? this.m.get(k).push(q) : this.m.set(k, [q]); } }
+}
+function chip(c, text, x, y, color, isNew, room, size) {
+  c.font = (isNew ? "bold " : "600 ") + (size || 11) + "px " + FONT;
+  const w = c.measureText(text).width + 10, h = (size || 11) + 6;
+  if (room) { if (x - w / 2 < 2 || x + w / 2 > W - 2 || y - h / 2 < 2 || y + h / 2 > H - 2 || !room.free(x - w / 2, y - h / 2, w, h)) return false; room.take(x - w / 2 - 2, y - h / 2 - 1, w + 4, h + 2); }
+  rr(c, x - w / 2, y - h / 2, w, h, 5); c.fillStyle = C.chip; c.fill(); c.strokeStyle = isNew ? C.red : color; c.lineWidth = 1.3; c.stroke();
+  c.fillStyle = isNew ? C.red : C.ink; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(text, x, y + .5); c.textAlign = "left"; return true;
+}
+const thick = n => clamp(.6 + .55 * Math.log10(1 + n), .8, 3.6);
+const zoomW = () => clamp(view.s / .42, .85, 2.2);
+function tracePts(c, p) {
+  c.moveTo(sx(p[0][0]), sy(p[0][1]));
+  const r = 9 * view.s;
+  for (let i = 1; i < p.length - 1; i++) { const x = sx(p[i][0]), y = sy(p[i][1]), a = Math.hypot(x - sx(p[i - 1][0]), y - sy(p[i - 1][1])), b = Math.hypot(x - sx(p[i + 1][0]), y - sy(p[i + 1][1])); c.arcTo(x, y, sx(p[i + 1][0]), sy(p[i + 1][1]), Math.min(r, a / 2, b / 2)); }
+  const q = p[p.length - 1]; c.lineTo(sx(q[0]), sy(q[1]));
+}
+function tip(c, x, y, a, r) { c.moveTo(x, y); c.lineTo(x - r * Math.cos(a - .45), y - r * Math.sin(a - .45)); c.lineTo(x - r * Math.cos(a + .45), y - r * Math.sin(a + .45)); c.closePath(); }
+function drawBundles(c, list, strong) {
+  const batch = new Map(), k = zoomW();
+  for (const u of list) {
+    const w = u.soft ? .6 : Math.round(thick(u.count) * 2) / 2, key = (u.isNew ? u.hot ? "99" : "9" : u.soft ? "0" : "5") + "|" + (u.isNew ? "!" : u.type) + "|" + w;
+    batch.has(key) ? batch.get(key).push(u) : batch.set(key, [u]);
+  }
+  for (const key of [...batch.keys()].sort()) {
+    const us = batch.get(key), u0 = us[0], col = u0.isNew ? C.red : typeColor(u0.type), w = +key.split("|")[2];
+    c.globalAlpha = strong ? .95 : u0.isNew ? u0.hot ? 1 : .55 : u0.soft ? .35 : .55; c.strokeStyle = c.fillStyle = col; c.lineWidth = (w + (u0.isNew ? u0.hot ? 1.1 : .2 : 0)) * k * (strong ? 1.25 : 1); c.lineJoin = "round"; c.lineCap = "round";
+    c.beginPath(); for (const u of us) tracePts(c, u.pts); c.stroke();
+    if (!u0.soft) { c.beginPath(); const r = (3 + w) * k; for (const u of us) { const p = u.pts, a = p[p.length - 2], b = p[p.length - 1]; tip(c, sx(b[0]), sy(b[1]), Math.atan2(b[1] - a[1], b[0] - a[0]), r); } c.fill(); }
+  }
+  c.globalAlpha = 1;
+}
+function laneLabels(c, lanes, room, max) {     // names on the lines that run in the horizontal gaps
+  let n = 0;
+  for (const l of lanes.sort((a, b) => !!b.hot - !!a.hot || b.isNew - a.isNew || b.count - a.count)) {
+    if (n >= max) break; if (l.soft || l.gut.v) continue;
+    const a = Math.max(sx(l.lo), 0), b = Math.min(sx(l.hi), W), y = sy(l.at); if (b - a < 60 || y < 0 || y > H) continue;
+    for (const t of [.5, .3, .7, .15, .85]) if (chip(c, (l.isNew ? "NEW " : "") + ET(l.type).label + " \u00d7" + num(l.count), a + (b - a) * t, y, typeColor(l.type), l.isNew, room, 10)) { n++; break; }
+  }
+}
+function visible(b) { return sx(b.x + b.w) > 0 && sx(b.x) < W && sy(b.y + b.h) > 0 && sy(b.y) < H; }
+function drawTile(c, t, room) {
+  const s = view.s, x = sx(t.x), y = sy(t.y), w = t.w * s, h = t.h * s, m = t.m;
+  rr(c, x, y, w, h, 7 * s); c.fillStyle = C.tile; c.fill();
+  c.strokeStyle = m.flag > 1 ? C.ink : C.edge; c.lineWidth = m.flag > 1 ? 1.8 : 1; c.stroke();
+  const fs = clamp(17 * s, 10.5, 17), cy = y + Math.max(HEAD * s / 2, 7), r = fs * .48;
+  let end = x + w - 5;
+  if (m.flag > 1) { warnMark(c, end - r, cy, r * 1.05, m.flag); end -= r * 2.6; }
+  glyph(c, NT("machine").shape, x + 5 + r, cy, r, C.ink, false);
+  c.fillStyle = C.ink; c.textBaseline = "middle"; const font = "650 " + fs + "px " + FONT, tx = x + 9 + 2 * r, name = shorten(m.label, end - tx, font);
+  c.font = font; c.fillText(name, tx, cy);
+  if (m.role) { const nw = c.measureText(name).width; c.font = clamp(11 * s, 9, 12) + "px " + FONT; if (tx + nw + 8 + c.measureText(m.role).width < end) { c.fillStyle = C.soft; c.fillText(m.role, tx + nw + 8, cy); } }
+  if (room) room.take(x, cy - fs / 2, w, fs);
+}
+function drawNode(c, n, big) {
+  const s = view.s, x = sx(n.x), y = sy(n.y);
+  if (n.isDoor) {
+    const w = 42 * s, h = 14 * s; rr(c, x - w / 2, y - h / 2, w, h, 3 * s); c.fillStyle = C.tile; c.fill(); c.strokeStyle = n.fresh ? C.red : nodeColor(n); c.lineWidth = clamp(1.4 * s, 1, 2); c.stroke();
+    if (9 * s >= 6.5) { c.fillStyle = n.fresh ? C.red : C.ink; c.font = "bold " + 9 * Math.min(s, 1.7) + "px " + FONT; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(n.short, x, y + .5); c.textAlign = "left"; }
+    return;
+  }
+  const r = clamp(R * s, 1.7, 9) * (big ? 1.25 : 1); glyph(c, NT(n.type).shape, x, y, r, nodeColor(n), n.fresh);
+  if (n.flag > 1 && s > .55) warnMark(c, x + (n.w - 1) * s, y, clamp(4.5 * s, 4, 8), n.flag);
+}
+function drawNames(c, nodes) {
+  const s = view.s, f = Math.min(10 * s, 14); if (f < 6.6) return;
+  c.font = f + "px " + FONT; c.textBaseline = "middle";
+  for (const n of nodes) if (!n.isDoor && n.type !== "machine") { c.fillStyle = n.fresh ? C.red : C.ink; c.fillText(n.short, sx(n.x) + 9 * s, sy(n.y) + .5); }
+}
+function drawTree(c, nodes) {                  // thin gray elbows: started by / inside
+  const s = view.s; if (s < .25) return;
+  c.strokeStyle = C.tree; c.lineWidth = clamp(s, .6, 1.4); c.beginPath();
+  for (const n of nodes) {
+    const p = n.up; if (!p) continue;
+    const from = p.col === n.col ? p : n.top; if (!from) continue;
+    c.moveTo(sx(from.x), sy(from.y + 5)); c.lineTo(sx(from.x), sy(n.y)); c.lineTo(sx(n.x - 5), sy(n.y));
+  }
+  c.stroke();
+}
+function curve(e, i, n) {                      // where the line between two exact things runs (screen)
+  const ax = sx(e.A.x), ay = sy(e.A.y), bx = sx(e.B.x), by = sy(e.B.y), dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy) || 1;
+  const side = e.A.id < e.B.id ? 1 : -1, bow = (e.A.box === e.B.box && Math.abs(dx) < 60 * view.s ? 24 * view.s + d * .25 : d * .1) + ((i || 0) - ((n || 1) - 1) / 2) * 22 * side;
+  const mx = (ax + bx) / 2 - dy / d * bow, my = (ay + by) / 2 + dx / d * bow;
+  return [ax, ay, mx, my, bx, by];
+}
+const onCurve = (k, t) => [(1 - t) * (1 - t) * k[0] + 2 * t * (1 - t) * k[2] + t * t * k[4], (1 - t) * (1 - t) * k[1] + 2 * t * (1 - t) * k[3] + t * t * k[5]];
+function drawInner(c, list) {
+  const batch = new Map(), s = view.s;
+  for (const e of list) {
+    if (e.A.x !== e.A.x || e.B.x !== e.B.x || !(visible(e.A.box.tile || e.A.box) || visible(e.B.box.tile || e.B.box))) continue;
+    if (e.type === "CREATED" && e.B.up === e.A && !e.fresh) { if (s > .7 && (e.A.col === e.B.col || e.B.top)) { const k = "t" + e.type; batch.has(k) ? batch.get(k).push(e) : batch.set(k, [e]); } continue; }
+    const k = (e.fresh ? "z!" : "a" + e.type); batch.has(k) ? batch.get(k).push(e) : batch.set(k, [e]);
+  }
+  for (const k of [...batch.keys()].sort()) {
+    const es = batch.get(k), red = k === "z!"; c.strokeStyle = c.fillStyle = red ? C.red : typeColor(es[0].type); c.lineWidth = (red ? 1.5 : .9) * clamp(s, .7, 2); c.globalAlpha = red ? .85 : k[0] === "t" ? .8 : es[0].type === "RESOLVES_TO" ? (s < .6 ? .16 : .3) : .38;
+    c.beginPath();
+    if (k[0] === "t") { for (const e of es) { const f = e.A.col === e.B.col ? e.A : e.B.top; c.moveTo(sx(f.x), sy(f.y + 5)); c.lineTo(sx(f.x), sy(e.B.y)); c.lineTo(sx(e.B.x - 6), sy(e.B.y)); } c.stroke(); c.beginPath(); for (const e of es) tip(c, sx(e.B.x - 5), sy(e.B.y), 0, 4 * s); c.fill(); continue; }
+    const cs = es.map(e => curve(e)); for (const q of cs) { c.moveTo(q[0], q[1]); c.quadraticCurveTo(q[2], q[3], q[4], q[5]); } c.stroke();
+    if (s > .6) { c.beginPath(); for (const q of cs) { const a = Math.atan2(q[5] - q[3], q[4] - q[2]); tip(c, q[4] - Math.cos(a) * 6 * s, q[5] - Math.sin(a) * 6 * s, a, 5 * s); } c.fill(); }
+  }
+  c.globalAlpha = 1;
+}
+function drawTaps(c) {                         // zoomed in: carry each merged line on to the exact thing
+  const by = new Map();
+  const tap = (u, bx, p, n) => { if (n.type === "machine" || n.isDoor || !visible(bx)) return; const k = u.isNew ? "!" : u.type; by.has(k) || by.set(k, []); by.get(k).push([p, n, bx]); };
+  for (const u of L.bundles) if (!u.soft && (visible(u.ta) || visible(u.tb))) for (const e of u.parts.length ? u.edges.concat(u.parts) : u.edges) { tap(u, u.ta, u.p, e.A); tap(u, u.tb, u.q, e.B); }
+  for (const [k, l] of by) {
+    c.strokeStyle = k === "!" ? C.red : typeColor(k); c.globalAlpha = k === "!" ? .5 : .22; c.lineWidth = clamp(view.s * .8, .8, 1.4); c.beginPath();
+    for (const [p, n, b] of l) { const x = sx(p[0]), y = sy(p[1]), nx = sx(n.x), ny = sy(n.y); c.moveTo(x, y); b.kind === "tile" || b.kind === "bottom" ? c.bezierCurveTo(x, (y + ny) / 2, nx - 10 * view.s, (y + ny) / 2, nx - 5 * view.s, ny) : c.bezierCurveTo((x + nx) / 2, y, (x + nx) / 2, ny, nx, ny); }
+    c.stroke();
+  }
+  c.globalAlpha = 1;
+}
+function drawPins(c, only) {
+  for (const p of L.pins) {
+    if (only != null && p.i !== only) continue;
+    const t = p.m.box, r = 8.5, step = Math.min(2 * r + 1, (t.w * view.s - 2 * r) / Math.max(1, p.of - 1)), x = sx(t.x) + r + p.k * step, y = sy(t.y) - r + 1;
+    p.sx = x; p.sy = y; c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = C.ink; c.fill(); c.strokeStyle = C.chip; c.lineWidth = 1.2; c.stroke();
+    c.fillStyle = C.chip; c.font = "bold 10px " + FONT; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(p.i + 1, x, y + .5); c.textAlign = "left";
+  }
+}
+function drawMap(c) {
+  const s = view.s, room = new Room();
+  for (const z of L.zones) if (visible(z)) {
+    rr(c, sx(z.x), sy(z.y), z.w * s, z.h * s, 9 * s); if (z.label !== "Machines") { c.fillStyle = C.zone; c.fill(); c.strokeStyle = C.edge; c.lineWidth = 1; c.stroke(); }
+    const fs = clamp(19 * s, 12, 20); c.textBaseline = "middle"; c.fillStyle = C.ink; c.font = "700 " + fs + "px " + FONT;
+    const x = sx(z.x) + PAD * s, y = sy(z.y) + Math.max(HEAD * s / 2, fs / 2 + 1); c.fillText(z.label, x, y);
+    const w = c.measureText(z.label).width; c.font = clamp(12 * s, 10.5, 13) + "px " + FONT; c.fillStyle = C.soft; if (x + w + 10 + c.measureText(z.hint).width < sx(z.x + z.w)) c.fillText(z.hint, x + w + 8, y + 1);
+    room.take(sx(z.x), y - fs / 2, z.w * s, fs);
+  }
+  c.textBaseline = "middle";
+  for (const b of L.boxes) if (b.kind === "left" || b.subs) { const f = "600 " + clamp(12 * s, 9.5, 14) + "px " + FONT; for (const [t, x] of b.subs || [[b.label, b.x]]) { const q = shorten(t, (b.subs ? x === b.x ? b.subs[1][1] - b.x : b.x + b.w - x : b.w) * s - 3, f); c.font = f; c.fillStyle = C.soft; c.fillText(q, sx(x) + 2, sy(b.y + SUB / 2)); } }
+  const tiles = L.tiles.filter(visible); for (const t of tiles) drawTile(c, t, room);
+  drawBundles(c, L.bundles); if (s > .95) drawTaps(c);
+  const nodes = L.nodes.filter(n => n.type !== "machine" && nodeOn(n) && sx(n.x + n.w) > 0 && sx(n.x) < W && sy(n.y) > -20 && sy(n.y) < H + 20);
+  drawTree(c, nodes); drawInner(c, L.inner);
+  for (const n of nodes) drawNode(c, n);
+  drawNames(c, nodes);
+  if (s * 10 >= 6.6) { c.font = "italic " + Math.min(10 * s, 14) + "px " + FONT; c.fillStyle = C.soft; for (const a of L.again) c.fillText(a.text, sx(a.x) - 4 * s, sy(a.y)); }
+  for (const p of L.pins) { const t = p.m.box; room.take(sx(t.x), sy(t.y) - 18, 18 * p.of, 18); }
+  laneLabels(c, L.Hg.flatMap(g => [...g.lanes.values()]), room, s < .6 ? 26 : 60);
+  drawPins(c);
+}
+
+// ---------------------------------------------------------------- what lights up
+function lightUp(h) {
+  if (h.set) return h.set;
+  let nodes = new Set(), edges = [], bundles = [];
+  if (h.node && h.node.type === "machine" && h.node.box) {
+    bundles = L.bundles.filter(u => u.ta === h.node.box || u.tb === h.node.box); nodes.add(h.node);
+    for (const n of L.nodes) if (n.H === h.node && nodeOn(n)) nodes.add(n);
+    for (const u of bundles) for (const e of u.edges) { nodes.add(e.A); nodes.add(e.B); }
+    edges = L.inner.filter(e => e.A.H === h.node && e.B.H === h.node);
+  } else if (h.node) { nodes.add(h.node); edges = h.node.E.filter(e => e.on); for (const e of edges) nodes.add(other(e, h.node)); }
+  else if (h.edge) { edges = [h.edge]; nodes.add(h.edge.A); nodes.add(h.edge.B); }
+  else if (h.lines) { bundles = h.lines; for (const u of bundles) for (const e of u.edges) { nodes.add(e.A); nodes.add(e.B); } }
+  else if (h.nodes) { nodes = new Set(h.nodes); edges = h.edges; for (const e of edges) { nodes.add(e.A); nodes.add(e.B); } }
+  const seen = new Map(); for (const e of edges) { const k = e.a < e.b ? e.a + "\n" + e.b : e.b + "\n" + e.a; seen.has(k) ? seen.get(k).push(e) : seen.set(k, [e]); }
+  const set = {nodes, bundles, pairs: [...seen.values()], main: h.node || null, few: h.nodes || h.edge};
+  h.set = set; return set;
+}
+function drawLit(c, t) {
+  const room = new Room(), s = view.s, nodes = [...t.nodes].filter(n => n.x === n.x), boxes = new Set(nodes.map(n => n.H && n.H.box).filter(Boolean));
+  for (const b of boxes) if (visible(b)) drawTile(c, b, room);
+  if (t.main && t.main.box && t.main.type === "machine") { const b = t.main.box; rr(c, sx(b.x) - 2, sy(b.y) - 2, b.w * s + 4, b.h * s + 4, 8 * s); c.strokeStyle = C.pick; c.lineWidth = 2.5; c.stroke(); }
+  drawBundles(c, t.bundles, true);
+  t.curves = [];
+  for (const p of t.pairs) p.forEach((e, i) => { if (e.A.x !== e.A.x || e.B.x !== e.B.x) return; t.curves.push([e, curve(e, i, p.length)]); });
+  t.curves.sort((a, b) => a[0].fresh - b[0].fresh);
+  for (const [e, q] of t.curves) {
+    const red = e.fresh, st = ET(e.type).structural; c.strokeStyle = c.fillStyle = red ? C.red : typeColor(e.type); c.lineWidth = st ? 1 : thick(count(e)) * clamp(zoomW(), 1, 1.7) + (red ? .7 : 0); c.globalAlpha = t.curves.length > 150 ? .6 : .95;
+    c.beginPath(); c.moveTo(q[0], q[1]); c.quadraticCurveTo(q[2], q[3], q[4], q[5]); c.stroke();
+    const a = Math.atan2(q[5] - q[3], q[4] - q[2]), off = clamp(R * s, 2, 9) + 2; if (!st) { c.beginPath(); tip(c, q[4] - Math.cos(a) * off, q[5] - Math.sin(a) * off, a, 5 + c.lineWidth * 1.4); c.fill(); }
+  }
+  c.globalAlpha = 1;
+  for (const n of nodes) if (n.type !== "machine") drawNode(c, n, true);
+  if (t.main && t.main.type !== "machine") { const n = t.main; c.beginPath(); c.arc(sx(n.x), sy(n.y), clamp(R * s, 2, 9) * 1.3 + 5, 0, 7); c.strokeStyle = C.pick; c.lineWidth = 2.5; c.stroke(); }
+  // names: the chosen thing first, then its neighbours where there is room
+  const named = n => {
+    const f = (n === t.main ? "700 " : "600 ") + "11.5px " + FONT, text = shorten(n.isDoor || n === t.main || t.few ? fullName(n) : n.label, 240, f); c.font = f;
+    const w = c.measureText(text).width + 6, y = sy(n.y), r = n.isDoor ? 21 * s : clamp(R * s, 2, 9) + 5;
+    for (const [x, yy] of [[sx(n.x) + r, y], [sx(n.x) - r - w, y], [sx(n.x) - w / 2, y - 17], [sx(n.x) - w / 2, y + 17]]) if (x > 0 && x + w < W && yy > 6 && yy < H - 6 && room.free(x, yy - 7, w, 14)) { room.take(x, yy - 7, w, 14); rr(c, x, yy - 8, w, 16, 4); c.globalAlpha = .92; c.fillStyle = C.chip; c.fill(); c.globalAlpha = 1; c.fillStyle = n.fresh ? C.red : C.ink; c.textBaseline = "middle"; c.fillText(text, x + 3, yy + .5); return; }
+  };
+  if (t.main && t.main.type !== "machine") named(t.main); if (t.few) nodes.filter(n => n.type !== "machine").forEach(named);
+  if (t.bundles.length) {
+    const lanes = new Map(); for (const u of t.bundles) u.way.forEach((g, i) => { const k = (g.v ? "v" : "h") + g.i + u.lane, a = u.pts[i + 1], b = u.pts[i + 2], q = g.v ? 1 : 0; let l = lanes.get(k); if (!l) lanes.set(k, l = {type: u.type, isNew: u.isNew, soft: u.soft, count: 0, lo: 1e9, hi: -1e9, gut: g, at: g.lanes.get(u.lane).at}); l.count += u.count; l.lo = Math.min(l.lo, a[q], b[q]); l.hi = Math.max(l.hi, a[q], b[q]); });
+    laneLabels(c, [...lanes.values()], room, 40);
+  }
+  const ends = t.curves.slice().sort((a, b) => b[0].fresh - a[0].fresh || count(b[0]) - count(a[0]));
+  for (const [e, q] of ends) { const flip = t.main && e.B === t.main; for (const v of ends.length > 6 ? [.7, .58, .82, .46, .34, .9] : [.5, .4, .6, .3, .7]) { const p = onCurve(q, flip ? 1 - v : v); if (chip(c, edgeText(e), p[0], p[1], typeColor(e.type), e.fresh, room)) break; } }
+  if (!t.few) nodes.filter(n => n !== t.main && n.type !== "machine" && (!t.bundles.length || (n.H !== t.main && !n.isDoor))).sort((a, b) => b.fresh - a.fresh).slice(0, 400).forEach(named);
+  drawPins(c, marked >= 0 ? marked : null);
+}
+
+// ---------------------------------------------------------------- "show only this"
+function buildFocus(n) {
+  const sides = [new Map(), new Map()];
+  for (const e of n.E) if (e.on) { const m = sides[e.B === n && e.A !== n ? 0 : 1]; m.has(e.type) ? m.get(e.type).push(e) : m.set(e.type, [e]); }
+  const f = {n, hits: [], cards: [], open: focus && focus.n === n ? focus.open : new Set()}, CW = 236, RH = 20;
+  const heights = [0, 0];
+  sides.forEach((m, side) => {
+    const list = [...m].map(([type, es]) => ({type, es: es.sort((a, b) => b.fresh - a.fresh || count(b) - count(a)), total: total(es), st: ET(type).structural})).sort((a, b) => a.st - b.st || b.es[0].fresh - a.es[0].fresh || b.total - a.total);
+    const rowsAll = list.reduce((s, k) => s + Math.min(k.es.length, 24), 0), cols = rowsAll > 60 ? 3 : rowsAll > 26 ? 2 : 1;
+    let y = 0;
+    for (const k of list) {
+      const key = side + k.type, cap = f.open.has(key) ? 600 : k.st ? 6 : 24, show = k.es.slice(0, cap), sub = Math.min(cols, Math.max(1, Math.ceil(show.length / 4))), per = Math.ceil(show.length / sub), w = sub * CW + 16, more = k.es.length - show.length, h = 32 + per * RH + (more ? 24 : 6);
+      f.cards.push({...k, key, side, x: side ? 250 : -250 - w, y, w, h, show, sub, per, more}); y += h + 14;
+    }
+    heights[side] = Math.max(0, y - 14);
+  });
+  for (const k of f.cards) k.y -= heights[k.side] / 2;
+  f.x0 = Math.min(-170, ...f.cards.map(k => k.x)); f.x1 = Math.max(170, ...f.cards.map(k => k.x + k.w)); f.y0 = Math.min(-70, -heights[0] / 2, -heights[1] / 2) - 26; f.y1 = Math.max(70, heights[0] / 2, heights[1] / 2);
+  f.CW = CW; f.RH = RH; return f;
+}
+function drawFocus(c) {
+  const f = focus, s = view.s, n = f.n, T = v => v * s; f.hits = [];
+  const text = (t, x, y, size, color, weight, align, max) => { const font = (weight || 400) + " " + size * s + "px " + FONT; const q = max ? shorten(t, T(max), font) : t; c.font = font; c.fillStyle = color; c.textBaseline = "middle"; c.textAlign = align || "left"; c.fillText(q, sx(x), sy(y)); const w = c.measureText(q).width / s; c.textAlign = "left"; return w; };
+  for (const k of f.cards) {                   // one curve per kind of link, in or out
+    const red = k.es[0].fresh, x = k.side ? k.x : k.x + k.w, y = k.y + 16, x0 = k.side ? 130 : -130, y0 = clamp(y * .12, -34, 34);
+    c.strokeStyle = c.fillStyle = red ? C.red : typeColor(k.type); c.lineWidth = T(k.st ? 1 : thick(k.total) + .6); c.beginPath(); c.moveTo(sx(x0), sy(y0)); const mid = (x0 + x) / 2; c.bezierCurveTo(sx(mid), sy(y0), sx(mid), sy(y), sx(x), sy(y)); c.stroke();
+    c.beginPath(); k.side ? tip(c, sx(x), sy(y), 0, T(10)) : tip(c, sx(x0), sy(y0), 0, T(10)); c.fill();
+  }
+  for (const k of f.cards) {
+    const col = typeColor(k.type), fresh = k.es.filter(e => e.fresh).length;
+    rr(c, sx(k.x), sy(k.y), T(k.w), T(k.h), T(8)); c.fillStyle = C.tile; c.fill(); c.strokeStyle = col; c.lineWidth = T(1.4); c.stroke();
+    const w = text(ET(k.type).label + (k.st ? "" : " \u00d7" + num(k.total)), k.x + 12, k.y + 17, 13.5, C.ink, 700, "left", k.w - 24);
+    if (k.es.length > 1 && w < k.w - 130) text(num(k.es.length) + " links", k.x + 20 + w, k.y + 17.5, 11, C.soft, 400);
+    if (fresh) text(fresh + " new", k.x + k.w - 12, k.y + 17.5, 11, C.red, 700, "right");
+    k.show.forEach((e, i) => {
+      const o = other(e, n), x = k.x + 8 + Math.floor(i / k.per) * f.CW, y = k.y + 42 + (i % k.per) * f.RH, red = e.fresh; f.hits.push({x, y: y - 10, w: f.CW - 4, h: 20, e, node: o});
+      if (sy(y) < -20 || sy(y) > H + 20) return;
+      glyph(c, NT(o.type).shape, sx(x + 12), sy(y), T(5.5), nodeColor(o), o.fresh);
+      const nw = k.st ? 0 : text((red ? "NEW " : "") + "\u00d7" + num(count(e)), x + f.CW - 10, y, 11.5, red ? C.red : C.soft, red ? 700 : 500, "right") + 8;
+      text(fullName(o), x + 24, y, 12, C.ink, 400, "left", f.CW - 36 - nw);
+    });
+    if (k.more) { const y = k.y + k.h - 13; text("Show " + num(k.more) + " more", k.x + 14, y, 12, C.pick, 650); f.hits.push({x: k.x, y: y - 11, w: k.w, h: 22, more: k.key}); }
+  }
+  rr(c, sx(-130), sy(-46), T(260), T(92), T(12)); c.fillStyle = C.tile; c.fill(); c.strokeStyle = n.fresh ? C.red : C.ink; c.lineWidth = T(2.2); c.stroke();
+  glyph(c, NT(n.type).shape, sx(-102), sy(-8), T(14), nodeColor(n), false); text(n.label, -76, -14, 15, C.ink, 700, "left", 196); text(NT(n.type).label + (n.H && n.H !== n ? " on " + n.H.label : n.role ? ", " + n.role : ""), -76, 6, 12, C.soft, 400, "left", 196); text(n.fresh ? "NEW today" : STATUS[n.status] || "", -76, 25, 11, n.fresh ? C.red : C.soft, 500, "left", 196);
+  for (const side of [0, 1]) { const top = Math.min(...f.cards.filter(k => k.side === side).map(k => k.y)); if (top < 1e9) text(side ? "\u2192 It did this to others" : "Others did this to it \u2192", side ? 250 : -250, top - 20, 14, C.soft, 650, side ? "left" : "right"); }
+  if (!f.cards.length) text("No links to show with the current filters.", 0, 74, 13, C.soft, 400, "center");
+}
+function drawFocusHover(c) { const h = hover.rect; if (!h) return; rr(c, sx(h.x), sy(h.y), h.w * view.s, h.h * view.s, 5); c.strokeStyle = C.pick; c.lineWidth = 2; c.stroke(); }
+function openFocus(n, quiet) {
+  if (!focus) { if (!quiet) openFocus.back = {...view}; } else if (!quiet && focus.n !== n) openFocus.trail.push(focus.n);
+  focus = buildFocus(n); hover = null; mark = null; marked = -1; $("tip").hidden = true;
+  $("back").hidden = false; $("backt").textContent = "Only " + fullName(n) + " and what it touches"; fit(); select({node: n}); toHash();
+}
+openFocus.trail = []; openFocus.back = null;
+function closeFocus() {
+  if (!focus) return; const n = openFocus.trail.pop(); if (n) { focus = null; return openFocus(n, true); }
+  focus = null; hover = null; $("back").hidden = true; view = openFocus.back || overview(); if (sel && sel.node) nodePane(sel.node); toHash(); redraw(3);
+}
+function leaveFocus() { openFocus.trail = []; closeFocus(); }
+
+// ---------------------------------------------------------------- moving around
+let anim = 0;
+function fitTo(x0, y0, x1, y1, max, pad) { const p = pad == null ? 12 : pad, s = clamp(Math.min((W - 2 * p) / (x1 - x0), (H - 2 * p) / (y1 - y0)), .05, max || 6); return {s, x: (W - s * (x0 + x1)) / 2, y: (H - s * (y0 + y1)) / 2}; }
+function overview() { return fitTo(0, 0, L.W, L.H, 6, 10); }
+function fit() {
+  if (!L) return; cancelAnimationFrame(anim);
+  if (focus) { const f = focus; view = fitTo(f.x0, f.y0 - 34, f.x1, f.y1, 1.35, 24); if (view.s < .6) view = {s: .6, x: W / 2 - (f.x0 + f.x1) / 2 * .6, y: H / 2}; } else view = overview();
+  redraw(3);
+}
+function glide(v) {
+  cancelAnimationFrame(anim); if (matchMedia("(prefers-reduced-motion:reduce)").matches) { view = v; return redraw(3); }
+  const a = {...view}, t0 = performance.now(), ca = [(W / 2 - a.x) / a.s, (H / 2 - a.y) / a.s], cb = [(W / 2 - v.x) / v.s, (H / 2 - v.y) / v.s];
+  const step = t => { let k = clamp((t - t0) / 320, 0, 1); k = k * k * (3 - 2 * k); const s = a.s * Math.pow(v.s / a.s, k), x = ca[0] + (cb[0] - ca[0]) * k, y = ca[1] + (cb[1] - ca[1]) * k; view = k < 1 ? {s, x: W / 2 - x * s, y: H / 2 - y * s} : v; redraw(3); if (k < 1) anim = requestAnimationFrame(step); };
+  anim = requestAnimationFrame(step);
+}
+function zoomAt(k, x, y) { if (!L) return; cancelAnimationFrame(anim); const s = clamp(view.s * k, (focus ? .2 : overview().s * .7), 6), q = s / view.s; view = {s, x: x - (x - view.x) * q, y: y - (y - view.y) * q}; redraw(3); }
+function showNodes(nodes) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const n of nodes) if (n.x === n.x) { const b = n.type === "machine" && n.box || {x: n.x - 20, y: n.y - 20, w: 180, h: 40}; x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h); }
+  if (x1 <= x0) return; const v = fitTo(x0, y0, x1, y1, 1.5, 90), m = 24;
+  const keep = (p, size, room) => size * v.s + 2 * m <= room ? (room - size * v.s) / 2 : clamp(p, room - m - size * v.s, m);   // no empty space beside the map
+  v.x = keep(v.x, L.W, W); v.y = keep(v.y, L.H, H); glide(v);
+}
+function resize(force) {
+  const r = $("stage").getBoundingClientRect(), nw = Math.round(r.width), nh = Math.round(r.height), d = devicePixelRatio || 1; if (!nw || !nh) return;
+  if (!force && nw === W && nh === H && d === dpr) return;
+  const whole = force || !L || !G || (!focus && Math.abs(view.s - overview().s) < .002); W = nw; H = nh; dpr = d;
+  for (const c of [base, over]) { c.width = W * d; c.height = H * d; }
+  if (!G) return;
+  if (whole) { layout(); bundle(); if (sel) sel.set = null; if (mark) mark.set = null; hover = null; fit(); }
+  dirty = 3; paint();
+}
+let rt = 0; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => resize(false), 60); }).observe($("stage"));
+
+// ---------------------------------------------------------------- pointing and clicking
+function pick(px, py) {
+  if (!L || !G) return null; const x = (px - view.x) / view.s, y = (py - view.y) / view.s;
+  if (focus) { for (const h of focus.hits) if (x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) return h.more ? {more: h.more, rect: h} : {node: h.node, viaEdge: h.e, rect: h}; return Math.abs(x) < 130 && Math.abs(y) < 46 ? {node: focus.n} : null; }
+  for (let i = L.pins.length - 1; i >= 0; i--) { const p = L.pins[i]; if (Math.hypot(px - p.sx, py - p.sy) < 9) return {pin: p.i}; }
+  let best = null, bd = 1e9; const reach = Math.max(8, 7 / view.s);
+  for (let i = Math.floor((x - reach) / 80); i <= Math.floor((x + reach) / 80); i++) for (let j = Math.floor((y - reach) / 40); j <= Math.floor((y + reach) / 40); j++) for (const n of L.grid.get(i + "," + j) || []) {
+    if (!nodeOn(n)) continue; const dx = n.isDoor ? Math.max(0, Math.abs(x - n.x) - 21) : x < n.x ? n.x - x : Math.max(0, x - n.x - (view.s > .65 ? n.w - 8 : 0)), d = Math.hypot(dx, y - n.y);
+    if (d < reach && d < bd) { bd = d; best = n; } }
+  if (best && bd < 6 / view.s) return {node: best};
+  const lit = mark || sel;                     // lines that are already lit up can be pointed at one by one
+  if (lit && lit.set && lit.set.curves) { let b = null, cd = 6; for (const [e, q] of lit.set.curves) for (let t = .06; t < .95; t += .02) { const p = onCurve(q, t), d = Math.hypot(p[0] - px, p[1] - py); if (d < cd) { cd = d; b = e; } } if (b) return {edge: b}; }
+  if (best) return {node: best};
+  const lane = pickLine(x, y); if (lane) return lane;
+  for (const t of L.tiles) if (x >= t.x && x <= t.x + t.w && y >= t.y && y <= t.y + t.h) return {node: t.m};
+  return null;
+}
+function pickLine(x, y) {
+  const max = 5 / view.s, found = []; let bd = max;
+  for (let i = Math.floor((x - max) / 200); i <= Math.floor((x + max) / 200); i++) for (let j = Math.floor((y - max) / 200); j <= Math.floor((y + max) / 200); j++) for (const [u, ax, ay, bx, by] of L.segs.get(i + "," + j) || []) {
+    const dx = bx - ax, dy = by - ay, t = clamp(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1), 0, 1), d = Math.hypot(x - ax - t * dx, y - ay - t * dy); if (d < max) { found.push([u, d]); if (d < bd) bd = d; } }
+  if (!found.length) return null;
+  found.sort((a, b) => a[1] - b[1] || b[0].isNew - a[0].isNew); const l = found[0][0].lane, us = [...new Set(found.filter(f => f[0].lane === l && f[1] <= bd + .5).map(f => f[0]))];
+  return us.length === 1 && us[0].edges.length === 1 ? {edge: us[0].edges[0]} : {lines: us};
+}
+const same = (a, b) => a === b || (a && b && a.node === b.node && a.edge === b.edge && a.pin === b.pin && a.more === b.more && a.viaEdge === b.viaEdge && (!a.lines && !b.lines || a.lines && b.lines && a.lines.length === b.lines.length && a.lines[0] === b.lines[0]));
+const linesName = us => { const n = s => s.size === 1 ? [...s][0] : null, a = new Set(us.map(u => u.ta.label)), b = new Set(us.map(u => u.tb.label)); return (n(a) || plural(a.size, "place")) + " \u2192 " + (n(b) || plural(b.size, "place")); };
+const times = e => ET(e.type).structural ? "" : plural(e.count, "time") + ": " + num(e.base) + " on normal days, " + num(e.live) + " today.";
+const freshText = o => o.fresh ? "New today" : o.status === "new" ? "New today, but things like it happen every day" : "";
+function tooltip(h, x, y) {
+  const t = $("tip"); if (!h || h.more) { t.hidden = true; return; } t.replaceChildren();
+  if (h.pin != null) { const f = story.findings[h.pin]; t.append(el("b", {}, "Step " + (h.pin + 1) + ": " + f.title), "Click to see it on the map."); }
+  else if (h.edge || h.viaEdge) { const e = h.edge || h.viaEdge; t.append(sentence(e) + ". ", el("i", {}, times(e)), el("b", {class: e.fresh ? "new" : "soft"}, freshText(e))); }
+  else if (h.lines) { const u = h.lines[0], c = h.lines.reduce((s, q) => s + q.count, 0), k = h.lines.reduce((s, q) => s + q.edges.length, 0); t.append(el("b", {class: u.isNew ? "new" : ""}, (u.isNew ? "NEW " : "") + ET(u.type).label + (u.soft ? "" : " \u00d7" + num(c))), linesName(h.lines) + ", " + plural(k, "link") + " drawn as one line. Click to list them."); }
+  else { const n = h.node; t.append(el("b", {}, n.label), NT(n.type).label + (n.H && n.H !== n ? " on " + n.H.label : n.role ? ", " + n.role : "") + ". ", el("i", {}, plural(n.E.filter(e => e.on && !ET(e.type).structural).length, "link") + ". "), n.flag ? el("span", {class: "warn"}, LEVEL[n.flag] + " warning. ") : "", n.fresh ? el("b", {class: "new"}, "New today") : ""); }
+  t.hidden = false; const r = t.getBoundingClientRect(); t.style.left = Math.min(x + 14, innerWidth - r.width - 8) + "px"; t.style.top = (y + 18 + r.height > innerHeight ? y - r.height - 10 : y + 18) + "px";
+}
+let down = null, ht = 0; const touches = new Map(); let pinch = 0;
+const local = e => { const r = hit.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+hit.addEventListener("pointerdown", e => { hit.setPointerCapture(e.pointerId); const p = local(e); touches.set(e.pointerId, p); cancelAnimationFrame(anim); down = {p, v: {...view}, moved: touches.size > 1}; if (touches.size === 2) { const [a, b] = [...touches.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+hit.addEventListener("pointermove", e => {
+  const p = local(e);
+  if (down && touches.has(e.pointerId)) {
+    touches.set(e.pointerId, p);
+    if (touches.size === 2) { const [a, b] = [...touches.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomAt(d / (pinch || d), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; return; }
+    if (down.moved || Math.hypot(p[0] - down.p[0], p[1] - down.p[1]) > 4) { if (!down.moved) { down.moved = true; clearTimeout(ht); hover = null; $("tip").hidden = true; hit.classList.add("drag"); } view = {s: view.s, x: down.v.x + p[0] - down.p[0], y: down.v.y + p[1] - down.p[1]}; redraw(3); }
+    return;
+  }
+  const h = pick(p[0], p[1]); hit.classList.toggle("hot", !!h); tooltip(h, e.clientX, e.clientY);
+  if (!same(h, hover)) { clearTimeout(ht); ht = setTimeout(() => { const lit = mark || sel; if (lit && !focus && h && h.edge && lightUp(lit).pairs.some(q => q.includes(h.edge))) hover = null; else hover = h && h.pin == null ? h : null; redraw(2); }, h ? 60 : 110); }
+});
+const up = e => { touches.delete(e.pointerId); hit.classList.remove("drag"); if (down && !down.moved && e.type === "pointerup" && e.button === 0) click(pick(...down.p)); if (!touches.size) down = null; else down = {p: [...touches.values()][0], v: {...view}, moved: true}; };
+hit.addEventListener("pointerup", up); hit.addEventListener("pointercancel", up);
+hit.addEventListener("pointerleave", () => { clearTimeout(ht); $("tip").hidden = true; if (hover) { hover = null; redraw(2); } });
+hit.addEventListener("wheel", e => { e.preventDefault(); const p = local(e); $("tip").hidden = true; zoomAt(Math.exp(-clamp(e.deltaY * (e.deltaMode ? 16 : 1), -120, 120) * (e.ctrlKey ? .012 : .0022)), p[0], p[1]); }, {passive: false});
+let lastClick = null, lastAt = 0;
+function click(h) {
+  if (!G) return; const now = performance.now(), n = h && h.node, twice = n && lastClick === n && now - lastAt < 420; lastClick = n; lastAt = now;
+  if (twice) { if (!focus || focus.n !== n) openFocus(n); return; }
+  if (!h) { if (!focus) clearSel(); return; }
+  if (h.pin != null) return showFinding(h.pin);
+  if (h.more) { focus.open.add(h.more); focus = buildFocus(focus.n); hover = null; return redraw(3); }
+  clearTimeout(ht); hover = null; select(h.viaEdge ? {edge: h.viaEdge} : h);
+}
+function select(h) { sel = {node: h.node, edge: h.edge, lines: h.lines}; mark = null; marked = -1; paintStory(); openTab("info"); h.node ? nodePane(h.node) : h.edge ? edgePane(h.edge) : linesPane(h.lines); toHash(); redraw(3); }
+function clearSel() { sel = mark = hover = null; marked = -1; paintStory(); infoEmpty(); toHash(); redraw(3); }
+hit.addEventListener("keydown", e => {
+  const k = {ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80]}[e.key];
+  if (k) { view = {s: view.s, x: view.x + k[0], y: view.y + k[1]}; redraw(3); } else if (e.key === "+" || e.key === "=") zoomAt(1.3, W / 2, H / 2); else if (e.key === "-") zoomAt(1 / 1.3, W / 2, H / 2); else if (e.key === "0") fit(); else if (e.key === "Enter" && sel && sel.node) openFocus(sel.node); else return;
+  e.preventDefault();
+});
+document.addEventListener("keydown", e => { if (e.key !== "Escape" || e.defaultPrevented) return; if (!$("help").hidden) return closeHelp(); if (focus) closeFocus(); else if (sel || mark) clearSel(); });
+
+// ---------------------------------------------------------------- right-hand panel
+const TABS = [["story", "What happened"], ["info", "Details"], ["key", "Colours & filter"], ["path", "Path"]];
+$("tabs").append(...TABS.map(([k, t]) => el("button", {role: "tab", id: "t-" + k, "aria-controls": "p-" + k, onclick: () => openTab(k)}, t)));
+$("tabs").addEventListener("keydown", e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; const i = TABS.findIndex(t => $("t-" + t[0]) === document.activeElement), k = TABS[(i + d + TABS.length) % TABS.length][0]; openTab(k); $("t-" + k).focus(); });
+function openTab(k) { if ($("app").classList.contains("wide")) toggleDock(); for (const [t] of TABS) { $("t-" + t).setAttribute("aria-selected", t === k); $("t-" + t).tabIndex = t === k ? 0 : -1; $("p-" + t).hidden = t !== k; } }
+function toggleDock() { const w = $("app").classList.toggle("wide"); $("bdock").textContent = w ? "Show panel" : "Hide panel"; $("bdock").setAttribute("aria-expanded", !w); }
+function icon(kind, v) {
+  const c = el("canvas", {width: 44, height: 32, "aria-hidden": "true"}), x = c.getContext("2d"); c.style.width = "22px"; c.style.height = "16px"; x.scale(2, 2);
+  if (kind === "node") glyph(x, NT(v).shape, 11, 8, 6, nodeColor({type: v}), false); else { x.strokeStyle = x.fillStyle = v === "!" ? C.red : typeColor(v); x.lineWidth = v !== "!" && ET(v).structural ? 1 : 2.5; x.beginPath(); x.moveTo(1, 8); x.lineTo(15, 8); x.stroke(); x.beginPath(); tip(x, 21, 8, 0, 8); x.fill(); }
+  return c;
+}
+function infoEmpty() { infoTurn++; $("p-info").replaceChildren(el("h2", {}, "Nothing chosen yet"), el("p", {class: "soft"}, "Click a shape, a line or a machine on the map to read about it here. Or type a name in the search box at the top.")); }
+let infoTurn = 0;
+const goBtn = (n, note, text, e) => el("li", {}, el("button", {onclick: () => { e ? select({edge: e}) : select({node: n}); if (!focus) showNodes(e ? [e.A, e.B] : [n]); }}, n ? icon("node", n.type) : null, el("span", {class: "t"}, text || fullName(n)), note));
+const cnt = e => el("span", {class: "n"}, e.fresh ? el("span", {class: "new"}, "NEW ") : "", ET(e.type).structural ? "" : "\u00d7" + num(count(e)));
+const countsBox = o => el("div", {class: "counts"}, el("div", {}, "Normal days", el("b", {}, num(o.base))), el("div", {}, "Today", el("b", {class: o.status === "new" && !o.routine ? "new" : ""}, num(o.live))));
+const spans = d => el("p", {class: "soft"}, "First seen " + when(d.first) + ", last seen " + when(d.last) + ".");
+const status = o => el("p", {class: o.fresh ? "new" : "soft"}, (o.routine ? "New today, but routine: things like it happen every day" : STATUS[o.status] || "") + ".");
+const say = t => { t = String(t || "").trim(); return t && el("p", {}, t); };
+const oops = m => el("p", {class: "warn"}, m);
+async function nodePane(n) {
+  const my = ++infoTurn, p = $("p-info"), more = el("div", {}, el("p", {class: "soft"}, "Loading details\u2026")), t = NT(n.type), out = el("div", {});
+  p.replaceChildren(el("h2", {}, icon("node", n.type), n.label), el("p", {class: "soft"}, t.label + (n.H && n.H !== n ? " on " + n.H.label : n.role ? ", " + n.role : "")), n.flag ? el("p", {class: "warn"}, "\u26a0 " + LEVEL[n.flag] + " warning: it is part of a step under \u201cWhat happened\u201d.") : "",
+    el("div", {class: "row"}, focus && focus.n === n ? null : el("button", {class: "main", onclick: () => openFocus(n)}, "Show only this"), focus ? null : el("button", {onclick: () => showNodes([n])}, "Zoom to it"), el("button", {onclick: () => { pathFrom = n; pathPane(); openTab("path"); }}, "Path from here")), more, out); p.scrollTop = 0;
+  const groups = new Map(); for (const e of n.E) if (e.on) { const k = e.type + (e.B === n && e.A !== n ? "<" : ">"); groups.has(k) ? groups.get(k).push(e) : groups.set(k, [e]); }
+  for (const es of groups.values()) es.sort((a, b) => b.fresh - a.fresh || count(b) - count(a));
+  for (const [k, es] of [...groups].sort((a, b) => ET(a[1][0].type).structural - ET(b[1][0].type).structural || b[1][0].fresh - a[1][0].fresh || b[1].length - a[1].length)) {
+    const ul = el("ul", {class: "list"}), T = ET(es[0].type), inward = k.endsWith("<");
+    const add = m => { for (let i = ul.children.length; i < Math.min(es.length, m); i++) ul.append(goBtn(other(es[i], n), cnt(es[i]), null, es[i])); }; add(5);
+    const b = es.length > 5 && el("button", {onclick: () => { add(1e9); b.remove(); }}, "Show all " + num(es.length));
+    out.append(el("h3", {}, T.sentence.replace(/\{([ab])\}/g, (_, q) => (q === "a") === inward ? "\u2026" : "it").replace(/^it/, "It") + (T.structural ? "" : " (\u00d7" + num(total(es)) + ")")), ul, b || "");
+  }
+  try {
+    const d = await api("node", {id: n.id}); if (my !== infoTurn) return;
+    more.replaceChildren(...[say(d.about) || say(t.about), status(n), countsBox(n), d.first ? spans(d) : "", (d.runs || []).length ? startedBy(d) : "", (d.facts || []).length ? el("dl", {}, d.facts.flatMap(f => [el("dt", {}, f[0]), el("dd", {}, f[1])])) : "", (d.members || []).length ? el("details", {}, el("summary", {}, "Examples of what is inside (" + num(d.members.length) + ")"), el("p", {}, d.members.map(m => typeof m === "object" && m ? m.label || JSON.stringify(m) : m).join(", "))) : ""].filter(Boolean));
+  } catch (e) { if (my === infoTurn) more.replaceChildren(say(t.about) || "", status(n), countsBox(n), oops("More details are not available: " + e.message)); }
+}
+async function edgePane(e) {
+  const my = ++infoTurn, p = $("p-info"), T = ET(e.type), more = el("div", {}, el("p", {class: "soft"}, "Loading details\u2026")), title = el("p", {}, sentence(e) + "."), whole = e.part_of && G.eById.get(e.part_of);
+  p.replaceChildren(el("h2", {}, icon("edge", e.type), T.label + (T.structural ? "" : " \u00d7" + num(count(e)))), title, status(e), T.structural ? "" : countsBox(e), el("ul", {class: "list"}, goBtn(e.A, el("span", {class: "n"}, "from")), goBtn(e.B, el("span", {class: "n"}, "to"))), whole ? el("p", {class: "soft"}, "These are already counted in the line of the whole machine: ", el("button", {onclick: () => select({edge: whole})}, edgeText(whole))) : "", more); p.scrollTop = 0;
+  try {
+    const d = await api("edge", {id: e.id}); if (my !== infoTurn) return; if (d.sentence) title.textContent = d.sentence.replace(/([^.!?])$/, "$1.");
+    const src = Object.entries(d.sources || {}), smp = d.samples || [];
+    more.replaceChildren(...[d.note ? el("p", {}, el("b", {}, "Why it is routine: "), d.note) : "", say(d.about || T.about), d.first ? spans(d) : "", (d.details || []).length ? [el("h3", {}, "Details"), el("dl", {}, d.details.flatMap(x => [el("dt", {}, "\u00d7" + num(x[1])), el("dd", {}, x[0])]))] : "", src.length ? [el("h3", {}, "Which logs saw it (normal days / today)"), el("dl", {}, src.flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, Array.isArray(v) ? num(v[0]) + " / " + num(v[1]) : v)]))] : "", smp.length ? el("details", {}, el("summary", {}, "Show " + plural(smp.length, "original record")), smp.map(s => el("pre", {}, typeof s === "string" ? s : JSON.stringify(s.record || s, null, 1)))) : ""].flat().filter(Boolean));
+  } catch (x) { if (my === infoTurn) more.replaceChildren(say(T.about) || "", oops("More details are not available: " + x.message)); }
+}
+function linesPane(us) {
+  infoTurn++; const u = us[0], T = ET(u.type), es = us.flatMap(q => q.edges).sort((a, b) => count(b) - count(a)), ul = el("ul", {class: "list"}); let at = 0;
+  const b = el("button", {onclick: () => add()}, "Show more"), add = () => { for (const e of es.slice(at, at += 60)) ul.append(goBtn(null, cnt(e), sentence(e), e)); if (at >= es.length) b.remove(); };
+  $("p-info").replaceChildren(el("h2", {class: u.isNew ? "new" : ""}, icon("edge", u.isNew ? "!" : u.type), (u.isNew ? "NEW " : "") + T.label + (T.structural ? "" : " \u00d7" + num(total(es)))), el("p", {}, linesName(us) + ". " + plural(es.length, "link") + " drawn here as one line. Click one to see only that one."), say(T.about) || "", ul, b); add();
+}
+// legend = filter
+function buildKey() {
+  const p = $("p-key"), at = p.scrollTop, nc = {}, ec = {}, tot = {}; for (const n of G.nodes) nc[n.type] = (nc[n.type] || 0) + 1; for (const e of G.edges) { ec[e.type] = (ec[e.type] || 0) + 1; if (!e.part_of) tot[e.type] = (tot[e.type] || 0) + e.count; }
+  const boxes = [], changed = () => { boxes.forEach(f => f()); refilter(); };
+  const row = (set, key, label, n, ic, title) => { const i = el("input", {type: "checkbox", onchange: () => { i.checked ? set.delete(key) : set.add(key); changed(); }}); boxes.push(() => i.checked = !set.has(key)); return el("label", {class: "k", title: title || ""}, i, ic, label, el("span", {class: "n"}, n)); };
+  const group = (set, keys, label) => { const i = el("input", {type: "checkbox", onchange: () => { keys.forEach(k => i.checked ? set.delete(k) : set.add(k)); changed(); }}); boxes.push(() => { const off = keys.filter(k => set.has(k)).length; i.checked = off < keys.length; i.indeterminate = off > 0 && off < keys.length; }); return el("label", {class: "k big"}, i, label); };
+  const all = (set, keys) => el("div", {class: "row"}, el("button", {onclick: () => { keys.forEach(k => set.delete(k)); changed(); }}, "All"), el("button", {onclick: () => { keys.forEach(k => set.add(k)); changed(); }}, "None"));
+  const types = Object.keys(G.edge_types).concat(Object.keys(ec).filter(k => !G.edge_types[k])).filter(k => ec[k]), kinds = Object.keys(G.node_types).concat(Object.keys(nc).filter(k => !G.node_types[k])).filter(k => nc[k]);
+  const rb = el("input", {type: "checkbox", checked: filter.routine, onchange: () => { filter.routine = rb.checked; refilter(); }}), rn = G.edges.filter(e => e.routine).length;
+  p.replaceChildren(el("p", {}, "Untick a box to hide it on the map."), el("label", {class: "k"}, icon("edge", "!"), el("span", {class: "new"}, "Red, marked NEW: only happened today")),
+    rn ? el("label", {class: "k", title: "New today, but links like these appear every day."}, rb, "In \u201cNew today\u201d, include routine ones", el("span", {class: "n"}, num(rn))) : "", el("h3", {}, "Lines: what happened"), all(filter.edgeOff, types),
+    ...Object.keys(G.families).map(f => { const ks = types.filter(k => ET(k).family === f); return ks.length && el("div", {class: "fam"}, group(filter.edgeOff, ks, G.families[f].label), ks.map(k => row(filter.edgeOff, k, ET(k).label, ET(k).structural ? num(ec[k]) : num(ec[k]) + " \u00b7 \u00d7" + num(tot[k]), icon("edge", k), ET(k).about))); }).filter(Boolean),
+    el("p", {class: "soft"}, "The first number is how many lines, \u00d7 is how many times it happened."), el("h3", {}, "Shapes: what things are"), all(filter.nodeOff, kinds), el("div", {class: "fam"}, kinds.map(k => row(filter.nodeOff, k, NT(k).plural, num(nc[k]), icon("node", k), NT(k).about))));
+  boxes.forEach(f => f()); p.scrollTop = at;
+}
+function refilter() { if (!L) return; bundle(); if (focus) focus = buildFocus(focus.n); for (const h of [sel, mark]) if (h) h.set = null; if (sel && sel.lines) { sel = null; infoEmpty(); } hover = null; redraw(3); }
+$("when").addEventListener("click", e => { const w = e.target.dataset.w; if (!w || !G) return; filter.when = w; for (const b of $("when").children) b.setAttribute("aria-pressed", b.dataset.w === w); refilter(); if (sel && sel.node) nodePane(sel.node); });
+// story
+function storyPane() {
+  const p = $("p-story"), f = story.findings || [], m = G.meta || {};
+  p.replaceChildren(el("h2", {}, "What happened"), story.error ? oops("The story is not available: " + story.error) : "", ...String(story.summary || "").split(/\n+/).filter(Boolean).map(t => el("p", {}, t)), f.length ? el("p", {class: "soft"}, "Oldest first. Click a step to see it on the map.") : story.error || story.summary ? "" : el("p", {}, "Nothing suspicious was found on this day."),
+    el("ol", {class: "story"}, f.map((x, i) => el("li", {}, el("button", {"aria-pressed": "false", onclick: () => showFinding(i)}, el("span", {class: "num"}, i + 1), el("b", {}, x.title), el("span", {class: "d soft"}, when(x.start) + (x.machine ? " \u00b7 " + ((G.byId.get(x.machine) || {}).label || x.machine) : "") + " \u00b7 " + (LEVEL[x.level] || "Low") + " warning"), x.text ? el("span", {class: "d"}, x.text) : "", x.technique ? el("span", {class: "d soft"}, x.technique) : "")))),
+    el("p", {class: "soft"}, [m.records ? num(m.records) + " log records" : "", m.live_day ? "\u201cToday\u201d is " + m.live_day : "", num(G.nodes.length) + " things", num(G.edges.length) + " links"].filter(Boolean).join(" \u00b7 ")));
+}
+function paintStory() { $("p-story").querySelectorAll(".story button").forEach((b, i) => b.setAttribute("aria-pressed", i === marked)); }
+function showFinding(i) {
+  const f = story && story.findings[i]; if (!f) return; leaveFocus();
+  const nodes = (f.nodes || []).map(x => G.byId.get(x)).filter(Boolean), edges = (f.edges || []).map(x => G.eById.get(x)).filter(Boolean); marked = i; sel = hover = null; mark = {nodes, edges}; paintStory(); openTab("story");
+  const b = $("p-story").querySelectorAll(".story button")[i]; if (b) b.scrollIntoView({block: "nearest"}); const s = lightUp(mark); showNodes(s.nodes.size ? [...s.nodes] : [G.nodes.find(n => n.label === f.machine) || G.nodes[0]]); toHash(); redraw(3);
+}
+// search
+function finder(label, onpick, value) {
+  const id = "f" + Math.random().toString(36).slice(2, 8), ul = el("ul", {class: "sug", role: "listbox", id, hidden: true}), i = el("input", {type: "text", placeholder: label, "aria-label": label, role: "combobox", "aria-expanded": "false", "aria-controls": id, autocomplete: "off", value: value || ""}); let found = [], at = 0;
+  const close = () => { ul.hidden = true; i.setAttribute("aria-expanded", "false"); i.removeAttribute("aria-activedescendant"); }, mark1 = () => [...ul.children].forEach((l, k) => { l.setAttribute("aria-selected", k === at); if (k === at) { l.scrollIntoView({block: "nearest"}); i.setAttribute("aria-activedescendant", l.id); } });
+  const go = n => { close(); i.value = n.label; onpick(n); };
+  const show = () => {
+    if (!G) return; const q = i.value.trim().toLowerCase(); if (!q) return close(); const words = q.split(/\s+/);
+    found = G.nodes.map(n => { const l = n.label.toLowerCase(), f = fullName(n).toLowerCase() + " " + NT(n.type).label.toLowerCase(); return words.every(w => f.includes(w)) && [n, (l === q ? 0 : l.startsWith(q) ? 2 : l.includes(q) ? 4 : 6) - (n.type === "machine" ? 1 : 0) - (n.flag > 1 ? .5 : 0) - Math.min(n.E.length, 400) / 1000]; }).filter(Boolean).sort((a, b) => a[1] - b[1]).slice(0, 12).map(x => x[0]); at = 0;
+    ul.replaceChildren(...(found.length ? found.map((n, k) => el("li", {role: "option", id: id + k, onpointerdown: e => { e.preventDefault(); go(n); }}, icon("node", n.type), el("span", {class: "nm"}, fullName(n)), el("small", {}, NT(n.type).label))) : [el("li", {class: "soft"}, "Nothing has that name")])); ul.hidden = false; i.setAttribute("aria-expanded", "true"); mark1();
+  };
+  i.addEventListener("input", show); i.addEventListener("focus", () => i.select()); i.addEventListener("blur", close);
+  i.addEventListener("keydown", e => { if (e.key === "Escape" && !ul.hidden) { close(); e.preventDefault(); } else if (!ul.hidden && found.length && (e.key === "ArrowDown" || e.key === "ArrowUp")) { at = (at + (e.key === "ArrowDown" ? 1 : found.length - 1)) % found.length; mark1(); e.preventDefault(); } else if (e.key === "Enter" && !ul.hidden && found[at]) go(found[at]); });
+  return [i, ul];
+}
+$("find").append(...finder("Search a machine, person, file\u2026", n => { if (focus) openFocus(n); else { select({node: n}); showNodes([n]); } }));
+document.addEventListener("keydown", e => { if (e.key === "/" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("find").firstChild.focus(); } });
+// path between two things
+let pathFrom = null, pathTo = null;
+function pathPane() {
+  const out = el("div", {}), go = el("button", {class: "main", disabled: !(pathFrom && pathTo)}, "Show the path"), upd = () => { go.disabled = !(pathFrom && pathTo); };
+  go.addEventListener("click", async () => {
+    const my = turn; out.replaceChildren(el("p", {class: "soft"}, "Looking\u2026")); let d; try { d = await api("path", {a: pathFrom.id, b: pathTo.id}); } catch (e) { return out.replaceChildren(oops(e.message)); }
+    if (my !== turn) return; const st = d.steps || []; if (!st.length) return out.replaceChildren(el("p", {}, "No chain of links connects these two."));
+    leaveFocus(); const nodes = st.map(s => G.byId.get(s.node)).filter(Boolean), edges = st.map(s => G.eById.get(s.edge)).filter(Boolean); sel = null; marked = -1; mark = {nodes, edges}; paintStory(); showNodes(nodes); redraw(3);
+    out.replaceChildren(el("p", {}, plural(edges.length, "step") + " apart:"), el("ol", {class: "story"}, st.map((s, i) => { const n = G.byId.get(s.node), e = G.eById.get(s.edge); return el("li", {}, el("button", {onclick: () => e ? select({edge: e}) : n && select({node: n})}, el("span", {class: "num"}, i + 1), el("b", {}, n ? fullName(n) : s.node), el("span", {class: "d"}, s.sentence || (e ? sentence(e) : "Start here")), e && !ET(e.type).structural ? el("span", {class: "d soft"}, times(e)) : "")); })));
+  });
+  const f = (t, get, set) => el("div", {}, el("p", {}, el("b", {}, t)), el("div", {class: "find", style: "width:100%"}, finder("Type a name\u2026", n => { set(n); upd(); }, get() ? fullName(get()) : "")));
+  $("p-path").replaceChildren(el("h2", {}, "Path between two things"), el("p", {class: "soft"}, "How is one thing connected to another? Pick both and follow the links."), f("From", () => pathFrom, n => pathFrom = n), f("To", () => pathTo, n => pathTo = n), el("div", {class: "row"}, go, el("button", {onclick: () => { [pathFrom, pathTo] = [pathTo, pathFrom]; pathPane(); }}, "Swap")), out);
+}
+
+// ---------------------------------------------------------------- link to the current view
+let writing = "";
+function toHash() { const q = new URLSearchParams(); if (sel && sel.node) q.set("node", sel.node.id); if (sel && sel.edge) q.set("edge", sel.edge.id); if (focus) q.set("only", focus.n.id); if (marked >= 0) q.set("step", marked + 1); writing = q.toString(); history.replaceState(null, "", location.pathname + location.search + (writing ? "#" + writing : "")); }
+function fromHash() {
+  const raw = location.hash.slice(1); if (!raw || !G) return; const q = new URLSearchParams(raw); if (q.toString() === writing) return;
+  const only = G.byId.get(q.get("only")), n = G.byId.get(q.get("node")), e = G.eById.get(q.get("edge")), s = +q.get("step");
+  if (s) { if (story) showFinding(s - 1); return; } if (only) openFocus(only); else if (focus) leaveFocus(); if (e) { select({edge: e}); if (!focus) showNodes([e.A, e.B]); } else if (n && !only) { select({node: n}); showNodes([n]); }
+}
+addEventListener("hashchange", fromHash);
+$("data").addEventListener("change", () => { dataName = $("data").value; const u = new URL(location.href); u.searchParams.set("data", dataName); u.hash = ""; history.replaceState(null, "", u); pathFrom = pathTo = null; writing = ""; load(); });
+
+const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
+function closeHelp() { $("help").hidden = true; store("map-help", "seen"); hit.focus({preventScroll: true}); }
+$("helpok").onclick = closeHelp; $("bhelp").onclick = () => { $("help").hidden = !$("help").hidden; if (!$("help").hidden) $("helpok").focus(); };
+$("bback").onclick = closeFocus; $("bdock").onclick = toggleDock; $("bpath").onclick = () => openTab("path");
+$("zin").onclick = () => zoomAt(1.4, W / 2, H / 2); $("zout").onclick = () => zoomAt(1 / 1.4, W / 2, H / 2); $("zfit").onclick = () => fit();
+const mq = matchMedia("(prefers-color-scheme: dark)");
+$("btheme").onclick = () => { store("map-theme", dark ? "light" : "dark"); setTheme(!dark); }; mq.addEventListener("change", e => { if (!store("map-theme")) setTheme(e.matches); });
+setTheme(store("map-theme") ? store("map-theme") === "dark" : mq.matches); openTab("story"); if (!store("map-help")) $("help").hidden = false; start();
+</script>
+</body>
+</html>

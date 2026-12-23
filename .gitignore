@@ -4,3 +4,7 @@ __pycache__/
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
+
+# large test data, rebuilt by generate_attacks.py and generate_holdout.py
+/attack_data/
+/attack_holdout/
