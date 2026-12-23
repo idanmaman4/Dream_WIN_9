@@ -2078,6 +2078,8 @@ def b_run(w, items, C, by):
             ok, why = guard(w, x["act"], x["args"], C, x["ev"])
         except Exception as e:
             ok, why = by != "ai" and x["act"] in ("block_ioc", "sinkhole", "remove_persistence"), "check failed %s" % type(e).__name__
+        if ok and x["act"] in ("remove_persistence", "kill_process") and any(d["ok"] and d["act"] == "isolate" and d["args"].get("host") == x["args"].get("host") for d in w.done):
+            ok, why = False, "machine is already isolated, which evicts; a removal now only risks a wrong action"   # real runs d4, d6: -2 points each
         if ok and by == "ai" and x["act"] in ("block_ioc", "sinkhole"):
             cf = max([float(y.get("conf") or 0) for c in C for y in c.get("acts") or [] if y["act"] == x["act"] and list(y["args"].values()) == list(x["args"].values())] or [0])
             if 0 < cf < .52:
