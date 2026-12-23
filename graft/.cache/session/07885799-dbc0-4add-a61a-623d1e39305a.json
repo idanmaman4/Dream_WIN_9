@@ -1,0 +1,9 @@
+{
+  "lastQuery": "also do not forget the eda jupyter - the logs are generated in runtime they are not ending take max 50K per type",
+  "perAgentQuery": {},
+  "graftReads": 0,
+  "sourceReads": 0,
+  "savedTokens": 0,
+  "injectedPointers": [],
+  "nudges": 0
+}

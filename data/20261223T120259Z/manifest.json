@@ -1,0 +1,53 @@
+{
+ "api": "https://d21itphe5ermvl.cloudfront.net",
+ "finished_utc": "2026-12-23T12:06:58.116697+00:00",
+ "max_per_source": 0,
+ "results": {
+  "eventlog": {
+   "rows": 124597,
+   "expected": 124597,
+   "complete": true
+  },
+  "sysmon": {
+   "rows": 116904,
+   "expected": 116904,
+   "complete": true
+  },
+  "defender": {
+   "rows": 2711,
+   "expected": 2711,
+   "complete": true
+  },
+  "dnsserver": {
+   "rows": 24000,
+   "expected": 24000,
+   "complete": true
+  },
+  "network": {
+   "rows": 131669,
+   "expected": 131669,
+   "complete": true
+  },
+  "firewall": {
+   "rows": 48303,
+   "expected": 48303,
+   "complete": true
+  },
+  "weblogs": {
+   "rows": 36000,
+   "expected": 36000,
+   "complete": true
+  },
+  "linux": {
+   "rows": 0,
+   "expected": 0,
+   "complete": true
+  },
+  "host_details": {
+   "rows": 31,
+   "expected": 31,
+   "complete": true
+  }
+ },
+ "errors": {}
+}
