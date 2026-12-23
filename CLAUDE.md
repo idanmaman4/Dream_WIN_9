@@ -8,6 +8,8 @@ Starter kit for the AI Cyber Range hackathon: build an LLM blue-team agent that 
 
 `starter_kit/` is auto-synced from the organizers' private repo and is provided as-is at eval, so changes to `client.py` won't exist there. Put all custom code in `agent.py`.
 
+There are two agents: `agent.py` (Sigma rules, described below) and `defender_agent.py` (graph agent, built from `agent_src/`; read `AGENT_GUIDE.md`). Never start an attack on the real range without the user's permission.
+
 ## Commands
 
 There is no build or linter. `test_agent.py` (local only, never uploaded) tests the detection rules offline. Run everything from the repo root (the folder containing `starter_kit/`). Examples are Bash syntax.

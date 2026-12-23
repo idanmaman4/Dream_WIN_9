@@ -644,7 +644,7 @@ def d_procs(w,g,F):
                 if rx.search(c): go(k,l,t,ioc=re.findall(r"https?://([^/\s\"':)]+)",c),art=D_FA.findall(c)[:3])
         nf=[f for f in D_FA.findall(c) if f.lower()!=b and d_new(w,"sysmon",f,1)][:3] if b in D_LOL else []
         if pb in D_SRV and (b in D_LOL or nim): go("server_shell",3,"T1190",art=nf)
-        elif pb=="psexesvc.exe": go("psexec_child",3,"T1569.002",art=nf)
+        elif pb=="psexesvc.exe": go("psexec_child",2 if d_bn(r.get("image") or r.get("new_process_name"))=="msiexec.exe" and re.search(r"(?i)/i\s+\"?\\\\[\w.-]+\\\S+\.msi",str(r.get("command_line"))) else 3,"T1569.002",art=nf)
         elif pb in ("wmiprvse.exe","wsmprovhost.exe") and (b in D_LOL or nim): go("wmi_child",3,"T1047",art=nf)
         elif b=="wsmprovhost.exe" and nim: go("winrm",2,"T1021.006")
         elif pb=="services.exe" and b in D_LOL-{"msiexec.exe"}: go("svc_child",3,"T1569.002",art=nf)
@@ -1288,7 +1288,7 @@ def fallback(w,C):
     for c in C or []:
         for a in c.get("acts") or []:
             q=.65 if a["act"] in("block_ioc","sinkhole") and den&{"isolate","kill_process"} else .75;roll=c.get("stage")=="rollout"
-            if a.get("conf",0)<q or a.get("ev_pts",0)<=0 or (a["act"]=="isolate" and not roll and iso>=2):continue
+            if a.get("conf",0)<q or a.get("ev_pts",0)<=0 or (a["act"]=="isolate" and not roll and (iso>=2 or c.get("stage") in("persist","exec","other"))):continue
             if guard(w,a["act"],a["args"],C,a.get("ev"))[0]:o.append(a);iso+=a["act"]=="isolate"
     return o
 
@@ -1797,14 +1797,18 @@ def b_fall(w, C, fast=False):
     if fast and "isolate" not in w.denied:   # a cleaned machine whose implant still lives in memory plants itself again: cut the machine off
         fl = {i for c in C for f in (p_s(w).get("fs", {}).get(c["id"]) or ()) if f.get("lvl", 1) >= 3 for i in f["ids"]}
         for c in C:
+            ft = [h for h, d in (c.get("hosts") or {}).items() if d.get("foot")]
+            if c.get("stage") in ("persist", "exec", "other"):
+                continue
             for h, d in (c.get("hosts") or {}).items():
                 if c["conf"] < .9 or not d.get("foot") or d.get("conf", 0) < .9 or p_cls(w, h) not in ("ws", "srv") or w.hosts.get(h, {}).get("isolated"):
                     continue
                 i = p_id(w, h)
                 cl = any(y["ok"] and y["act"] in ("remove_persistence", "kill_process") and y["args"].get("host") == i for y in w.done)
                 t0 = S.setdefault("foot", {}).setdefault((h, cl), time.time())
+                if os.environ.get("ESCDBG"): print("ESC", h, d.get("conf"), cl, round(time.time()-t0,1), flush=True)
                 ev = [q for q in c["ids"] if q in fl and p_onh(w, w.byid(q) or {}, h)][:4]
-                if ev and time.time() - t0 > (5 if cl else 10):
+                if ev and time.time() - t0 > ((2 if len(ft) > 1 else 5) if cl else 10):
                     X.append({"act": "isolate", "args": {"host": i}, "ev": ev, "why": "confirmed foothold, attacker still active after clean-up", "esc": True})
     for x in X:
         if fast and x["act"] == "block_ioc" and rp and not roll:   # one-time download address: clean up first, block if the attacker is still there

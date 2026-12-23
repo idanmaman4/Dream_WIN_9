@@ -9,4 +9,6 @@ def q(w,F,A):
     if f!=getattr(w,"_f",None):w._f=f;print("FIND",w.now,f[-14:],"A",len(A))
     return r
 a.plan=q
-m=importlib.import_module('starter_kit.'+sys.argv.pop(1));a.main()
+n=sys.argv.pop(1)
+if n!='defender_agent':importlib.import_module('starter_kit.'+n)
+a.main()

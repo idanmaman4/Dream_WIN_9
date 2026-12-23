@@ -75,7 +75,7 @@ def d_procs(w,g,F):
                 if rx.search(c): go(k,l,t,ioc=re.findall(r"https?://([^/\s\"':)]+)",c),art=D_FA.findall(c)[:3])
         nf=[f for f in D_FA.findall(c) if f.lower()!=b and d_new(w,"sysmon",f,1)][:3] if b in D_LOL else []
         if pb in D_SRV and (b in D_LOL or nim): go("server_shell",3,"T1190",art=nf)
-        elif pb=="psexesvc.exe": go("psexec_child",3,"T1569.002",art=nf)
+        elif pb=="psexesvc.exe": go("psexec_child",2 if d_bn(r.get("image") or r.get("new_process_name"))=="msiexec.exe" and re.search(r"(?i)/i\s+\"?\\\\[\w.-]+\\\S+\.msi",str(r.get("command_line"))) else 3,"T1569.002",art=nf)
         elif pb in ("wmiprvse.exe","wsmprovhost.exe") and (b in D_LOL or nim): go("wmi_child",3,"T1047",art=nf)
         elif b=="wsmprovhost.exe" and nim: go("winrm",2,"T1021.006")
         elif pb=="services.exe" and b in D_LOL-{"msiexec.exe"}: go("svc_child",3,"T1569.002",art=nf)

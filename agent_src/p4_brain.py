@@ -503,14 +503,18 @@ def b_fall(w, C, fast=False):
     if fast and "isolate" not in w.denied:   # a cleaned machine whose implant still lives in memory plants itself again: cut the machine off
         fl = {i for c in C for f in (p_s(w).get("fs", {}).get(c["id"]) or ()) if f.get("lvl", 1) >= 3 for i in f["ids"]}
         for c in C:
+            ft = [h for h, d in (c.get("hosts") or {}).items() if d.get("foot")]
+            if c.get("stage") in ("persist", "exec", "other"):
+                continue
             for h, d in (c.get("hosts") or {}).items():
                 if c["conf"] < .9 or not d.get("foot") or d.get("conf", 0) < .9 or p_cls(w, h) not in ("ws", "srv") or w.hosts.get(h, {}).get("isolated"):
                     continue
                 i = p_id(w, h)
                 cl = any(y["ok"] and y["act"] in ("remove_persistence", "kill_process") and y["args"].get("host") == i for y in w.done)
                 t0 = S.setdefault("foot", {}).setdefault((h, cl), time.time())
+                if os.environ.get("ESCDBG"): print("ESC", h, d.get("conf"), cl, round(time.time()-t0,1), flush=True)
                 ev = [q for q in c["ids"] if q in fl and p_onh(w, w.byid(q) or {}, h)][:4]
-                if ev and time.time() - t0 > (5 if cl else 10):
+                if ev and time.time() - t0 > ((2 if len(ft) > 1 else 5) if cl else 10):
                     X.append({"act": "isolate", "args": {"host": i}, "ev": ev, "why": "confirmed foothold, attacker still active after clean-up", "esc": True})
     for x in X:
         if fast and x["act"] == "block_ioc" and rp and not roll:   # one-time download address: clean up first, block if the attacker is still there

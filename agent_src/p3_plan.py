@@ -476,6 +476,6 @@ def fallback(w,C):
     for c in C or []:
         for a in c.get("acts") or []:
             q=.65 if a["act"] in("block_ioc","sinkhole") and den&{"isolate","kill_process"} else .75;roll=c.get("stage")=="rollout"
-            if a.get("conf",0)<q or a.get("ev_pts",0)<=0 or (a["act"]=="isolate" and not roll and iso>=2):continue
+            if a.get("conf",0)<q or a.get("ev_pts",0)<=0 or (a["act"]=="isolate" and not roll and (iso>=2 or c.get("stage") in("persist","exec","other"))):continue
             if guard(w,a["act"],a["args"],C,a.get("ev"))[0]:o.append(a);iso+=a["act"]=="isolate"
     return o
