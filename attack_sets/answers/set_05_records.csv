@@ -1,0 +1,528 @@
+﻿_id,file,timestamp,attacker,stage,technique,what
+484355,sysmon,2026-11-12T01:56:20Z,1,initial access,T1566.001,Malicious attachment opened by CORP\svossen2
+484356,sysmon,2026-11-12T01:56:45Z,1,initial access,T1566.001,Malicious attachment opened by CORP\svossen2
+484360,sysmon,2026-11-12T01:56:54Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+484361,sysmon,2026-11-12T01:56:57Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+484362,network,2026-11-12T01:56:57Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+484363,firewall,2026-11-12T01:56:57Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+484364,sysmon,2026-11-12T01:57:02Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+484365,sysmon,2026-11-12T01:57:06Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+484375,network,2026-11-12T01:57:30Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484376,firewall,2026-11-12T01:57:30Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484400,sysmon,2026-11-12T01:58:03Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on HR-WS-962
+484401,sysmon,2026-11-12T01:58:44Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on HR-WS-962
+484402,sysmon,2026-11-12T01:58:59Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on HR-WS-962
+484403,eventlog,2026-11-12T01:59:00Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on HR-WS-962
+484404,sysmon,2026-11-12T01:59:35Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on HR-WS-962
+484405,eventlog,2026-11-12T01:59:37Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on HR-WS-962
+484419,network,2026-11-12T01:59:26Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484436,sysmon,2026-11-12T02:00:53Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484437,network,2026-11-12T02:00:53Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484454,sysmon,2026-11-12T02:03:00Z,1,credential access,T1003.001,"Passwords taken from HR-WS-962: CORP\svossen2, CORP\Administrator"
+484455,sysmon,2026-11-12T02:03:01Z,1,credential access,T1003.001,"Passwords taken from HR-WS-962: CORP\svossen2, CORP\Administrator"
+484456,sysmon,2026-11-12T02:03:02Z,1,credential access,T1003.001,"Passwords taken from HR-WS-962: CORP\svossen2, CORP\Administrator"
+484464,sysmon,2026-11-12T02:03:05Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484465,network,2026-11-12T02:03:05Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484504,sysmon,2026-11-12T02:05:02Z,1,persistence,T1547.001,Run key OneDriveSetup on HR-WS-962
+484506,sysmon,2026-11-12T02:05:09Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484507,network,2026-11-12T02:05:09Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484508,firewall,2026-11-12T02:05:09Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484529,sysmon,2026-11-12T02:07:40Z,1,lateral movement,T1021.002/T1569.002,HR-WS-962 to DC01-4 as CORP\Administrator (service)
+484530,network,2026-11-12T02:07:40Z,1,lateral movement,T1021.002/T1569.002,HR-WS-962 to DC01-4 as CORP\Administrator (service)
+484531,eventlog,2026-11-12T02:07:42Z,1,lateral movement,T1021.002/T1569.002,HR-WS-962 to DC01-4 as CORP\Administrator (service)
+484532,eventlog,2026-11-12T02:07:42Z,1,lateral movement,T1021.002/T1569.002,HR-WS-962 to DC01-4 as CORP\Administrator (service)
+484533,sysmon,2026-11-12T02:07:42Z,1,lateral movement,T1021.002/T1569.002,HR-WS-962 to DC01-4 as CORP\Administrator (service)
+484534,network,2026-11-12T02:07:46Z,1,lateral movement,T1021.002/T1569.002,HR-WS-962 to DC01-4 as CORP\Administrator (service)
+484535,eventlog,2026-11-12T02:07:46Z,1,lateral movement,T1021.002/T1569.002,HR-WS-962 to DC01-4 as CORP\Administrator (service)
+484536,sysmon,2026-11-12T02:07:47Z,1,lateral movement,T1021.002/T1569.002,HR-WS-962 to DC01-4 as CORP\Administrator (service)
+484598,network,2026-11-12T02:07:41Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484603,sysmon,2026-11-12T02:08:42Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+484604,network,2026-11-12T02:08:42Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+484605,firewall,2026-11-12T02:08:42Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+484609,network,2026-11-12T02:09:36Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484627,sysmon,2026-11-12T02:10:38Z,1,defense evasion,T1562.001/T1070.001,Protection weakened on DC01-4
+484628,sysmon,2026-11-12T02:11:16Z,1,defense evasion,T1562.001/T1070.001,Protection weakened on DC01-4
+484636,network,2026-11-12T02:11:21Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484644,sysmon,2026-11-12T02:11:33Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+484645,network,2026-11-12T02:11:33Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+484646,firewall,2026-11-12T02:11:33Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+484661,sysmon,2026-11-12T02:13:17Z,1,impact,T1484.001,Ransomware pushed to the whole domain through a new group policy
+484662,sysmon,2026-11-12T02:13:38Z,1,impact,T1484.001,Ransomware pushed to the whole domain through a new group policy
+484663,sysmon,2026-11-12T02:13:52Z,1,impact,T1484.001,Ransomware pushed to the whole domain through a new group policy
+484695,sysmon,2026-11-12T02:13:42Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484696,network,2026-11-12T02:13:42Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484697,firewall,2026-11-12T02:13:42Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484708,network,2026-11-12T02:14:16Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+484717,sysmon,2026-11-12T02:15:29Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484718,network,2026-11-12T02:15:29Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484753,network,2026-11-12T02:16:13Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+484767,eventlog,2026-11-12T02:16:56Z,1,impact,T1486,Files encrypted on SUP-LT-447
+484768,sysmon,2026-11-12T02:16:56Z,1,impact,T1486,Files encrypted on SUP-LT-447
+484769,sysmon,2026-11-12T02:16:57Z,1,impact,T1486,Files encrypted on SUP-LT-447
+484770,sysmon,2026-11-12T02:16:59Z,1,impact,T1486,Files encrypted on SUP-LT-447
+484771,sysmon,2026-11-12T02:16:59Z,1,impact,T1486,Files encrypted on SUP-LT-447
+484772,sysmon,2026-11-12T02:17:01Z,1,impact,T1486,Files encrypted on SUP-LT-447
+484773,sysmon,2026-11-12T02:17:05Z,1,impact,T1486,Files encrypted on SUP-LT-447
+484774,sysmon,2026-11-12T02:17:05Z,1,impact,T1486,Files encrypted on SUP-LT-447
+484780,sysmon,2026-11-12T02:17:07Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484781,network,2026-11-12T02:17:07Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484786,eventlog,2026-11-12T02:17:12Z,1,impact,T1486,Files encrypted on FIN-LT-131
+484787,sysmon,2026-11-12T02:17:12Z,1,impact,T1486,Files encrypted on FIN-LT-131
+484788,sysmon,2026-11-12T02:17:14Z,1,impact,T1486,Files encrypted on FIN-LT-131
+484789,sysmon,2026-11-12T02:17:16Z,1,impact,T1486,Files encrypted on FIN-LT-131
+484790,sysmon,2026-11-12T02:17:18Z,1,impact,T1486,Files encrypted on FIN-LT-131
+484791,sysmon,2026-11-12T02:17:19Z,1,impact,T1486,Files encrypted on FIN-LT-131
+484792,sysmon,2026-11-12T02:17:20Z,1,impact,T1486,Files encrypted on FIN-LT-131
+484793,sysmon,2026-11-12T02:17:23Z,1,impact,T1486,Files encrypted on FIN-LT-131
+484794,sysmon,2026-11-12T02:17:25Z,1,impact,T1486,Files encrypted on FIN-LT-131
+484795,sysmon,2026-11-12T02:17:25Z,1,impact,T1486,Files encrypted on FIN-LT-131
+484806,eventlog,2026-11-12T02:16:33Z,1,impact,T1486,Files encrypted on QA-WS-330
+484807,sysmon,2026-11-12T02:16:33Z,1,impact,T1486,Files encrypted on QA-WS-330
+484808,sysmon,2026-11-12T02:16:35Z,1,impact,T1486,Files encrypted on QA-WS-330
+484809,sysmon,2026-11-12T02:16:37Z,1,impact,T1486,Files encrypted on QA-WS-330
+484810,sysmon,2026-11-12T02:16:40Z,1,impact,T1486,Files encrypted on QA-WS-330
+484811,sysmon,2026-11-12T02:16:43Z,1,impact,T1486,Files encrypted on QA-WS-330
+484812,sysmon,2026-11-12T02:16:43Z,1,impact,T1486,Files encrypted on QA-WS-330
+484813,sysmon,2026-11-12T02:16:44Z,1,impact,T1486,Files encrypted on QA-WS-330
+484814,sysmon,2026-11-12T02:16:44Z,1,impact,T1486,Files encrypted on QA-WS-330
+484824,eventlog,2026-11-12T02:17:32Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484825,sysmon,2026-11-12T02:17:32Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484826,sysmon,2026-11-12T02:17:35Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484827,sysmon,2026-11-12T02:17:36Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484828,sysmon,2026-11-12T02:17:38Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484829,sysmon,2026-11-12T02:17:38Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484830,sysmon,2026-11-12T02:17:38Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484831,sysmon,2026-11-12T02:17:39Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484832,sysmon,2026-11-12T02:17:39Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484853,eventlog,2026-11-12T02:18:55Z,1,impact,T1486,Files encrypted on OPS-WS-710
+484854,sysmon,2026-11-12T02:18:55Z,1,impact,T1486,Files encrypted on OPS-WS-710
+484855,sysmon,2026-11-12T02:18:56Z,1,impact,T1486,Files encrypted on OPS-WS-710
+484856,sysmon,2026-11-12T02:18:56Z,1,impact,T1486,Files encrypted on OPS-WS-710
+484857,sysmon,2026-11-12T02:18:57Z,1,impact,T1486,Files encrypted on OPS-WS-710
+484858,sysmon,2026-11-12T02:18:59Z,1,impact,T1486,Files encrypted on OPS-WS-710
+484859,sysmon,2026-11-12T02:18:59Z,1,impact,T1486,Files encrypted on OPS-WS-710
+484860,eventlog,2026-11-12T02:19:05Z,1,impact,T1486,Files encrypted on HR-WS-962
+484861,sysmon,2026-11-12T02:19:05Z,1,impact,T1486,Files encrypted on HR-WS-962
+484862,sysmon,2026-11-12T02:19:06Z,1,impact,T1486,Files encrypted on HR-WS-962
+484863,sysmon,2026-11-12T02:19:07Z,1,impact,T1486,Files encrypted on HR-WS-962
+484864,sysmon,2026-11-12T02:19:08Z,1,impact,T1486,Files encrypted on HR-WS-962
+484865,sysmon,2026-11-12T02:19:09Z,1,impact,T1486,Files encrypted on HR-WS-962
+484866,sysmon,2026-11-12T02:19:11Z,1,impact,T1486,Files encrypted on HR-WS-962
+484867,sysmon,2026-11-12T02:19:12Z,1,impact,T1486,Files encrypted on HR-WS-962
+484868,sysmon,2026-11-12T02:19:12Z,1,impact,T1486,Files encrypted on HR-WS-962
+484875,sysmon,2026-11-12T02:18:21Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+484876,network,2026-11-12T02:18:21Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+484880,network,2026-11-12T02:19:00Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484881,firewall,2026-11-12T02:19:00Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484889,network,2026-11-12T02:20:37Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484890,firewall,2026-11-12T02:20:37Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484894,eventlog,2026-11-12T02:21:01Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484895,sysmon,2026-11-12T02:21:01Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484896,sysmon,2026-11-12T02:21:04Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484897,sysmon,2026-11-12T02:21:05Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484898,sysmon,2026-11-12T02:21:06Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484899,sysmon,2026-11-12T02:21:08Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484900,sysmon,2026-11-12T02:21:09Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484901,sysmon,2026-11-12T02:21:12Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484902,sysmon,2026-11-12T02:21:15Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484903,sysmon,2026-11-12T02:21:15Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484908,eventlog,2026-11-12T02:21:23Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484909,sysmon,2026-11-12T02:21:23Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484910,sysmon,2026-11-12T02:21:27Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484911,sysmon,2026-11-12T02:21:27Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484912,sysmon,2026-11-12T02:21:28Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484913,sysmon,2026-11-12T02:21:31Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484914,sysmon,2026-11-12T02:21:32Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484915,sysmon,2026-11-12T02:21:35Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484916,sysmon,2026-11-12T02:21:39Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484917,sysmon,2026-11-12T02:21:39Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484940,network,2026-11-12T02:21:42Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+484941,firewall,2026-11-12T02:21:42Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+484942,sysmon,2026-11-12T02:22:08Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484943,network,2026-11-12T02:22:08Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484944,firewall,2026-11-12T02:22:08Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+484963,eventlog,2026-11-12T02:22:42Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484964,sysmon,2026-11-12T02:22:42Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484965,sysmon,2026-11-12T02:22:44Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484966,sysmon,2026-11-12T02:22:46Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484967,sysmon,2026-11-12T02:22:48Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484968,sysmon,2026-11-12T02:22:52Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484969,sysmon,2026-11-12T02:22:52Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484982,eventlog,2026-11-12T02:23:10Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484983,sysmon,2026-11-12T02:23:10Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484984,sysmon,2026-11-12T02:23:13Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484985,sysmon,2026-11-12T02:23:13Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484986,sysmon,2026-11-12T02:23:13Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484987,sysmon,2026-11-12T02:23:16Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484988,sysmon,2026-11-12T02:23:17Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484989,sysmon,2026-11-12T02:23:18Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484990,sysmon,2026-11-12T02:23:20Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484991,sysmon,2026-11-12T02:23:20Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+485000,network,2026-11-12T02:23:57Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485009,eventlog,2026-11-12T02:24:42Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+485010,sysmon,2026-11-12T02:24:42Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+485011,sysmon,2026-11-12T02:24:44Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+485012,sysmon,2026-11-12T02:24:47Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+485013,sysmon,2026-11-12T02:24:50Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+485014,sysmon,2026-11-12T02:24:52Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+485015,sysmon,2026-11-12T02:24:55Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+485016,sysmon,2026-11-12T02:24:58Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+485017,sysmon,2026-11-12T02:24:59Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+485018,sysmon,2026-11-12T02:24:59Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+485038,eventlog,2026-11-12T02:25:24Z,1,impact,T1486,Files encrypted on SALES-LT-320
+485039,sysmon,2026-11-12T02:25:24Z,1,impact,T1486,Files encrypted on SALES-LT-320
+485040,sysmon,2026-11-12T02:25:25Z,1,impact,T1486,Files encrypted on SALES-LT-320
+485041,sysmon,2026-11-12T02:25:28Z,1,impact,T1486,Files encrypted on SALES-LT-320
+485042,sysmon,2026-11-12T02:25:30Z,1,impact,T1486,Files encrypted on SALES-LT-320
+485043,sysmon,2026-11-12T02:25:34Z,1,impact,T1486,Files encrypted on SALES-LT-320
+485044,sysmon,2026-11-12T02:25:37Z,1,impact,T1486,Files encrypted on SALES-LT-320
+485045,sysmon,2026-11-12T02:25:38Z,1,impact,T1486,Files encrypted on SALES-LT-320
+485046,sysmon,2026-11-12T02:25:38Z,1,impact,T1486,Files encrypted on SALES-LT-320
+485051,eventlog,2026-11-12T02:25:51Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485052,sysmon,2026-11-12T02:25:51Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485053,sysmon,2026-11-12T02:25:52Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485054,sysmon,2026-11-12T02:25:52Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485055,sysmon,2026-11-12T02:25:52Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485056,sysmon,2026-11-12T02:25:52Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485057,sysmon,2026-11-12T02:25:53Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485058,sysmon,2026-11-12T02:25:57Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485059,sysmon,2026-11-12T02:25:57Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485062,network,2026-11-12T02:24:38Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485063,network,2026-11-12T02:26:13Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485064,firewall,2026-11-12T02:26:13Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485066,sysmon,2026-11-12T02:26:22Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485067,network,2026-11-12T02:26:22Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485068,firewall,2026-11-12T02:26:22Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485071,eventlog,2026-11-12T02:27:26Z,1,impact,T1486,Files encrypted on HR-WS-508
+485072,sysmon,2026-11-12T02:27:26Z,1,impact,T1486,Files encrypted on HR-WS-508
+485073,sysmon,2026-11-12T02:27:27Z,1,impact,T1486,Files encrypted on HR-WS-508
+485074,sysmon,2026-11-12T02:27:27Z,1,impact,T1486,Files encrypted on HR-WS-508
+485075,sysmon,2026-11-12T02:27:27Z,1,impact,T1486,Files encrypted on HR-WS-508
+485076,sysmon,2026-11-12T02:27:30Z,1,impact,T1486,Files encrypted on HR-WS-508
+485077,sysmon,2026-11-12T02:27:30Z,1,impact,T1486,Files encrypted on HR-WS-508
+485079,eventlog,2026-11-12T02:27:49Z,1,impact,T1486,Files encrypted on SALES-LT-884
+485080,sysmon,2026-11-12T02:27:49Z,1,impact,T1486,Files encrypted on SALES-LT-884
+485081,sysmon,2026-11-12T02:27:52Z,1,impact,T1486,Files encrypted on SALES-LT-884
+485082,sysmon,2026-11-12T02:27:55Z,1,impact,T1486,Files encrypted on SALES-LT-884
+485083,sysmon,2026-11-12T02:27:57Z,1,impact,T1486,Files encrypted on SALES-LT-884
+485084,sysmon,2026-11-12T02:27:53Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485085,network,2026-11-12T02:27:53Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485086,firewall,2026-11-12T02:27:53Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485098,sysmon,2026-11-12T02:27:33Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485099,network,2026-11-12T02:27:33Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485124,sysmon,2026-11-12T02:28:00Z,1,impact,T1486,Files encrypted on SALES-LT-884
+485125,sysmon,2026-11-12T02:28:00Z,1,impact,T1486,Files encrypted on SALES-LT-884
+485170,sysmon,2026-11-12T02:30:13Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485171,network,2026-11-12T02:30:13Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485172,firewall,2026-11-12T02:30:13Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485176,sysmon,2026-11-12T02:30:49Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485177,network,2026-11-12T02:30:49Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485178,firewall,2026-11-12T02:30:49Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485181,eventlog,2026-11-12T02:31:02Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485182,sysmon,2026-11-12T02:31:02Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485183,sysmon,2026-11-12T02:31:04Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485184,sysmon,2026-11-12T02:31:07Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485185,sysmon,2026-11-12T02:31:11Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485186,sysmon,2026-11-12T02:31:14Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485187,sysmon,2026-11-12T02:31:14Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485188,sysmon,2026-11-12T02:31:16Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485189,sysmon,2026-11-12T02:31:19Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485190,sysmon,2026-11-12T02:31:19Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485203,eventlog,2026-11-12T02:31:55Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485204,sysmon,2026-11-12T02:31:55Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485205,sysmon,2026-11-12T02:31:58Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485213,eventlog,2026-11-12T02:31:37Z,1,impact,T1486,Files encrypted on SUP-LT-732
+485214,sysmon,2026-11-12T02:31:37Z,1,impact,T1486,Files encrypted on SUP-LT-732
+485215,sysmon,2026-11-12T02:31:39Z,1,impact,T1486,Files encrypted on SUP-LT-732
+485216,sysmon,2026-11-12T02:31:40Z,1,impact,T1486,Files encrypted on SUP-LT-732
+485217,sysmon,2026-11-12T02:31:44Z,1,impact,T1486,Files encrypted on SUP-LT-732
+485218,sysmon,2026-11-12T02:31:45Z,1,impact,T1486,Files encrypted on SUP-LT-732
+485219,sysmon,2026-11-12T02:31:48Z,1,impact,T1486,Files encrypted on SUP-LT-732
+485220,sysmon,2026-11-12T02:31:48Z,1,impact,T1486,Files encrypted on SUP-LT-732
+485221,sysmon,2026-11-12T02:32:01Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485222,sysmon,2026-11-12T02:32:05Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485223,sysmon,2026-11-12T02:32:08Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485224,sysmon,2026-11-12T02:32:11Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485225,sysmon,2026-11-12T02:32:11Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485226,sysmon,2026-11-12T02:32:11Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485247,eventlog,2026-11-12T02:32:36Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+485248,sysmon,2026-11-12T02:32:36Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+485249,sysmon,2026-11-12T02:32:41Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+485250,sysmon,2026-11-12T02:32:45Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+485251,sysmon,2026-11-12T02:32:46Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+485252,sysmon,2026-11-12T02:32:48Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+485253,sysmon,2026-11-12T02:32:50Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+485254,sysmon,2026-11-12T02:32:54Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+485255,sysmon,2026-11-12T02:32:56Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+485256,sysmon,2026-11-12T02:32:56Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+485262,sysmon,2026-11-12T02:33:25Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485263,network,2026-11-12T02:33:25Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485264,firewall,2026-11-12T02:33:25Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485273,sysmon,2026-11-12T02:33:04Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485274,network,2026-11-12T02:33:04Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485276,eventlog,2026-11-12T02:34:27Z,1,impact,T1486,Files encrypted on IT-LT-488
+485277,sysmon,2026-11-12T02:34:27Z,1,impact,T1486,Files encrypted on IT-LT-488
+485278,sysmon,2026-11-12T02:34:29Z,1,impact,T1486,Files encrypted on IT-LT-488
+485279,sysmon,2026-11-12T02:34:30Z,1,impact,T1486,Files encrypted on IT-LT-488
+485280,sysmon,2026-11-12T02:34:31Z,1,impact,T1486,Files encrypted on IT-LT-488
+485281,sysmon,2026-11-12T02:34:32Z,1,impact,T1486,Files encrypted on IT-LT-488
+485282,sysmon,2026-11-12T02:34:35Z,1,impact,T1486,Files encrypted on IT-LT-488
+485283,sysmon,2026-11-12T02:34:37Z,1,impact,T1486,Files encrypted on IT-LT-488
+485284,sysmon,2026-11-12T02:34:37Z,1,impact,T1486,Files encrypted on IT-LT-488
+485291,sysmon,2026-11-12T02:34:50Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485292,network,2026-11-12T02:34:50Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485293,firewall,2026-11-12T02:34:50Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485302,eventlog,2026-11-12T02:34:54Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485303,sysmon,2026-11-12T02:34:54Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485304,sysmon,2026-11-12T02:34:56Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485305,sysmon,2026-11-12T02:34:59Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485306,sysmon,2026-11-12T02:35:02Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485307,sysmon,2026-11-12T02:35:04Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485308,sysmon,2026-11-12T02:35:05Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485309,sysmon,2026-11-12T02:35:05Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485314,sysmon,2026-11-12T02:35:12Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485315,network,2026-11-12T02:35:12Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485316,firewall,2026-11-12T02:35:12Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485330,eventlog,2026-11-12T02:35:34Z,1,impact,T1486,Files encrypted on OPS-WS-62
+485331,sysmon,2026-11-12T02:35:34Z,1,impact,T1486,Files encrypted on OPS-WS-62
+485332,sysmon,2026-11-12T02:35:34Z,1,impact,T1486,Files encrypted on OPS-WS-62
+485333,sysmon,2026-11-12T02:35:35Z,1,impact,T1486,Files encrypted on OPS-WS-62
+485334,sysmon,2026-11-12T02:35:36Z,1,impact,T1486,Files encrypted on OPS-WS-62
+485335,sysmon,2026-11-12T02:35:37Z,1,impact,T1486,Files encrypted on OPS-WS-62
+485336,sysmon,2026-11-12T02:35:37Z,1,impact,T1486,Files encrypted on OPS-WS-62
+485337,sysmon,2026-11-12T02:35:37Z,1,impact,T1486,Files encrypted on OPS-WS-62
+485342,eventlog,2026-11-12T02:36:06Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485343,sysmon,2026-11-12T02:36:06Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485344,sysmon,2026-11-12T02:36:07Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485345,sysmon,2026-11-12T02:36:09Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485346,sysmon,2026-11-12T02:36:13Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485347,sysmon,2026-11-12T02:36:13Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485348,sysmon,2026-11-12T02:36:13Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485349,sysmon,2026-11-12T02:36:15Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485350,sysmon,2026-11-12T02:36:19Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485351,sysmon,2026-11-12T02:36:19Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485366,network,2026-11-12T02:36:41Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485371,sysmon,2026-11-12T02:37:17Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485372,network,2026-11-12T02:37:17Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485373,firewall,2026-11-12T02:37:17Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485389,eventlog,2026-11-12T02:38:10Z,1,impact,T1486,Files encrypted on QA-WS-663
+485390,sysmon,2026-11-12T02:38:10Z,1,impact,T1486,Files encrypted on QA-WS-663
+485391,sysmon,2026-11-12T02:38:15Z,1,impact,T1486,Files encrypted on QA-WS-663
+485392,sysmon,2026-11-12T02:38:15Z,1,impact,T1486,Files encrypted on QA-WS-663
+485393,sysmon,2026-11-12T02:38:19Z,1,impact,T1486,Files encrypted on QA-WS-663
+485394,sysmon,2026-11-12T02:38:22Z,1,impact,T1486,Files encrypted on QA-WS-663
+485395,sysmon,2026-11-12T02:38:25Z,1,impact,T1486,Files encrypted on QA-WS-663
+485396,sysmon,2026-11-12T02:38:25Z,1,impact,T1486,Files encrypted on QA-WS-663
+485408,eventlog,2026-11-12T02:38:35Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485409,sysmon,2026-11-12T02:38:35Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485410,sysmon,2026-11-12T02:38:38Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485411,sysmon,2026-11-12T02:38:40Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485412,sysmon,2026-11-12T02:38:41Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485413,sysmon,2026-11-12T02:38:44Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485414,sysmon,2026-11-12T02:38:45Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485415,sysmon,2026-11-12T02:38:48Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485416,sysmon,2026-11-12T02:38:48Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485429,sysmon,2026-11-12T02:39:30Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485430,network,2026-11-12T02:39:30Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485431,firewall,2026-11-12T02:39:30Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485444,sysmon,2026-11-12T02:38:17Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485445,network,2026-11-12T02:38:17Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485454,sysmon,2026-11-12T02:40:13Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485455,network,2026-11-12T02:40:13Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485456,firewall,2026-11-12T02:40:13Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485461,eventlog,2026-11-12T02:40:31Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485462,sysmon,2026-11-12T02:40:31Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485463,sysmon,2026-11-12T02:40:33Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485464,sysmon,2026-11-12T02:40:34Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485465,sysmon,2026-11-12T02:40:35Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485466,sysmon,2026-11-12T02:40:36Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485467,sysmon,2026-11-12T02:40:39Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485468,sysmon,2026-11-12T02:40:41Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485469,sysmon,2026-11-12T02:40:44Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485470,sysmon,2026-11-12T02:40:44Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485473,eventlog,2026-11-12T02:40:49Z,1,impact,T1486,Files encrypted on ENG-PC-560
+485474,sysmon,2026-11-12T02:40:49Z,1,impact,T1486,Files encrypted on ENG-PC-560
+485475,sysmon,2026-11-12T02:40:49Z,1,impact,T1486,Files encrypted on ENG-PC-560
+485476,sysmon,2026-11-12T02:40:51Z,1,impact,T1486,Files encrypted on ENG-PC-560
+485477,sysmon,2026-11-12T02:40:52Z,1,impact,T1486,Files encrypted on ENG-PC-560
+485478,sysmon,2026-11-12T02:40:55Z,1,impact,T1486,Files encrypted on ENG-PC-560
+485479,sysmon,2026-11-12T02:40:55Z,1,impact,T1486,Files encrypted on ENG-PC-560
+485484,eventlog,2026-11-12T02:41:16Z,1,impact,T1486,Files encrypted on IT-LT-854
+485485,sysmon,2026-11-12T02:41:16Z,1,impact,T1486,Files encrypted on IT-LT-854
+485486,sysmon,2026-11-12T02:41:16Z,1,impact,T1486,Files encrypted on IT-LT-854
+485487,sysmon,2026-11-12T02:41:18Z,1,impact,T1486,Files encrypted on IT-LT-854
+485488,sysmon,2026-11-12T02:41:18Z,1,impact,T1486,Files encrypted on IT-LT-854
+485489,sysmon,2026-11-12T02:41:18Z,1,impact,T1486,Files encrypted on IT-LT-854
+485490,sysmon,2026-11-12T02:41:19Z,1,impact,T1486,Files encrypted on IT-LT-854
+485491,sysmon,2026-11-12T02:41:21Z,1,impact,T1486,Files encrypted on IT-LT-854
+485492,sysmon,2026-11-12T02:41:21Z,1,impact,T1486,Files encrypted on IT-LT-854
+485494,eventlog,2026-11-12T02:41:37Z,1,impact,T1486,Files encrypted on EXEC-PC-339
+485495,sysmon,2026-11-12T02:41:37Z,1,impact,T1486,Files encrypted on EXEC-PC-339
+485496,sysmon,2026-11-12T02:41:39Z,1,impact,T1486,Files encrypted on EXEC-PC-339
+485497,sysmon,2026-11-12T02:41:42Z,1,impact,T1486,Files encrypted on EXEC-PC-339
+485498,sysmon,2026-11-12T02:41:45Z,1,impact,T1486,Files encrypted on EXEC-PC-339
+485499,sysmon,2026-11-12T02:41:47Z,1,impact,T1486,Files encrypted on EXEC-PC-339
+485500,sysmon,2026-11-12T02:41:47Z,1,impact,T1486,Files encrypted on EXEC-PC-339
+485513,sysmon,2026-11-12T02:41:49Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485514,network,2026-11-12T02:41:49Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485515,firewall,2026-11-12T02:41:49Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485528,network,2026-11-12T02:42:18Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485529,firewall,2026-11-12T02:42:18Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485540,eventlog,2026-11-12T02:43:12Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485541,sysmon,2026-11-12T02:43:12Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485542,sysmon,2026-11-12T02:43:15Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485543,sysmon,2026-11-12T02:43:17Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485544,sysmon,2026-11-12T02:43:19Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485545,sysmon,2026-11-12T02:43:22Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485546,sysmon,2026-11-12T02:43:25Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485547,sysmon,2026-11-12T02:43:29Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485548,sysmon,2026-11-12T02:43:29Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485565,eventlog,2026-11-12T02:43:33Z,1,impact,T1486,Files encrypted on DC01-4
+485566,sysmon,2026-11-12T02:43:33Z,1,impact,T1486,Files encrypted on DC01-4
+485567,sysmon,2026-11-12T02:43:35Z,1,impact,T1486,Files encrypted on DC01-4
+485568,sysmon,2026-11-12T02:43:35Z,1,impact,T1486,Files encrypted on DC01-4
+485569,sysmon,2026-11-12T02:43:36Z,1,impact,T1486,Files encrypted on DC01-4
+485570,sysmon,2026-11-12T02:43:38Z,1,impact,T1486,Files encrypted on DC01-4
+485571,sysmon,2026-11-12T02:43:39Z,1,impact,T1486,Files encrypted on DC01-4
+485572,sysmon,2026-11-12T02:43:40Z,1,impact,T1486,Files encrypted on DC01-4
+485573,sysmon,2026-11-12T02:43:41Z,1,impact,T1486,Files encrypted on DC01-4
+485574,sysmon,2026-11-12T02:43:41Z,1,impact,T1486,Files encrypted on DC01-4
+485582,network,2026-11-12T02:43:58Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485583,firewall,2026-11-12T02:43:58Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485598,sysmon,2026-11-12T02:44:35Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485599,network,2026-11-12T02:44:35Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485632,network,2026-11-12T02:46:04Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485633,firewall,2026-11-12T02:46:04Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485647,sysmon,2026-11-12T02:46:31Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485648,network,2026-11-12T02:46:31Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485650,network,2026-11-12T02:47:41Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485698,network,2026-11-12T02:49:50Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485713,sysmon,2026-11-12T02:50:08Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485714,network,2026-11-12T02:50:08Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485715,firewall,2026-11-12T02:50:08Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485718,sysmon,2026-11-12T02:51:31Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485719,network,2026-11-12T02:51:31Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485722,network,2026-11-12T02:51:53Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485723,firewall,2026-11-12T02:51:53Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485759,sysmon,2026-11-12T02:53:58Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485760,network,2026-11-12T02:53:58Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485834,sysmon,2026-11-12T02:54:49Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485835,network,2026-11-12T02:54:49Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485848,sysmon,2026-11-12T02:56:00Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485849,network,2026-11-12T02:56:00Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485866,network,2026-11-12T02:57:14Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485890,network,2026-11-12T02:58:36Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485896,sysmon,2026-11-12T02:58:50Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485897,network,2026-11-12T02:58:50Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485934,network,2026-11-12T03:00:13Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485943,sysmon,2026-11-12T03:00:35Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485944,network,2026-11-12T03:00:35Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485950,sysmon,2026-11-12T03:02:30Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485951,network,2026-11-12T03:02:30Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485952,firewall,2026-11-12T03:02:30Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485975,network,2026-11-12T03:03:04Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485976,firewall,2026-11-12T03:03:04Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+485980,sysmon,2026-11-12T03:03:55Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+485981,network,2026-11-12T03:03:55Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486002,sysmon,2026-11-12T03:04:25Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486003,network,2026-11-12T03:04:25Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486004,firewall,2026-11-12T03:04:25Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486019,network,2026-11-12T03:05:03Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486020,firewall,2026-11-12T03:05:03Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486062,network,2026-11-12T03:06:58Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486067,network,2026-11-12T03:07:12Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486084,sysmon,2026-11-12T03:08:52Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486085,network,2026-11-12T03:08:52Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486086,firewall,2026-11-12T03:08:52Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486095,network,2026-11-12T03:09:14Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486115,sysmon,2026-11-12T03:10:53Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486116,network,2026-11-12T03:10:53Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486127,sysmon,2026-11-12T03:11:08Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486128,network,2026-11-12T03:11:08Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486129,firewall,2026-11-12T03:11:08Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486165,sysmon,2026-11-12T03:12:55Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486166,network,2026-11-12T03:12:55Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486167,firewall,2026-11-12T03:12:55Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486189,network,2026-11-12T03:13:25Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486197,network,2026-11-12T03:14:30Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486198,firewall,2026-11-12T03:14:30Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486225,sysmon,2026-11-12T03:15:45Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486226,network,2026-11-12T03:15:45Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486227,firewall,2026-11-12T03:15:45Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486245,network,2026-11-12T03:16:37Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486246,firewall,2026-11-12T03:16:37Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486252,network,2026-11-12T03:17:53Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486304,network,2026-11-12T03:19:41Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486305,firewall,2026-11-12T03:19:41Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486315,sysmon,2026-11-12T03:21:29Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486316,network,2026-11-12T03:21:29Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486317,firewall,2026-11-12T03:21:29Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486354,sysmon,2026-11-12T03:20:12Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486355,network,2026-11-12T03:20:12Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486401,sysmon,2026-11-12T03:22:55Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486402,network,2026-11-12T03:22:55Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486403,network,2026-11-12T03:23:39Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486404,firewall,2026-11-12T03:23:39Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486409,sysmon,2026-11-12T03:24:53Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486410,network,2026-11-12T03:24:53Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486415,network,2026-11-12T03:25:01Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486416,firewall,2026-11-12T03:25:01Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486432,network,2026-11-12T03:27:04Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486434,sysmon,2026-11-12T03:27:14Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486435,network,2026-11-12T03:27:14Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486446,sysmon,2026-11-12T03:30:09Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486447,network,2026-11-12T03:30:09Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486448,firewall,2026-11-12T03:30:09Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486455,sysmon,2026-11-12T03:31:58Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486456,network,2026-11-12T03:31:58Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486457,firewall,2026-11-12T03:31:58Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486488,network,2026-11-12T03:29:46Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486545,network,2026-11-12T03:32:53Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486546,firewall,2026-11-12T03:32:53Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486558,network,2026-11-12T03:33:28Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486590,network,2026-11-12T03:34:52Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486591,firewall,2026-11-12T03:34:52Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486622,sysmon,2026-11-12T03:35:39Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486623,network,2026-11-12T03:35:39Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486645,sysmon,2026-11-12T03:37:23Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486646,network,2026-11-12T03:37:23Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486647,network,2026-11-12T03:37:46Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486648,firewall,2026-11-12T03:37:46Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486684,sysmon,2026-11-12T03:39:16Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486685,network,2026-11-12T03:39:16Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486686,firewall,2026-11-12T03:39:16Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486698,network,2026-11-12T03:40:21Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486704,network,2026-11-12T03:40:49Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486717,sysmon,2026-11-12T03:41:57Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486718,network,2026-11-12T03:41:57Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486719,firewall,2026-11-12T03:41:57Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486803,sysmon,2026-11-12T03:42:32Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486804,network,2026-11-12T03:42:32Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486805,firewall,2026-11-12T03:42:32Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486808,network,2026-11-12T03:44:47Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486812,network,2026-11-12T03:44:59Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486813,firewall,2026-11-12T03:44:59Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486845,sysmon,2026-11-12T03:47:06Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486846,network,2026-11-12T03:47:06Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486874,sysmon,2026-11-12T03:48:15Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486875,network,2026-11-12T03:48:15Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486876,firewall,2026-11-12T03:48:15Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486892,network,2026-11-12T03:49:18Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486898,sysmon,2026-11-12T03:50:45Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486899,network,2026-11-12T03:50:45Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486900,firewall,2026-11-12T03:50:45Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486928,sysmon,2026-11-12T03:51:22Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486929,network,2026-11-12T03:51:22Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486930,firewall,2026-11-12T03:51:22Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486945,sysmon,2026-11-12T03:53:51Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486946,network,2026-11-12T03:53:51Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+486955,sysmon,2026-11-12T03:53:54Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486956,network,2026-11-12T03:53:54Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+486978,network,2026-11-12T03:55:47Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+487044,sysmon,2026-11-12T03:57:17Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+487045,network,2026-11-12T03:57:17Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+487048,sysmon,2026-11-12T03:58:21Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+487049,network,2026-11-12T03:58:21Z,1,command and control,T1071.001,Beacon from HR-WS-962 (ip)
+487053,sysmon,2026-11-12T03:59:06Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+487054,network,2026-11-12T03:59:06Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)
+487055,firewall,2026-11-12T03:59:06Z,1,command and control,T1071.001,Beacon from DC01-4 (ip)

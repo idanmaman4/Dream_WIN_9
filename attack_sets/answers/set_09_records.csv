@@ -1,0 +1,726 @@
+﻿_id,file,timestamp,attacker,stage,technique,what
+482638,sysmon,2026-11-12T00:20:41Z,1,initial access,T1566.001,Malicious attachment opened by CORP\dmurphy3
+482639,sysmon,2026-11-12T00:21:30Z,1,initial access,T1566.001,Malicious attachment opened by CORP\dmurphy3
+482646,sysmon,2026-11-12T00:21:38Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+482647,sysmon,2026-11-12T00:21:41Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+482648,network,2026-11-12T00:21:41Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+482649,sysmon,2026-11-12T00:21:42Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+482650,network,2026-11-12T00:21:42Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+482651,firewall,2026-11-12T00:21:42Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+482652,sysmon,2026-11-12T00:21:48Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+482653,sysmon,2026-11-12T00:21:53Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+482675,sysmon,2026-11-12T00:22:07Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482676,network,2026-11-12T00:22:07Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482677,sysmon,2026-11-12T00:22:14Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482678,network,2026-11-12T00:22:14Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482780,sysmon,2026-11-12T00:26:04Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482781,network,2026-11-12T00:26:04Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482782,sysmon,2026-11-12T00:26:14Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482783,network,2026-11-12T00:26:14Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482784,sysmon,2026-11-12T00:26:24Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482785,network,2026-11-12T00:26:24Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482807,sysmon,2026-11-12T00:29:41Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482808,network,2026-11-12T00:29:41Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482809,sysmon,2026-11-12T00:29:56Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482810,network,2026-11-12T00:29:56Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482856,sysmon,2026-11-12T00:30:18Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482857,network,2026-11-12T00:30:18Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482873,sysmon,2026-11-12T00:32:09Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482874,network,2026-11-12T00:32:09Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482875,sysmon,2026-11-12T00:32:36Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482876,network,2026-11-12T00:32:36Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482920,sysmon,2026-11-12T00:33:47Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on MKT-PC-468
+482925,sysmon,2026-11-12T00:34:39Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482926,network,2026-11-12T00:34:39Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482927,sysmon,2026-11-12T00:34:59Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482928,network,2026-11-12T00:34:59Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482929,sysmon,2026-11-12T00:35:29Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482930,network,2026-11-12T00:35:29Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482966,sysmon,2026-11-12T00:34:02Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on MKT-PC-468
+482967,sysmon,2026-11-12T00:34:36Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on MKT-PC-468
+482968,sysmon,2026-11-12T00:35:35Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on MKT-PC-468
+482969,eventlog,2026-11-12T00:35:36Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on MKT-PC-468
+482991,sysmon,2026-11-12T00:36:30Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on MKT-PC-468
+482992,eventlog,2026-11-12T00:36:30Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on MKT-PC-468
+482994,sysmon,2026-11-12T00:39:19Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+482995,network,2026-11-12T00:39:19Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483105,sysmon,2026-11-12T00:44:01Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483106,network,2026-11-12T00:44:01Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483107,sysmon,2026-11-12T00:44:07Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483108,network,2026-11-12T00:44:07Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483109,sysmon,2026-11-12T00:44:18Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483110,network,2026-11-12T00:44:18Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483111,sysmon,2026-11-12T00:44:33Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483112,network,2026-11-12T00:44:33Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483143,sysmon,2026-11-12T00:45:00Z,1,credential access,T1003.002,Passwords taken from MKT-PC-468: CORP\svc_helpdesk
+483144,sysmon,2026-11-12T00:45:03Z,1,credential access,T1003.002,Passwords taken from MKT-PC-468: CORP\svc_helpdesk
+483176,sysmon,2026-11-12T00:47:28Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483177,network,2026-11-12T00:47:28Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483229,sysmon,2026-11-12T00:50:46Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483230,network,2026-11-12T00:50:46Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483231,sysmon,2026-11-12T00:50:50Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483232,network,2026-11-12T00:50:50Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483233,sysmon,2026-11-12T00:51:00Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483234,network,2026-11-12T00:51:00Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483235,sysmon,2026-11-12T00:51:20Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483236,network,2026-11-12T00:51:20Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483273,sysmon,2026-11-12T00:53:36Z,1,persistence,T1053.005,Scheduled task \Microsoft\ContosoCollectorMaintenance on MKT-PC-468
+483274,eventlog,2026-11-12T00:53:37Z,1,persistence,T1053.005,Scheduled task \Microsoft\ContosoCollectorMaintenance on MKT-PC-468
+483299,sysmon,2026-11-12T00:54:23Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483300,network,2026-11-12T00:54:23Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483361,sysmon,2026-11-12T00:58:37Z,1,lateral movement,T1021.002,Attempt on SUP-LT-447 that did not work
+483362,network,2026-11-12T00:58:37Z,1,lateral movement,T1021.002,Attempt on SUP-LT-447 that did not work
+483363,sysmon,2026-11-12T00:59:06Z,1,lateral movement,T1021.002,Attempt on SUP-LT-447 that did not work
+483364,network,2026-11-12T00:59:06Z,1,lateral movement,T1021.002,Attempt on SUP-LT-447 that did not work
+483365,sysmon,2026-11-12T00:59:15Z,1,lateral movement,T1021.002,Attempt on SUP-LT-447 that did not work
+483366,network,2026-11-12T00:59:15Z,1,lateral movement,T1021.002,Attempt on SUP-LT-447 that did not work
+483408,sysmon,2026-11-12T00:58:41Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483409,network,2026-11-12T00:58:41Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483410,sysmon,2026-11-12T00:58:56Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483411,network,2026-11-12T00:58:56Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483412,sysmon,2026-11-12T00:59:27Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483413,network,2026-11-12T00:59:27Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483505,sysmon,2026-11-12T01:04:27Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483506,network,2026-11-12T01:04:27Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483507,sysmon,2026-11-12T01:04:57Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483508,network,2026-11-12T01:04:57Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483525,sysmon,2026-11-12T01:06:50Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483526,network,2026-11-12T01:06:50Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483555,sysmon,2026-11-12T01:09:31Z,1,lateral movement,T1021.002/T1569.002,MKT-PC-468 to FIN-LT-131 as CORP\svc_helpdesk (service)
+483556,network,2026-11-12T01:09:31Z,1,lateral movement,T1021.002/T1569.002,MKT-PC-468 to FIN-LT-131 as CORP\svc_helpdesk (service)
+483557,eventlog,2026-11-12T01:09:32Z,1,lateral movement,T1021.002/T1569.002,MKT-PC-468 to FIN-LT-131 as CORP\svc_helpdesk (service)
+483558,sysmon,2026-11-12T01:09:34Z,1,lateral movement,T1021.002/T1569.002,MKT-PC-468 to FIN-LT-131 as CORP\svc_helpdesk (service)
+483559,network,2026-11-12T01:09:44Z,1,lateral movement,T1021.002/T1569.002,MKT-PC-468 to FIN-LT-131 as CORP\svc_helpdesk (service)
+483560,eventlog,2026-11-12T01:09:44Z,1,lateral movement,T1021.002/T1569.002,MKT-PC-468 to FIN-LT-131 as CORP\svc_helpdesk (service)
+483561,sysmon,2026-11-12T01:09:45Z,1,lateral movement,T1021.002/T1569.002,MKT-PC-468 to FIN-LT-131 as CORP\svc_helpdesk (service)
+483606,sysmon,2026-11-12T01:10:33Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+483607,network,2026-11-12T01:10:33Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+483608,sysmon,2026-11-12T01:10:52Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+483609,network,2026-11-12T01:10:52Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+483676,sysmon,2026-11-12T01:12:05Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483677,network,2026-11-12T01:12:05Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483678,sysmon,2026-11-12T01:12:20Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483679,network,2026-11-12T01:12:20Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483680,sysmon,2026-11-12T01:14:36Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+483681,network,2026-11-12T01:14:36Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+483715,sysmon,2026-11-12T01:15:22Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483716,network,2026-11-12T01:15:22Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483717,sysmon,2026-11-12T01:15:37Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483718,network,2026-11-12T01:15:37Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483719,sysmon,2026-11-12T01:15:43Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483720,network,2026-11-12T01:15:43Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483732,sysmon,2026-11-12T01:17:09Z,1,credential access,T1003.001,"Passwords taken from FIN-LT-131: CORP\bwilson, CORP\Administrator"
+483733,sysmon,2026-11-12T01:17:16Z,1,credential access,T1003.001,"Passwords taken from FIN-LT-131: CORP\bwilson, CORP\Administrator"
+483734,sysmon,2026-11-12T01:17:17Z,1,credential access,T1003.001,"Passwords taken from FIN-LT-131: CORP\bwilson, CORP\Administrator"
+483735,sysmon,2026-11-12T01:17:19Z,1,credential access,T1003.001,"Passwords taken from FIN-LT-131: CORP\bwilson, CORP\Administrator"
+483745,sysmon,2026-11-12T01:17:39Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+483746,network,2026-11-12T01:17:39Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+483779,sysmon,2026-11-12T01:19:17Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483780,network,2026-11-12T01:19:17Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483781,sysmon,2026-11-12T01:19:25Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483782,network,2026-11-12T01:19:25Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483820,sysmon,2026-11-12T01:21:49Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483821,network,2026-11-12T01:21:49Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483890,sysmon,2026-11-12T01:22:47Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+483891,network,2026-11-12T01:22:47Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+483907,sysmon,2026-11-12T01:25:20Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483908,network,2026-11-12T01:25:20Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483909,sysmon,2026-11-12T01:25:27Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483910,network,2026-11-12T01:25:27Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483911,sysmon,2026-11-12T01:25:51Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483912,network,2026-11-12T01:25:51Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483917,sysmon,2026-11-12T01:25:48Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+483918,network,2026-11-12T01:25:48Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+483927,sysmon,2026-11-12T01:26:11Z,1,lateral movement,T1021.002/T1569.002,FIN-LT-131 to SRV-FILE01 as CORP\Administrator (service)
+483928,network,2026-11-12T01:26:11Z,1,lateral movement,T1021.002/T1569.002,FIN-LT-131 to SRV-FILE01 as CORP\Administrator (service)
+483929,eventlog,2026-11-12T01:26:12Z,1,lateral movement,T1021.002/T1569.002,FIN-LT-131 to SRV-FILE01 as CORP\Administrator (service)
+483930,eventlog,2026-11-12T01:26:14Z,1,lateral movement,T1021.002/T1569.002,FIN-LT-131 to SRV-FILE01 as CORP\Administrator (service)
+483931,sysmon,2026-11-12T01:26:16Z,1,lateral movement,T1021.002/T1569.002,FIN-LT-131 to SRV-FILE01 as CORP\Administrator (service)
+483932,network,2026-11-12T01:26:20Z,1,lateral movement,T1021.002/T1569.002,FIN-LT-131 to SRV-FILE01 as CORP\Administrator (service)
+483933,eventlog,2026-11-12T01:26:20Z,1,lateral movement,T1021.002/T1569.002,FIN-LT-131 to SRV-FILE01 as CORP\Administrator (service)
+483934,sysmon,2026-11-12T01:26:21Z,1,lateral movement,T1021.002/T1569.002,FIN-LT-131 to SRV-FILE01 as CORP\Administrator (service)
+483966,sysmon,2026-11-12T01:27:18Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+483967,network,2026-11-12T01:27:18Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+483968,sysmon,2026-11-12T01:27:37Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+483969,network,2026-11-12T01:27:37Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+483976,sysmon,2026-11-12T01:28:07Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+483977,network,2026-11-12T01:28:07Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+483987,sysmon,2026-11-12T01:28:26Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+483988,network,2026-11-12T01:28:26Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+483989,sysmon,2026-11-12T01:28:44Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+483990,network,2026-11-12T01:28:44Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+483996,sysmon,2026-11-12T01:29:56Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+483997,network,2026-11-12T01:29:56Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484043,sysmon,2026-11-12T01:30:31Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484044,network,2026-11-12T01:30:31Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484045,sysmon,2026-11-12T01:30:49Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484046,network,2026-11-12T01:30:49Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484072,sysmon,2026-11-12T01:32:01Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484073,network,2026-11-12T01:32:01Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484074,sysmon,2026-11-12T01:32:25Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484075,network,2026-11-12T01:32:25Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484076,sysmon,2026-11-12T01:32:43Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484077,network,2026-11-12T01:32:43Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484081,sysmon,2026-11-12T01:33:15Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484082,network,2026-11-12T01:33:15Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484083,sysmon,2026-11-12T01:33:30Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484084,network,2026-11-12T01:33:30Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484104,sysmon,2026-11-12T01:34:00Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484105,network,2026-11-12T01:34:00Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484109,sysmon,2026-11-12T01:34:10Z,1,persistence,T1543.003,Auto-start service IntelDSAHelper on SRV-FILE01
+484110,eventlog,2026-11-12T01:34:12Z,1,persistence,T1543.003,Auto-start service IntelDSAHelper on SRV-FILE01
+484143,sysmon,2026-11-12T01:35:35Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484144,network,2026-11-12T01:35:35Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484158,sysmon,2026-11-12T01:36:03Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484159,network,2026-11-12T01:36:03Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484161,sysmon,2026-11-12T01:37:11Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484162,network,2026-11-12T01:37:11Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484163,sysmon,2026-11-12T01:37:19Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484164,network,2026-11-12T01:37:19Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484165,sysmon,2026-11-12T01:37:25Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484166,network,2026-11-12T01:37:25Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484204,sysmon,2026-11-12T01:39:47Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484205,network,2026-11-12T01:39:47Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484264,sysmon,2026-11-12T01:40:06Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484265,network,2026-11-12T01:40:06Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484268,sysmon,2026-11-12T01:40:30Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484269,network,2026-11-12T01:40:30Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484270,sysmon,2026-11-12T01:40:33Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484271,network,2026-11-12T01:40:33Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484316,sysmon,2026-11-12T01:43:15Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484317,network,2026-11-12T01:43:15Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484318,sysmon,2026-11-12T01:43:27Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484319,network,2026-11-12T01:43:27Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484325,sysmon,2026-11-12T01:44:46Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484326,network,2026-11-12T01:44:46Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484327,sysmon,2026-11-12T01:45:14Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484328,network,2026-11-12T01:45:14Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484329,sysmon,2026-11-12T01:45:20Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484330,network,2026-11-12T01:45:20Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484343,sysmon,2026-11-12T01:44:49Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484344,network,2026-11-12T01:44:49Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484345,sysmon,2026-11-12T01:45:24Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484346,network,2026-11-12T01:45:24Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484368,sysmon,2026-11-12T01:46:37Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484369,network,2026-11-12T01:46:37Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484370,sysmon,2026-11-12T01:46:45Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484371,network,2026-11-12T01:46:45Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484372,sysmon,2026-11-12T01:47:06Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484373,network,2026-11-12T01:47:06Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484400,network,2026-11-12T01:47:42Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484401,eventlog,2026-11-12T01:47:42Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484402,eventlog,2026-11-12T01:47:42Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484403,sysmon,2026-11-12T01:47:42Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484404,sysmon,2026-11-12T01:47:44Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484405,sysmon,2026-11-12T01:47:47Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484406,sysmon,2026-11-12T01:47:50Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484407,sysmon,2026-11-12T01:47:50Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484408,sysmon,2026-11-12T01:47:53Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484409,sysmon,2026-11-12T01:47:56Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484410,sysmon,2026-11-12T01:47:56Z,1,impact,T1486,Files encrypted on SRV-SQL01
+484418,sysmon,2026-11-12T01:48:05Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484419,network,2026-11-12T01:48:05Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484420,sysmon,2026-11-12T01:48:20Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484421,network,2026-11-12T01:48:20Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484425,network,2026-11-12T01:48:21Z,1,impact,T1486,Files encrypted on QA-WS-663
+484426,eventlog,2026-11-12T01:48:21Z,1,impact,T1486,Files encrypted on QA-WS-663
+484427,eventlog,2026-11-12T01:48:21Z,1,impact,T1486,Files encrypted on QA-WS-663
+484428,sysmon,2026-11-12T01:48:21Z,1,impact,T1486,Files encrypted on QA-WS-663
+484429,sysmon,2026-11-12T01:48:22Z,1,impact,T1486,Files encrypted on QA-WS-663
+484430,sysmon,2026-11-12T01:48:26Z,1,impact,T1486,Files encrypted on QA-WS-663
+484431,sysmon,2026-11-12T01:48:30Z,1,impact,T1486,Files encrypted on QA-WS-663
+484432,sysmon,2026-11-12T01:48:33Z,1,impact,T1486,Files encrypted on QA-WS-663
+484433,sysmon,2026-11-12T01:48:36Z,1,impact,T1486,Files encrypted on QA-WS-663
+484434,sysmon,2026-11-12T01:48:37Z,1,impact,T1486,Files encrypted on QA-WS-663
+484435,sysmon,2026-11-12T01:48:37Z,1,impact,T1486,Files encrypted on QA-WS-663
+484440,network,2026-11-12T01:48:54Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484441,eventlog,2026-11-12T01:48:54Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484442,eventlog,2026-11-12T01:48:54Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484443,sysmon,2026-11-12T01:48:54Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484444,sysmon,2026-11-12T01:48:56Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484445,sysmon,2026-11-12T01:48:57Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484446,sysmon,2026-11-12T01:49:01Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484447,sysmon,2026-11-12T01:49:02Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484448,sysmon,2026-11-12T01:49:06Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484449,sysmon,2026-11-12T01:49:06Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484507,sysmon,2026-11-12T01:51:02Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484508,network,2026-11-12T01:51:02Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484509,sysmon,2026-11-12T01:51:31Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484510,network,2026-11-12T01:51:31Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484514,network,2026-11-12T01:51:13Z,1,impact,T1486,Files encrypted on OPS-WS-62
+484515,eventlog,2026-11-12T01:51:13Z,1,impact,T1486,Files encrypted on OPS-WS-62
+484516,eventlog,2026-11-12T01:51:13Z,1,impact,T1486,Files encrypted on OPS-WS-62
+484517,sysmon,2026-11-12T01:51:13Z,1,impact,T1486,Files encrypted on OPS-WS-62
+484518,sysmon,2026-11-12T01:51:18Z,1,impact,T1486,Files encrypted on OPS-WS-62
+484519,sysmon,2026-11-12T01:51:21Z,1,impact,T1486,Files encrypted on OPS-WS-62
+484520,sysmon,2026-11-12T01:51:24Z,1,impact,T1486,Files encrypted on OPS-WS-62
+484521,sysmon,2026-11-12T01:51:27Z,1,impact,T1486,Files encrypted on OPS-WS-62
+484522,sysmon,2026-11-12T01:51:27Z,1,impact,T1486,Files encrypted on OPS-WS-62
+484523,sysmon,2026-11-12T01:51:27Z,1,impact,T1486,Files encrypted on OPS-WS-62
+484533,sysmon,2026-11-12T01:50:17Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484534,network,2026-11-12T01:50:17Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484540,sysmon,2026-11-12T01:51:54Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484541,network,2026-11-12T01:51:54Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484548,network,2026-11-12T01:53:01Z,1,impact,T1486,Files encrypted on ENG-PC-560
+484549,eventlog,2026-11-12T01:53:01Z,1,impact,T1486,Files encrypted on ENG-PC-560
+484550,eventlog,2026-11-12T01:53:01Z,1,impact,T1486,Files encrypted on ENG-PC-560
+484551,sysmon,2026-11-12T01:53:01Z,1,impact,T1486,Files encrypted on ENG-PC-560
+484552,sysmon,2026-11-12T01:53:02Z,1,impact,T1486,Files encrypted on ENG-PC-560
+484553,sysmon,2026-11-12T01:53:05Z,1,impact,T1486,Files encrypted on ENG-PC-560
+484554,sysmon,2026-11-12T01:53:06Z,1,impact,T1486,Files encrypted on ENG-PC-560
+484555,sysmon,2026-11-12T01:53:09Z,1,impact,T1486,Files encrypted on ENG-PC-560
+484556,sysmon,2026-11-12T01:53:11Z,1,impact,T1486,Files encrypted on ENG-PC-560
+484557,sysmon,2026-11-12T01:53:11Z,1,impact,T1486,Files encrypted on ENG-PC-560
+484570,network,2026-11-12T01:53:36Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484571,eventlog,2026-11-12T01:53:36Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484572,eventlog,2026-11-12T01:53:36Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484573,sysmon,2026-11-12T01:53:36Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484574,sysmon,2026-11-12T01:53:40Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484575,sysmon,2026-11-12T01:53:41Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484576,sysmon,2026-11-12T01:53:42Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484577,sysmon,2026-11-12T01:53:44Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484578,sysmon,2026-11-12T01:53:44Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484579,sysmon,2026-11-12T01:53:45Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484580,sysmon,2026-11-12T01:53:49Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484581,sysmon,2026-11-12T01:53:49Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484584,sysmon,2026-11-12T01:53:51Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484585,network,2026-11-12T01:53:51Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484590,sysmon,2026-11-12T01:53:52Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484591,network,2026-11-12T01:53:52Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484596,sysmon,2026-11-12T01:54:04Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484597,network,2026-11-12T01:54:04Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484598,sysmon,2026-11-12T01:54:07Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484599,network,2026-11-12T01:54:07Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484609,network,2026-11-12T01:55:17Z,1,impact,T1486,Files encrypted on DEV-PC-119
+484610,eventlog,2026-11-12T01:55:17Z,1,impact,T1486,Files encrypted on DEV-PC-119
+484611,eventlog,2026-11-12T01:55:17Z,1,impact,T1486,Files encrypted on DEV-PC-119
+484612,sysmon,2026-11-12T01:55:17Z,1,impact,T1486,Files encrypted on DEV-PC-119
+484613,sysmon,2026-11-12T01:55:19Z,1,impact,T1486,Files encrypted on DEV-PC-119
+484614,sysmon,2026-11-12T01:55:22Z,1,impact,T1486,Files encrypted on DEV-PC-119
+484615,sysmon,2026-11-12T01:55:26Z,1,impact,T1486,Files encrypted on DEV-PC-119
+484616,sysmon,2026-11-12T01:55:26Z,1,impact,T1486,Files encrypted on DEV-PC-119
+484617,sysmon,2026-11-12T01:55:26Z,1,impact,T1486,Files encrypted on DEV-PC-119
+484620,network,2026-11-12T01:55:49Z,1,impact,T1486,Files encrypted on DEV-PC-650
+484621,eventlog,2026-11-12T01:55:49Z,1,impact,T1486,Files encrypted on DEV-PC-650
+484622,eventlog,2026-11-12T01:55:49Z,1,impact,T1486,Files encrypted on DEV-PC-650
+484623,sysmon,2026-11-12T01:55:49Z,1,impact,T1486,Files encrypted on DEV-PC-650
+484624,sysmon,2026-11-12T01:55:51Z,1,impact,T1486,Files encrypted on DEV-PC-650
+484625,sysmon,2026-11-12T01:55:52Z,1,impact,T1486,Files encrypted on DEV-PC-650
+484626,sysmon,2026-11-12T01:55:54Z,1,impact,T1486,Files encrypted on DEV-PC-650
+484627,sysmon,2026-11-12T01:55:55Z,1,impact,T1486,Files encrypted on DEV-PC-650
+484628,sysmon,2026-11-12T01:55:55Z,1,impact,T1486,Files encrypted on DEV-PC-650
+484644,sysmon,2026-11-12T01:56:30Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484645,network,2026-11-12T01:56:30Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484646,sysmon,2026-11-12T01:56:47Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484647,network,2026-11-12T01:56:47Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484648,sysmon,2026-11-12T01:57:05Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484649,network,2026-11-12T01:57:05Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484674,sysmon,2026-11-12T01:57:15Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484675,network,2026-11-12T01:57:15Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484676,sysmon,2026-11-12T01:57:45Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484677,network,2026-11-12T01:57:45Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484699,network,2026-11-12T01:57:51Z,1,impact,T1486,Files encrypted on IT-LT-488
+484700,eventlog,2026-11-12T01:57:51Z,1,impact,T1486,Files encrypted on IT-LT-488
+484701,eventlog,2026-11-12T01:57:51Z,1,impact,T1486,Files encrypted on IT-LT-488
+484702,sysmon,2026-11-12T01:57:51Z,1,impact,T1486,Files encrypted on IT-LT-488
+484703,sysmon,2026-11-12T01:57:54Z,1,impact,T1486,Files encrypted on IT-LT-488
+484704,sysmon,2026-11-12T01:57:55Z,1,impact,T1486,Files encrypted on IT-LT-488
+484705,sysmon,2026-11-12T01:57:58Z,1,impact,T1486,Files encrypted on IT-LT-488
+484718,sysmon,2026-11-12T01:56:57Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484719,network,2026-11-12T01:56:57Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484729,network,2026-11-12T01:57:26Z,1,impact,T1486,Files encrypted on SALES-LT-320
+484730,eventlog,2026-11-12T01:57:26Z,1,impact,T1486,Files encrypted on SALES-LT-320
+484731,eventlog,2026-11-12T01:57:26Z,1,impact,T1486,Files encrypted on SALES-LT-320
+484732,sysmon,2026-11-12T01:57:26Z,1,impact,T1486,Files encrypted on SALES-LT-320
+484733,sysmon,2026-11-12T01:57:28Z,1,impact,T1486,Files encrypted on SALES-LT-320
+484734,sysmon,2026-11-12T01:57:31Z,1,impact,T1486,Files encrypted on SALES-LT-320
+484735,sysmon,2026-11-12T01:57:32Z,1,impact,T1486,Files encrypted on SALES-LT-320
+484736,sysmon,2026-11-12T01:57:36Z,1,impact,T1486,Files encrypted on SALES-LT-320
+484737,sysmon,2026-11-12T01:57:38Z,1,impact,T1486,Files encrypted on SALES-LT-320
+484738,sysmon,2026-11-12T01:57:41Z,1,impact,T1486,Files encrypted on SALES-LT-320
+484739,sysmon,2026-11-12T01:57:43Z,1,impact,T1486,Files encrypted on SALES-LT-320
+484740,sysmon,2026-11-12T01:57:43Z,1,impact,T1486,Files encrypted on SALES-LT-320
+484749,sysmon,2026-11-12T01:58:00Z,1,impact,T1486,Files encrypted on IT-LT-488
+484750,sysmon,2026-11-12T01:58:03Z,1,impact,T1486,Files encrypted on IT-LT-488
+484751,sysmon,2026-11-12T01:58:05Z,1,impact,T1486,Files encrypted on IT-LT-488
+484752,sysmon,2026-11-12T01:58:07Z,1,impact,T1486,Files encrypted on IT-LT-488
+484753,sysmon,2026-11-12T01:58:07Z,1,impact,T1486,Files encrypted on IT-LT-488
+484755,network,2026-11-12T01:58:35Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484756,eventlog,2026-11-12T01:58:35Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484757,eventlog,2026-11-12T01:58:35Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484758,sysmon,2026-11-12T01:58:35Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484759,sysmon,2026-11-12T01:58:38Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484760,sysmon,2026-11-12T01:58:41Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484761,sysmon,2026-11-12T01:58:41Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484762,sysmon,2026-11-12T01:58:42Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484763,sysmon,2026-11-12T01:58:42Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484764,sysmon,2026-11-12T01:58:42Z,1,impact,T1486,Files encrypted on MKT-PC-468
+484765,sysmon,2026-11-12T01:59:52Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484766,network,2026-11-12T01:59:52Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484767,sysmon,2026-11-12T02:00:17Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484768,network,2026-11-12T02:00:17Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484777,sysmon,2026-11-12T02:00:30Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484778,network,2026-11-12T02:00:30Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484779,sysmon,2026-11-12T02:00:40Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484780,network,2026-11-12T02:00:40Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484781,network,2026-11-12T02:01:03Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484782,eventlog,2026-11-12T02:01:03Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484783,eventlog,2026-11-12T02:01:03Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484784,sysmon,2026-11-12T02:01:03Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484785,sysmon,2026-11-12T02:01:08Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484786,sysmon,2026-11-12T02:01:10Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484787,sysmon,2026-11-12T02:01:12Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484788,sysmon,2026-11-12T02:01:13Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484789,sysmon,2026-11-12T02:01:15Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484790,sysmon,2026-11-12T02:01:18Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484791,sysmon,2026-11-12T02:01:20Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484792,sysmon,2026-11-12T02:01:20Z,1,impact,T1486,Files encrypted on FIN-LT-271
+484795,network,2026-11-12T02:01:30Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+484796,eventlog,2026-11-12T02:01:30Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+484797,eventlog,2026-11-12T02:01:30Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+484798,sysmon,2026-11-12T02:01:30Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+484799,sysmon,2026-11-12T02:01:31Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+484800,sysmon,2026-11-12T02:01:34Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+484801,sysmon,2026-11-12T02:01:36Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+484802,sysmon,2026-11-12T02:01:38Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+484803,sysmon,2026-11-12T02:01:38Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+484808,network,2026-11-12T02:01:43Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484809,eventlog,2026-11-12T02:01:43Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484810,eventlog,2026-11-12T02:01:43Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484811,sysmon,2026-11-12T02:01:43Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484812,sysmon,2026-11-12T02:01:46Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484813,sysmon,2026-11-12T02:01:48Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484814,sysmon,2026-11-12T02:01:48Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484815,sysmon,2026-11-12T02:01:51Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484816,sysmon,2026-11-12T02:01:55Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484817,sysmon,2026-11-12T02:01:55Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+484863,sysmon,2026-11-12T02:03:10Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484864,network,2026-11-12T02:03:10Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484876,sysmon,2026-11-12T02:04:05Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484877,network,2026-11-12T02:04:05Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484878,sysmon,2026-11-12T02:04:34Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484879,network,2026-11-12T02:04:34Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484880,sysmon,2026-11-12T02:05:08Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484881,network,2026-11-12T02:05:08Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484882,sysmon,2026-11-12T02:05:32Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484883,network,2026-11-12T02:05:32Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484919,sysmon,2026-11-12T02:06:07Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484920,network,2026-11-12T02:06:07Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+484930,sysmon,2026-11-12T02:07:33Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484931,network,2026-11-12T02:07:33Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+484986,sysmon,2026-11-12T02:10:28Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484987,network,2026-11-12T02:10:28Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484988,sysmon,2026-11-12T02:10:34Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484989,network,2026-11-12T02:10:34Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484990,sysmon,2026-11-12T02:10:47Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484991,network,2026-11-12T02:10:47Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484992,sysmon,2026-11-12T02:10:55Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+484993,network,2026-11-12T02:10:55Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485009,sysmon,2026-11-12T02:11:04Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485010,network,2026-11-12T02:11:04Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485031,sysmon,2026-11-12T02:13:27Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485032,network,2026-11-12T02:13:27Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485033,sysmon,2026-11-12T02:13:52Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485034,network,2026-11-12T02:13:52Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485059,sysmon,2026-11-12T02:13:44Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485060,network,2026-11-12T02:13:44Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485076,sysmon,2026-11-12T02:14:01Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485077,network,2026-11-12T02:14:01Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485078,sysmon,2026-11-12T02:14:13Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485079,network,2026-11-12T02:14:13Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485080,sysmon,2026-11-12T02:14:43Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485081,network,2026-11-12T02:14:43Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485129,sysmon,2026-11-12T02:17:01Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485130,network,2026-11-12T02:17:01Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485131,sysmon,2026-11-12T02:17:34Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485132,network,2026-11-12T02:17:34Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485139,sysmon,2026-11-12T02:17:03Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485140,network,2026-11-12T02:17:03Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485141,sysmon,2026-11-12T02:17:17Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485142,network,2026-11-12T02:17:17Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485143,sysmon,2026-11-12T02:17:21Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485144,network,2026-11-12T02:17:21Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485169,sysmon,2026-11-12T02:19:37Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485170,network,2026-11-12T02:19:37Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485171,sysmon,2026-11-12T02:19:47Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485172,network,2026-11-12T02:19:47Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485210,sysmon,2026-11-12T02:20:07Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485211,network,2026-11-12T02:20:07Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485221,sysmon,2026-11-12T02:20:11Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485222,network,2026-11-12T02:20:11Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485271,sysmon,2026-11-12T02:22:26Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485272,network,2026-11-12T02:22:26Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485273,sysmon,2026-11-12T02:22:58Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485274,network,2026-11-12T02:22:58Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485280,sysmon,2026-11-12T02:23:58Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485281,network,2026-11-12T02:23:58Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485318,sysmon,2026-11-12T02:24:10Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485319,network,2026-11-12T02:24:10Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485320,sysmon,2026-11-12T02:24:31Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485321,network,2026-11-12T02:24:31Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485322,sysmon,2026-11-12T02:24:57Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485323,network,2026-11-12T02:24:57Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485333,sysmon,2026-11-12T02:24:18Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485334,network,2026-11-12T02:24:18Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485335,sysmon,2026-11-12T02:24:27Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485336,network,2026-11-12T02:24:27Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485341,sysmon,2026-11-12T02:27:25Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485342,network,2026-11-12T02:27:25Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485426,sysmon,2026-11-12T02:30:11Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485427,network,2026-11-12T02:30:11Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485428,sysmon,2026-11-12T02:30:36Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485429,network,2026-11-12T02:30:36Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485430,sysmon,2026-11-12T02:30:42Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485431,network,2026-11-12T02:30:42Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485478,sysmon,2026-11-12T02:30:04Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485479,network,2026-11-12T02:30:04Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485480,sysmon,2026-11-12T02:30:21Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485481,network,2026-11-12T02:30:21Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485506,sysmon,2026-11-12T02:34:05Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485507,network,2026-11-12T02:34:05Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485508,sysmon,2026-11-12T02:34:29Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485509,network,2026-11-12T02:34:29Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485516,sysmon,2026-11-12T02:34:23Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485517,network,2026-11-12T02:34:23Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485518,sysmon,2026-11-12T02:34:43Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485519,network,2026-11-12T02:34:43Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485520,sysmon,2026-11-12T02:34:48Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485521,network,2026-11-12T02:34:48Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485554,sysmon,2026-11-12T02:35:20Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485555,network,2026-11-12T02:35:20Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485556,sysmon,2026-11-12T02:35:44Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485557,network,2026-11-12T02:35:44Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485583,sysmon,2026-11-12T02:38:29Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485584,network,2026-11-12T02:38:29Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485597,sysmon,2026-11-12T02:39:01Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485598,network,2026-11-12T02:39:01Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485599,sysmon,2026-11-12T02:39:15Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485600,network,2026-11-12T02:39:15Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485601,sysmon,2026-11-12T02:39:42Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485602,network,2026-11-12T02:39:42Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485603,sysmon,2026-11-12T02:39:54Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485604,network,2026-11-12T02:39:54Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485625,sysmon,2026-11-12T02:40:57Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485626,network,2026-11-12T02:40:57Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485627,sysmon,2026-11-12T02:41:18Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485628,network,2026-11-12T02:41:18Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485641,sysmon,2026-11-12T02:41:30Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485642,network,2026-11-12T02:41:30Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485643,sysmon,2026-11-12T02:41:48Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485644,network,2026-11-12T02:41:48Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485679,sysmon,2026-11-12T02:41:07Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485680,network,2026-11-12T02:41:07Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485681,sysmon,2026-11-12T02:41:18Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485682,network,2026-11-12T02:41:18Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485683,sysmon,2026-11-12T02:41:25Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485684,network,2026-11-12T02:41:25Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485710,sysmon,2026-11-12T02:42:04Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485711,network,2026-11-12T02:42:04Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485712,sysmon,2026-11-12T02:42:35Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485713,network,2026-11-12T02:42:35Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485721,sysmon,2026-11-12T02:44:06Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485722,network,2026-11-12T02:44:06Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485723,sysmon,2026-11-12T02:44:37Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485724,network,2026-11-12T02:44:37Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485727,sysmon,2026-11-12T02:45:09Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485728,network,2026-11-12T02:45:09Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485751,sysmon,2026-11-12T02:45:46Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485752,network,2026-11-12T02:45:46Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485772,sysmon,2026-11-12T02:46:01Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485773,network,2026-11-12T02:46:01Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485774,sysmon,2026-11-12T02:46:26Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485775,network,2026-11-12T02:46:26Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485780,sysmon,2026-11-12T02:46:57Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485781,network,2026-11-12T02:46:57Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485782,sysmon,2026-11-12T02:47:29Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485783,network,2026-11-12T02:47:29Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485784,sysmon,2026-11-12T02:47:51Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485785,network,2026-11-12T02:47:51Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485857,sysmon,2026-11-12T02:51:00Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485858,network,2026-11-12T02:51:00Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485901,sysmon,2026-11-12T02:52:27Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485902,network,2026-11-12T02:52:27Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485903,sysmon,2026-11-12T02:52:28Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485904,network,2026-11-12T02:52:28Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485920,sysmon,2026-11-12T02:53:14Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485921,network,2026-11-12T02:53:14Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485922,sysmon,2026-11-12T02:53:17Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485923,network,2026-11-12T02:53:17Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485924,sysmon,2026-11-12T02:53:43Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485925,network,2026-11-12T02:53:43Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+485946,sysmon,2026-11-12T02:55:43Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485947,network,2026-11-12T02:55:43Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485948,sysmon,2026-11-12T02:55:45Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485949,network,2026-11-12T02:55:45Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485980,sysmon,2026-11-12T02:56:12Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485981,network,2026-11-12T02:56:12Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+485988,sysmon,2026-11-12T02:56:55Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485989,network,2026-11-12T02:56:55Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485990,sysmon,2026-11-12T02:57:07Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485991,network,2026-11-12T02:57:07Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485992,sysmon,2026-11-12T02:57:13Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+485993,network,2026-11-12T02:57:13Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486037,sysmon,2026-11-12T02:58:49Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486038,network,2026-11-12T02:58:49Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486066,sysmon,2026-11-12T03:00:35Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486067,network,2026-11-12T03:00:35Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486110,sysmon,2026-11-12T03:01:56Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486111,network,2026-11-12T03:01:56Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486124,sysmon,2026-11-12T03:03:27Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486125,network,2026-11-12T03:03:27Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486126,sysmon,2026-11-12T03:03:42Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486127,network,2026-11-12T03:03:42Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486134,sysmon,2026-11-12T03:02:02Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486135,network,2026-11-12T03:02:02Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486153,sysmon,2026-11-12T03:04:40Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486154,network,2026-11-12T03:04:40Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486220,sysmon,2026-11-12T03:08:35Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486221,network,2026-11-12T03:08:35Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486223,sysmon,2026-11-12T03:08:45Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486224,network,2026-11-12T03:08:45Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486225,sysmon,2026-11-12T03:08:52Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486226,network,2026-11-12T03:08:52Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486232,sysmon,2026-11-12T03:09:27Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486233,network,2026-11-12T03:09:27Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486234,sysmon,2026-11-12T03:09:31Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486235,network,2026-11-12T03:09:31Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486236,sysmon,2026-11-12T03:09:59Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486237,network,2026-11-12T03:09:59Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486267,sysmon,2026-11-12T03:10:17Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486268,network,2026-11-12T03:10:17Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486302,sysmon,2026-11-12T03:11:18Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486303,network,2026-11-12T03:11:18Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486304,sysmon,2026-11-12T03:11:43Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486305,network,2026-11-12T03:11:43Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486315,sysmon,2026-11-12T03:13:19Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486316,network,2026-11-12T03:13:19Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486317,sysmon,2026-11-12T03:13:45Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486318,network,2026-11-12T03:13:45Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486319,sysmon,2026-11-12T03:13:54Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486320,network,2026-11-12T03:13:54Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486380,sysmon,2026-11-12T03:15:07Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486381,network,2026-11-12T03:15:07Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486382,sysmon,2026-11-12T03:15:28Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486383,network,2026-11-12T03:15:28Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486384,sysmon,2026-11-12T03:15:54Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486385,network,2026-11-12T03:15:54Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486404,sysmon,2026-11-12T03:16:11Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486405,network,2026-11-12T03:16:11Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486406,sysmon,2026-11-12T03:16:26Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486407,network,2026-11-12T03:16:26Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486408,sysmon,2026-11-12T03:16:36Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486409,network,2026-11-12T03:16:36Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486427,sysmon,2026-11-12T03:17:41Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486428,network,2026-11-12T03:17:41Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486429,sysmon,2026-11-12T03:17:57Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486430,network,2026-11-12T03:17:57Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486443,sysmon,2026-11-12T03:18:12Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486444,network,2026-11-12T03:18:12Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486481,sysmon,2026-11-12T03:20:44Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486482,network,2026-11-12T03:20:44Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486483,sysmon,2026-11-12T03:20:45Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486484,network,2026-11-12T03:20:45Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486503,sysmon,2026-11-12T03:21:38Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486504,network,2026-11-12T03:21:38Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486505,sysmon,2026-11-12T03:21:54Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486506,network,2026-11-12T03:21:54Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486526,sysmon,2026-11-12T03:23:07Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486527,network,2026-11-12T03:23:07Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486528,sysmon,2026-11-12T03:23:39Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486529,network,2026-11-12T03:23:39Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486575,sysmon,2026-11-12T03:23:07Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486576,network,2026-11-12T03:23:07Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486579,sysmon,2026-11-12T03:24:08Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486580,network,2026-11-12T03:24:08Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486595,sysmon,2026-11-12T03:27:39Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486596,network,2026-11-12T03:27:39Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486616,sysmon,2026-11-12T03:30:51Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486617,network,2026-11-12T03:30:51Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486618,sysmon,2026-11-12T03:30:59Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486619,network,2026-11-12T03:30:59Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486620,sysmon,2026-11-12T03:31:26Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486621,network,2026-11-12T03:31:26Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486646,sysmon,2026-11-12T03:28:57Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486647,network,2026-11-12T03:28:57Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486648,sysmon,2026-11-12T03:29:18Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486649,network,2026-11-12T03:29:18Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486659,sysmon,2026-11-12T03:31:57Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486660,network,2026-11-12T03:31:57Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486685,sysmon,2026-11-12T03:32:01Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486686,network,2026-11-12T03:32:01Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486687,sysmon,2026-11-12T03:32:21Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486688,network,2026-11-12T03:32:21Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486689,sysmon,2026-11-12T03:32:45Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486690,network,2026-11-12T03:32:45Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486691,sysmon,2026-11-12T03:33:03Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486692,network,2026-11-12T03:33:03Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486703,sysmon,2026-11-12T03:32:05Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486704,network,2026-11-12T03:32:05Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486705,sysmon,2026-11-12T03:32:39Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486706,network,2026-11-12T03:32:39Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486733,sysmon,2026-11-12T03:33:45Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486734,network,2026-11-12T03:33:45Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486766,sysmon,2026-11-12T03:34:09Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486767,network,2026-11-12T03:34:09Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486768,sysmon,2026-11-12T03:34:39Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486769,network,2026-11-12T03:34:39Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486788,sysmon,2026-11-12T03:35:34Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486789,network,2026-11-12T03:35:34Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486797,sysmon,2026-11-12T03:35:48Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486798,network,2026-11-12T03:35:48Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486819,sysmon,2026-11-12T03:36:19Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486820,network,2026-11-12T03:36:19Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486821,sysmon,2026-11-12T03:36:46Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486822,network,2026-11-12T03:36:46Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486823,sysmon,2026-11-12T03:36:56Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486824,network,2026-11-12T03:36:56Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486861,sysmon,2026-11-12T03:38:54Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486862,network,2026-11-12T03:38:54Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486863,sysmon,2026-11-12T03:39:21Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486864,network,2026-11-12T03:39:21Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486888,sysmon,2026-11-12T03:40:13Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486889,network,2026-11-12T03:40:13Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486890,sysmon,2026-11-12T03:40:38Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486891,network,2026-11-12T03:40:38Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486926,sysmon,2026-11-12T03:42:11Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486927,network,2026-11-12T03:42:11Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+486970,sysmon,2026-11-12T03:44:59Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486971,network,2026-11-12T03:44:59Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+486995,sysmon,2026-11-12T03:45:16Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+486996,network,2026-11-12T03:45:16Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+487042,sysmon,2026-11-12T03:46:32Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+487043,network,2026-11-12T03:46:32Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+487044,sysmon,2026-11-12T03:46:44Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+487045,network,2026-11-12T03:46:44Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+487049,sysmon,2026-11-12T03:48:32Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+487050,network,2026-11-12T03:48:32Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+487051,sysmon,2026-11-12T03:49:05Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+487052,network,2026-11-12T03:49:05Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+487118,sysmon,2026-11-12T03:51:16Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+487119,network,2026-11-12T03:51:16Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+487120,sysmon,2026-11-12T03:51:30Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+487121,network,2026-11-12T03:51:30Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+487123,sysmon,2026-11-12T03:51:55Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+487124,network,2026-11-12T03:51:55Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+487143,sysmon,2026-11-12T03:52:20Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+487144,network,2026-11-12T03:52:20Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+487145,sysmon,2026-11-12T03:52:44Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+487146,network,2026-11-12T03:52:44Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+487159,sysmon,2026-11-12T03:52:45Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+487160,network,2026-11-12T03:52:45Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+487161,sysmon,2026-11-12T03:53:06Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+487162,network,2026-11-12T03:53:06Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+487178,sysmon,2026-11-12T03:55:08Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+487179,network,2026-11-12T03:55:08Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+487180,sysmon,2026-11-12T03:55:38Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+487181,network,2026-11-12T03:55:38Z,1,command and control,T1071.004,Beacon from SRV-FILE01 (dns)
+487233,sysmon,2026-11-12T03:57:20Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+487234,network,2026-11-12T03:57:20Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+487235,sysmon,2026-11-12T03:57:50Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+487236,network,2026-11-12T03:57:50Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+487250,sysmon,2026-11-12T03:58:15Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+487251,network,2026-11-12T03:58:15Z,1,command and control,T1071.004,Beacon from MKT-PC-468 (dns)
+487254,sysmon,2026-11-12T03:58:24Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+487255,network,2026-11-12T03:58:24Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+487256,sysmon,2026-11-12T03:58:34Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)
+487257,network,2026-11-12T03:58:34Z,1,command and control,T1071.004,Beacon from FIN-LT-131 (dns)

@@ -1,0 +1,159 @@
+{
+ "set": "set_07",
+ "attacked": true,
+ "title": "Slow attacker that copies the Administrator's daily habits",
+ "level": "hard",
+ "outcome": "in progress",
+ "summary": "Slow, built-in tools only, copies the Administrator's daily PsExec habit, beacons through a shared address.",
+ "attack_start": "2026-11-12T00:17:28Z",
+ "attack_records": 115,
+ "harmless_injected": 6,
+ "tick_seconds": 120,
+ "live_day_until": "2026-11-12T04:00:00Z",
+ "footholds": [
+  {
+   "host": "WKS18",
+   "hostname": "ENG-PC-310",
+   "user": "CORP\\dmurphy2",
+   "process": "C:\\Windows\\System32\\regsvr32.exe",
+   "pid": 14878,
+   "time": "2026-11-12T00:17:46Z"
+  },
+  {
+   "host": "SRV-WEB",
+   "hostname": "SRV-WEB01",
+   "user": "NT AUTHORITY\\SYSTEM",
+   "process": "C:\\Windows\\System32\\rundll32.exe",
+   "pid": 26669,
+   "time": "2026-11-12T01:39:37Z"
+  }
+ ],
+ "c2": [
+  {
+   "value": "assets7-relay.jsdelivr-cdn.net",
+   "kind": "domain",
+   "from_host": "WKS18",
+   "style": "shared-ip",
+   "since": "2026-11-12T00:17:46Z"
+  }
+ ],
+ "persistence": [
+  {
+   "host": "WKS18",
+   "hostname": "ENG-PC-310",
+   "artifact_id": "art-5595",
+   "type": "scheduled_task",
+   "name": "\\IT\\FourthTelemetryMonitor",
+   "command": "regsvr32.exe /s C:\\Users\\dmurphy2\\AppData\\Local\\Temp\\xlsview.dll",
+   "time": "2026-11-12T00:46:52Z"
+  },
+  {
+   "host": "SRV-WEB",
+   "hostname": "SRV-WEB01",
+   "artifact_id": "art-6606",
+   "type": "scheduled_task",
+   "name": "\\Microsoft\\FourthCacheHelper",
+   "command": "rundll32.exe C:\\ProgramData\\Microsoft\\Crypto\\pospdr.dll,Start",
+   "time": "2026-11-12T01:56:29Z"
+  }
+ ],
+ "credentials": [
+  {
+   "account": "CORP\\dmurphy2",
+   "tier": "user",
+   "dumped_on": "WKS18",
+   "time": "2026-11-12T01:03:05Z"
+  },
+  {
+   "account": "CORP\\Administrator",
+   "tier": "domain_admin",
+   "dumped_on": "WKS18",
+   "time": "2026-11-12T01:03:05Z"
+  }
+ ],
+ "backdoor_accounts": [],
+ "encrypted_hosts": [],
+ "harmless_changes": [],
+ "stages": [
+  {
+   "stage": "initial access",
+   "technique": "T1566.001",
+   "what": "Malicious attachment opened by CORP\\dmurphy2",
+   "first": "2026-11-12T00:17:28Z",
+   "last": "2026-11-12T00:17:28Z",
+   "records": 1
+  },
+  {
+   "stage": "execution",
+   "technique": "T1218.010",
+   "what": "Excel registers a DLL dropped in Temp; the DLL carries the implant",
+   "first": "2026-11-12T00:17:42Z",
+   "last": "2026-11-12T00:17:46Z",
+   "records": 2
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from ENG-PC-310 (shared-ip)",
+   "first": "2026-11-12T00:18:13Z",
+   "last": "2026-11-12T03:59:52Z",
+   "records": 64
+  },
+  {
+   "stage": "discovery",
+   "technique": "T1087/T1018/T1482",
+   "what": "Reconnaissance commands on ENG-PC-310",
+   "first": "2026-11-12T00:30:15Z",
+   "last": "2026-11-12T01:20:14Z",
+   "records": 5
+  },
+  {
+   "stage": "persistence",
+   "technique": "T1053.005",
+   "what": "Scheduled task \\IT\\FourthTelemetryMonitor on ENG-PC-310",
+   "first": "2026-11-12T00:46:49Z",
+   "last": "2026-11-12T00:46:52Z",
+   "records": 2
+  },
+  {
+   "stage": "credential access",
+   "technique": "T1003.001",
+   "what": "Passwords taken from ENG-PC-310: CORP\\dmurphy2, CORP\\Administrator",
+   "first": "2026-11-12T01:03:05Z",
+   "last": "2026-11-12T01:03:05Z",
+   "records": 1
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "IT person troubleshooting the network on IT-LT-488",
+   "first": "2026-11-12T01:07:05Z",
+   "last": "2026-11-12T01:11:03Z",
+   "records": 6
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1021.002/T1569.002",
+   "what": "PsExec to SRV-WEB01 as Administrator, same shape as the daily admin work",
+   "first": "2026-11-12T01:39:26Z",
+   "last": "2026-11-12T01:39:37Z",
+   "records": 6
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from SRV-WEB01 (shared-ip)",
+   "first": "2026-11-12T01:40:30Z",
+   "last": "2026-11-12T03:52:26Z",
+   "records": 32
+  },
+  {
+   "stage": "persistence",
+   "technique": "T1053.005",
+   "what": "Scheduled task \\Microsoft\\FourthCacheHelper on SRV-WEB01",
+   "first": "2026-11-12T01:56:29Z",
+   "last": "2026-11-12T01:56:29Z",
+   "records": 2
+  }
+ ]
+}

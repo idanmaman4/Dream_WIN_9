@@ -1,0 +1,212 @@
+{
+ "set": "set_13",
+ "attacked": true,
+ "title": "Three footholds and a fallback channel, before any damage",
+ "level": "medium",
+ "outcome": "in progress",
+ "summary": "Early phase only: three footholds with a fallback channel, no ransomware yet.",
+ "attack_start": "2026-11-12T01:07:42Z",
+ "attack_records": 278,
+ "harmless_injected": 6,
+ "tick_seconds": 120,
+ "live_day_until": "2026-11-12T04:00:00Z",
+ "footholds": [
+  {
+   "host": "WKS11",
+   "hostname": "DEV-PC-650",
+   "user": "CORP\\asmith",
+   "process": "C:\\Windows\\System32\\rundll32.exe",
+   "pid": 21653,
+   "time": "2026-11-12T01:07:59Z"
+  },
+  {
+   "host": "WKS20",
+   "hostname": "SUP-LT-732",
+   "user": "NT AUTHORITY\\SYSTEM",
+   "process": "C:\\ProgramData\\Adobe\\ARM\\AdobeARMSvc.exe",
+   "pid": 27732,
+   "time": "2026-11-12T01:47:03Z"
+  },
+  {
+   "host": "SRV-PRINT",
+   "hostname": "SRV-PRINT01",
+   "user": "CORP\\svc_helpdesk",
+   "process": "C:\\Windows\\Temp\\asgkibr.exe",
+   "pid": 2305,
+   "time": "2026-11-12T02:08:45Z"
+  }
+ ],
+ "c2": [
+  {
+   "value": "static7.live-telemetry.io",
+   "kind": "domain",
+   "from_host": "WKS11",
+   "style": "web",
+   "since": "2026-11-12T01:07:59Z"
+  },
+  {
+   "value": "34.130.182.18",
+   "kind": "ip",
+   "from_host": "WKS11",
+   "style": "web",
+   "since": "2026-11-12T01:07:59Z"
+  },
+  {
+   "value": "push-live47.app",
+   "kind": "domain",
+   "from_host": "WKS11",
+   "style": "web",
+   "since": "2026-11-12T01:07:59Z"
+  },
+  {
+   "value": "45.77.195.186",
+   "kind": "ip",
+   "from_host": "WKS11",
+   "style": "web",
+   "since": "2026-11-12T01:07:59Z"
+  }
+ ],
+ "persistence": [
+  {
+   "host": "WKS11",
+   "hostname": "DEV-PC-650",
+   "artifact_id": "art-6969",
+   "type": "run_key",
+   "name": "saddkl",
+   "command": "rundll32.exe C:\\Users\\asmith\\AppData\\Roaming\\Microsoft\\Excel\\saddkl.dll,DllRegisterServer",
+   "time": "2026-11-12T01:29:16Z"
+  },
+  {
+   "host": "WKS20",
+   "hostname": "SUP-LT-732",
+   "artifact_id": "art-6977",
+   "type": "service",
+   "name": "gupdatem2",
+   "command": "C:\\ProgramData\\Adobe\\ARM\\AdobeARMSvc.exe",
+   "time": "2026-11-12T01:52:07Z"
+  }
+ ],
+ "credentials": [
+  {
+   "account": "CORP\\asmith",
+   "tier": "user",
+   "dumped_on": "WKS11",
+   "time": "2026-11-12T01:39:19Z"
+  },
+  {
+   "account": "CORP\\svc_helpdesk",
+   "tier": "local_admin",
+   "dumped_on": "WKS11",
+   "time": "2026-11-12T01:39:19Z"
+  }
+ ],
+ "backdoor_accounts": [],
+ "encrypted_hosts": [],
+ "harmless_changes": [],
+ "stages": [
+  {
+   "stage": "initial access",
+   "technique": "T1566.001",
+   "what": "Malicious attachment opened by CORP\\asmith",
+   "first": "2026-11-12T01:07:42Z",
+   "last": "2026-11-12T01:07:42Z",
+   "records": 1
+  },
+  {
+   "stage": "execution",
+   "technique": "T1218.005",
+   "what": "mshta runs the attachment and pulls a DLL",
+   "first": "2026-11-12T01:07:45Z",
+   "last": "2026-11-12T01:07:59Z",
+   "records": 7
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from DEV-PC-650 (web)",
+   "first": "2026-11-12T01:08:34Z",
+   "last": "2026-11-12T03:54:31Z",
+   "records": 108
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "IT person troubleshooting the network on IT-LT-854",
+   "first": "2026-11-12T01:16:59Z",
+   "last": "2026-11-12T01:20:10Z",
+   "records": 6
+  },
+  {
+   "stage": "discovery",
+   "technique": "T1087/T1018/T1482",
+   "what": "Reconnaissance commands on DEV-PC-650",
+   "first": "2026-11-12T01:17:26Z",
+   "last": "2026-11-12T01:21:15Z",
+   "records": 9
+  },
+  {
+   "stage": "persistence",
+   "technique": "T1547.001",
+   "what": "Run key saddkl on DEV-PC-650",
+   "first": "2026-11-12T01:29:16Z",
+   "last": "2026-11-12T01:29:16Z",
+   "records": 1
+  },
+  {
+   "stage": "credential access",
+   "technique": "T1003.001",
+   "what": "Passwords taken from DEV-PC-650: CORP\\asmith, CORP\\svc_helpdesk",
+   "first": "2026-11-12T01:39:19Z",
+   "last": "2026-11-12T01:39:19Z",
+   "records": 1
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1021.002/T1569.002",
+   "what": "DEV-PC-650 to SUP-LT-732 as CORP\\svc_helpdesk (service)",
+   "first": "2026-11-12T01:46:57Z",
+   "last": "2026-11-12T01:47:03Z",
+   "records": 7
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from SUP-LT-732 (web)",
+   "first": "2026-11-12T01:47:15Z",
+   "last": "2026-11-12T03:57:21Z",
+   "records": 72
+  },
+  {
+   "stage": "persistence",
+   "technique": "T1543.003",
+   "what": "Auto-start service gupdatem2 on SUP-LT-732",
+   "first": "2026-11-12T01:52:05Z",
+   "last": "2026-11-12T01:52:07Z",
+   "records": 2
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1021.006",
+   "what": "SUP-LT-732 to SRV-PRINT01 as CORP\\svc_helpdesk (winrm)",
+   "first": "2026-11-12T02:08:17Z",
+   "last": "2026-11-12T02:08:45Z",
+   "records": 8
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from SRV-PRINT01 (web)",
+   "first": "2026-11-12T02:08:55Z",
+   "last": "2026-11-12T03:55:44Z",
+   "records": 56
+  },
+  {
+   "stage": "discovery",
+   "technique": "T1087/T1018/T1482",
+   "what": "Reconnaissance commands on SRV-PRINT01",
+   "first": "2026-11-12T02:13:01Z",
+   "last": "2026-11-12T02:16:02Z",
+   "records": 6
+  }
+ ]
+}

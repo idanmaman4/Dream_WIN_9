@@ -1,0 +1,820 @@
+{
+ "set": "set_16",
+ "attacked": true,
+ "title": "Two quiet hours, then ransomware by group policy",
+ "level": "hard",
+ "outcome": "ransomware",
+ "summary": "Two hours in ordinary shapes, then ransomware through group policy with little warning.",
+ "attack_start": "2026-11-12T00:15:26Z",
+ "attack_records": 328,
+ "harmless_injected": 600,
+ "tick_seconds": 120,
+ "live_day_until": "2026-11-12T04:00:00Z",
+ "footholds": [
+  {
+   "host": "WKS06",
+   "hostname": "MKT-PC-99",
+   "user": "CORP\\bwilson3",
+   "process": "C:\\Windows\\System32\\wscript.exe",
+   "pid": 15722,
+   "time": "2026-11-12T00:16:17Z"
+  },
+  {
+   "host": "SRV-PRINT",
+   "hostname": "SRV-PRINT01",
+   "user": "CORP\\Administrator",
+   "process": "C:\\Windows\\System32\\regsvr32.exe",
+   "pid": 22268,
+   "time": "2026-11-12T00:54:54Z"
+  },
+  {
+   "host": "DC01",
+   "hostname": "DC01-4",
+   "user": "CORP\\Administrator",
+   "process": "C:\\Windows\\System32\\regsvr32.exe",
+   "pid": 29827,
+   "time": "2026-11-12T01:35:37Z"
+  }
+ ],
+ "c2": [
+  {
+   "value": "192.0.2.75",
+   "kind": "ip",
+   "from_host": "WKS06",
+   "style": "quiet",
+   "since": "2026-11-12T00:16:17Z"
+  },
+  {
+   "value": "104.238.131.187",
+   "kind": "ip",
+   "from_host": "SRV-PRINT",
+   "style": "quiet",
+   "since": "2026-11-12T00:54:54Z"
+  }
+ ],
+ "persistence": [
+  {
+   "host": "SRV-PRINT",
+   "hostname": "SRV-PRINT01",
+   "artifact_id": "art-5440",
+   "type": "scheduled_task",
+   "name": "\\IT\\ProsewareLicensingSync",
+   "command": "C:\\ProgramData\\NVIDIA Corporation\\Update\\daemonu.exe",
+   "time": "2026-11-12T01:18:42Z"
+  }
+ ],
+ "credentials": [
+  {
+   "account": "CORP\\bwilson3",
+   "tier": "user",
+   "dumped_on": "WKS06",
+   "time": "2026-11-12T00:38:27Z"
+  },
+  {
+   "account": "CORP\\Administrator",
+   "tier": "domain_admin",
+   "dumped_on": "WKS06",
+   "time": "2026-11-12T00:38:27Z"
+  }
+ ],
+ "backdoor_accounts": [],
+ "encrypted_hosts": [
+  {
+   "host": "WKS24",
+   "hostname": "EXEC-PC-393",
+   "time": "2026-11-12T01:55:04Z"
+  },
+  {
+   "host": "WKS20",
+   "hostname": "SUP-LT-732",
+   "time": "2026-11-12T01:57:22Z"
+  },
+  {
+   "host": "WKS03",
+   "hostname": "EXEC-PC-339",
+   "time": "2026-11-12T01:58:34Z"
+  },
+  {
+   "host": "WKS14",
+   "hostname": "LEGAL-WS-143",
+   "time": "2026-11-12T02:01:23Z"
+  },
+  {
+   "host": "WKS01",
+   "hostname": "HR-WS-962",
+   "time": "2026-11-12T02:01:42Z"
+  },
+  {
+   "host": "WKS06",
+   "hostname": "MKT-PC-99",
+   "time": "2026-11-12T02:02:46Z"
+  },
+  {
+   "host": "WKS15",
+   "hostname": "HR-WS-508",
+   "time": "2026-11-12T02:03:01Z"
+  },
+  {
+   "host": "WKS09",
+   "hostname": "SUP-LT-447",
+   "time": "2026-11-12T02:05:50Z"
+  },
+  {
+   "host": "WKS02",
+   "hostname": "QA-WS-330",
+   "time": "2026-11-12T02:06:07Z"
+  },
+  {
+   "host": "WKS05",
+   "hostname": "LEGAL-WS-95",
+   "time": "2026-11-12T02:08:34Z"
+  },
+  {
+   "host": "WKS18",
+   "hostname": "ENG-PC-310",
+   "time": "2026-11-12T02:09:07Z"
+  },
+  {
+   "host": "WKS11",
+   "hostname": "DEV-PC-650",
+   "time": "2026-11-12T02:11:07Z"
+  },
+  {
+   "host": "WKS21",
+   "hostname": "OPS-WS-62",
+   "time": "2026-11-12T02:11:39Z"
+  },
+  {
+   "host": "WKS07",
+   "hostname": "SALES-LT-884",
+   "time": "2026-11-12T02:12:48Z"
+  },
+  {
+   "host": "WKS13",
+   "hostname": "IT-LT-854",
+   "time": "2026-11-12T02:15:26Z"
+  },
+  {
+   "host": "WKS17",
+   "hostname": "MKT-PC-468",
+   "time": "2026-11-12T02:16:35Z"
+  },
+  {
+   "host": "WKS23",
+   "hostname": "FIN-LT-131",
+   "time": "2026-11-12T02:19:20Z"
+  },
+  {
+   "host": "WKS16",
+   "hostname": "IT-LT-488",
+   "time": "2026-11-12T02:20:46Z"
+  },
+  {
+   "host": "WKS19",
+   "hostname": "SALES-LT-320",
+   "time": "2026-11-12T02:21:18Z"
+  },
+  {
+   "host": "WKS10",
+   "hostname": "QA-WS-663",
+   "time": "2026-11-12T02:21:52Z"
+  },
+  {
+   "host": "SRV-PRINT",
+   "hostname": "SRV-PRINT01",
+   "time": "2026-11-12T02:23:00Z"
+  },
+  {
+   "host": "WKS08",
+   "hostname": "DEV-PC-119",
+   "time": "2026-11-12T02:25:10Z"
+  },
+  {
+   "host": "SRV-MGMT",
+   "hostname": "SRV-MGMT01",
+   "time": "2026-11-12T02:25:34Z"
+  },
+  {
+   "host": "SRV-FILE",
+   "hostname": "SRV-FILE01",
+   "time": "2026-11-12T02:27:13Z"
+  },
+  {
+   "host": "WKS00",
+   "hostname": "OPS-WS-710",
+   "time": "2026-11-12T02:27:26Z"
+  },
+  {
+   "host": "WKS22",
+   "hostname": "FIN-LT-271",
+   "time": "2026-11-12T02:28:56Z"
+  },
+  {
+   "host": "SRV-WEB",
+   "hostname": "SRV-WEB01",
+   "time": "2026-11-12T02:29:25Z"
+  },
+  {
+   "host": "WKS12",
+   "hostname": "FIN-LT-799",
+   "time": "2026-11-12T02:30:46Z"
+  },
+  {
+   "host": "SRV-SQL",
+   "hostname": "SRV-SQL01",
+   "time": "2026-11-12T02:31:14Z"
+  },
+  {
+   "host": "WKS04",
+   "hostname": "ENG-PC-560",
+   "time": "2026-11-12T02:31:49Z"
+  },
+  {
+   "host": "DC01",
+   "hostname": "DC01-4",
+   "time": "2026-11-12T02:32:52Z"
+  }
+ ],
+ "harmless_changes": [
+  {
+   "host": "WKS09",
+   "hostname": "SUP-LT-447",
+   "artifact_id": "art-6120",
+   "type": "scheduled_task",
+   "name": "\\IT\\NetOpsNightlySync",
+   "command": "C:\\Program Files\\Cisco\\Secure Client\\vpnagent.exe",
+   "time": "2026-11-12T01:42:15Z"
+  },
+  {
+   "host": "WKS24",
+   "hostname": "EXEC-PC-393",
+   "artifact_id": "art-6468",
+   "type": "scheduled_task",
+   "name": "\\IT\\ServiceDesk-Periodic-Telemetry",
+   "command": "C:\\Program Files (x86)\\Zoom\\bin\\ZoomUpdate.exe",
+   "time": "2026-11-12T03:23:52Z"
+  },
+  {
+   "host": "WKS11",
+   "hostname": "DEV-PC-650",
+   "artifact_id": "art-6993",
+   "type": "scheduled_task",
+   "name": "\\Microsoft\\ScheduledBackupNetOps",
+   "command": "C:\\Program Files (x86)\\Dropbox\\Update\\DropboxUpdate.exe",
+   "time": "2026-11-12T03:54:00Z"
+  },
+  {
+   "host": "WKS03",
+   "hostname": "EXEC-PC-339",
+   "artifact_id": "art-5323",
+   "type": "scheduled_task",
+   "name": "\\Woodgrove\\MargieProvisioningHealth",
+   "command": "C:\\Program Files\\Adobe\\ARM\\1.0\\AdobeARMHelper.exe",
+   "time": "2026-11-12T00:34:53Z"
+  },
+  {
+   "host": "WKS14",
+   "hostname": "LEGAL-WS-143",
+   "artifact_id": "art-7346",
+   "type": "scheduled_task",
+   "name": "\\Microsoft\\FabrikamDiagnosticsSvc",
+   "command": "C:\\Program Files (x86)\\Zoom\\bin\\ZoomUpdate.exe",
+   "time": "2026-11-12T01:53:47Z"
+  },
+  {
+   "host": "WKS06",
+   "hostname": "MKT-PC-99",
+   "artifact_id": "art-6276",
+   "type": "scheduled_task",
+   "name": "\\Blue Yonder\\CityPowerProvisioningSvc",
+   "command": "C:\\Program Files (x86)\\Zoom\\bin\\ZoomUpdate.exe",
+   "time": "2026-11-12T00:03:30Z"
+  },
+  {
+   "host": "WKS08",
+   "hostname": "DEV-PC-119",
+   "artifact_id": "art-5901",
+   "type": "scheduled_task",
+   "name": "\\CloudOps\\Graphic-Telemetry-Indexing",
+   "command": "C:\\Program Files (x86)\\Citrix\\ICA Client\\concentr.exe",
+   "time": "2026-11-12T03:06:34Z"
+  },
+  {
+   "host": "WKS19",
+   "hostname": "SALES-LT-320",
+   "artifact_id": "art-4913",
+   "type": "run_key",
+   "name": "Clipnest",
+   "command": "C:\\Users\\tchen2\\AppData\\Local\\Programs\\Clipnest\\Clipnest.exe",
+   "time": "2026-11-12T00:30:02Z"
+  },
+  {
+   "host": "WKS03",
+   "hostname": "EXEC-PC-339",
+   "artifact_id": "art-7515",
+   "type": "run_key",
+   "name": "Notecove",
+   "command": "C:\\Users\\ngarcia3\\AppData\\Local\\Programs\\Notecove\\Notecove.exe",
+   "time": "2026-11-12T01:07:09Z"
+  },
+  {
+   "host": "WKS14",
+   "hostname": "LEGAL-WS-143",
+   "artifact_id": "art-6340",
+   "type": "run_key",
+   "name": "Tidewrite",
+   "command": "C:\\Users\\mkumar2\\AppData\\Local\\Programs\\Tidewrite\\Tidewrite.exe",
+   "time": "2026-11-12T01:42:23Z"
+  }
+ ],
+ "stages": [
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary lsass record borrowed from the baseline week",
+   "first": "2026-11-12T00:02:02Z",
+   "last": "2026-11-12T03:54:32Z",
+   "records": 30
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary process record borrowed from the baseline week",
+   "first": "2026-11-12T00:02:06Z",
+   "last": "2026-11-12T03:57:08Z",
+   "records": 75
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary task record borrowed from the baseline week",
+   "first": "2026-11-12T00:03:30Z",
+   "last": "2026-11-12T03:54:00Z",
+   "records": 7
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary signin record borrowed from the baseline week",
+   "first": "2026-11-12T00:08:01Z",
+   "last": "2026-11-12T03:34:07Z",
+   "records": 14
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool forms.quillstack.co opened in Chrome on ENG-PC-310",
+   "first": "2026-11-12T00:10:40Z",
+   "last": "2026-11-12T02:08:53Z",
+   "records": 76
+  },
+  {
+   "stage": "initial access",
+   "technique": "T1566.001",
+   "what": "Attachment opened by CORP\\bwilson3 replaces the usual Office helper file",
+   "first": "2026-11-12T00:15:26Z",
+   "last": "2026-11-12T00:16:10Z",
+   "records": 2
+  },
+  {
+   "stage": "execution",
+   "technique": "T1059.007",
+   "what": "Office starts the replaced helper",
+   "first": "2026-11-12T00:16:17Z",
+   "last": "2026-11-12T00:16:17Z",
+   "records": 1
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from MKT-PC-99 (quiet)",
+   "first": "2026-11-12T00:16:26Z",
+   "last": "2026-11-12T03:59:41Z",
+   "records": 21
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool forms.quillstack.co opened in Chrome on FIN-LT-271",
+   "first": "2026-11-12T00:22:37Z",
+   "last": "2026-11-12T00:58:54Z",
+   "records": 20
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "CORP\\tchen2 installs Clipnest",
+   "first": "2026-11-12T00:29:01Z",
+   "last": "2026-11-12T00:30:07Z",
+   "records": 10
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Clipnest on SALES-LT-320 talks to its vendor",
+   "first": "2026-11-12T00:30:27Z",
+   "last": "2026-11-12T03:55:11Z",
+   "records": 140
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-MGMT01",
+   "first": "2026-11-12T00:38:00Z",
+   "last": "2026-11-12T00:38:59Z",
+   "records": 5
+  },
+  {
+   "stage": "credential access",
+   "technique": "T1003.001",
+   "what": "Passwords read from memory on MKT-PC-99: CORP\\bwilson3, CORP\\Administrator",
+   "first": "2026-11-12T00:38:27Z",
+   "last": "2026-11-12T00:38:27Z",
+   "records": 1
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool forms.quillstack.co opened in Chrome on QA-WS-663",
+   "first": "2026-11-12T00:39:45Z",
+   "last": "2026-11-12T02:27:23Z",
+   "records": 36
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool forms.quillstack.co opened in Chrome on HR-WS-962",
+   "first": "2026-11-12T00:49:03Z",
+   "last": "2026-11-12T02:38:32Z",
+   "records": 36
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-FILE01",
+   "first": "2026-11-12T00:52:08Z",
+   "last": "2026-11-12T00:54:04Z",
+   "records": 5
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1021.002/T1569.002",
+   "what": "PsExec from MKT-PC-99 to SRV-PRINT01 as Administrator",
+   "first": "2026-11-12T00:54:45Z",
+   "last": "2026-11-12T00:54:54Z",
+   "records": 6
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from SRV-PRINT01 (quiet)",
+   "first": "2026-11-12T00:55:47Z",
+   "last": "2026-11-12T03:52:18Z",
+   "records": 15
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "CORP\\ngarcia3 installs Notecove",
+   "first": "2026-11-12T01:06:01Z",
+   "last": "2026-11-12T01:07:10Z",
+   "records": 10
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Notecove on EXEC-PC-339 talks to its vendor",
+   "first": "2026-11-12T01:07:30Z",
+   "last": "2026-11-12T03:56:49Z",
+   "records": 52
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-WEB01",
+   "first": "2026-11-12T01:09:06Z",
+   "last": "2026-11-12T01:10:18Z",
+   "records": 5
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "IT person troubleshooting the network on IT-LT-488",
+   "first": "2026-11-12T01:15:00Z",
+   "last": "2026-11-12T01:18:30Z",
+   "records": 6
+  },
+  {
+   "stage": "persistence",
+   "technique": "T1053.005",
+   "what": "Scheduled task \\IT\\ProsewareLicensingSync on SRV-PRINT01",
+   "first": "2026-11-12T01:18:23Z",
+   "last": "2026-11-12T01:18:42Z",
+   "records": 2
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-PRINT01",
+   "first": "2026-11-12T01:18:42Z",
+   "last": "2026-11-12T01:19:58Z",
+   "records": 5
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1021.002/T1569.002",
+   "what": "PsExec from SRV-PRINT01 to DC01-4 as Administrator",
+   "first": "2026-11-12T01:35:16Z",
+   "last": "2026-11-12T01:35:37Z",
+   "records": 6
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from DC01-4 (quiet)",
+   "first": "2026-11-12T01:36:15Z",
+   "last": "2026-11-12T03:47:16Z",
+   "records": 13
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "CORP\\mkumar2 installs Tidewrite",
+   "first": "2026-11-12T01:41:03Z",
+   "last": "2026-11-12T01:42:29Z",
+   "records": 10
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Tidewrite on LEGAL-WS-143 talks to its vendor",
+   "first": "2026-11-12T01:42:49Z",
+   "last": "2026-11-12T03:57:16Z",
+   "records": 52
+  },
+  {
+   "stage": "impact",
+   "technique": "T1484.001",
+   "what": "Ransomware pushed to the whole domain through a new group policy",
+   "first": "2026-11-12T01:49:04Z",
+   "last": "2026-11-12T01:49:33Z",
+   "records": 3
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on EXEC-PC-393",
+   "first": "2026-11-12T01:54:56Z",
+   "last": "2026-11-12T01:55:04Z",
+   "records": 7
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on SUP-LT-732",
+   "first": "2026-11-12T01:57:18Z",
+   "last": "2026-11-12T01:57:22Z",
+   "records": 7
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "IT person troubleshooting the network on IT-LT-854",
+   "first": "2026-11-12T01:58:00Z",
+   "last": "2026-11-12T02:01:58Z",
+   "records": 6
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on EXEC-PC-339",
+   "first": "2026-11-12T01:58:29Z",
+   "last": "2026-11-12T01:58:34Z",
+   "records": 7
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on LEGAL-WS-143",
+   "first": "2026-11-12T02:01:07Z",
+   "last": "2026-11-12T02:01:23Z",
+   "records": 9
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on HR-WS-962",
+   "first": "2026-11-12T02:01:32Z",
+   "last": "2026-11-12T02:01:42Z",
+   "records": 10
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on MKT-PC-99",
+   "first": "2026-11-12T02:02:31Z",
+   "last": "2026-11-12T02:02:46Z",
+   "records": 9
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on HR-WS-508",
+   "first": "2026-11-12T02:02:53Z",
+   "last": "2026-11-12T02:03:01Z",
+   "records": 8
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on SUP-LT-447",
+   "first": "2026-11-12T02:05:40Z",
+   "last": "2026-11-12T02:05:50Z",
+   "records": 8
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on QA-WS-330",
+   "first": "2026-11-12T02:05:59Z",
+   "last": "2026-11-12T02:06:07Z",
+   "records": 8
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on LEGAL-WS-95",
+   "first": "2026-11-12T02:08:24Z",
+   "last": "2026-11-12T02:08:34Z",
+   "records": 10
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on ENG-PC-310",
+   "first": "2026-11-12T02:08:59Z",
+   "last": "2026-11-12T02:09:07Z",
+   "records": 8
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on DEV-PC-650",
+   "first": "2026-11-12T02:10:53Z",
+   "last": "2026-11-12T02:11:07Z",
+   "records": 9
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on OPS-WS-62",
+   "first": "2026-11-12T02:11:28Z",
+   "last": "2026-11-12T02:11:39Z",
+   "records": 7
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on SALES-LT-884",
+   "first": "2026-11-12T02:12:40Z",
+   "last": "2026-11-12T02:12:48Z",
+   "records": 8
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on IT-LT-854",
+   "first": "2026-11-12T02:15:15Z",
+   "last": "2026-11-12T02:15:26Z",
+   "records": 10
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on MKT-PC-468",
+   "first": "2026-11-12T02:16:27Z",
+   "last": "2026-11-12T02:16:35Z",
+   "records": 7
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on FIN-LT-131",
+   "first": "2026-11-12T02:19:11Z",
+   "last": "2026-11-12T02:19:20Z",
+   "records": 9
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on IT-LT-488",
+   "first": "2026-11-12T02:20:42Z",
+   "last": "2026-11-12T02:20:46Z",
+   "records": 7
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on SALES-LT-320",
+   "first": "2026-11-12T02:21:09Z",
+   "last": "2026-11-12T02:21:18Z",
+   "records": 7
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on QA-WS-663",
+   "first": "2026-11-12T02:21:43Z",
+   "last": "2026-11-12T02:21:52Z",
+   "records": 7
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on SRV-PRINT01",
+   "first": "2026-11-12T02:22:46Z",
+   "last": "2026-11-12T02:23:00Z",
+   "records": 9
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on DEV-PC-119",
+   "first": "2026-11-12T02:24:57Z",
+   "last": "2026-11-12T02:25:10Z",
+   "records": 10
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on SRV-MGMT01",
+   "first": "2026-11-12T02:25:20Z",
+   "last": "2026-11-12T02:25:34Z",
+   "records": 8
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on SRV-FILE01",
+   "first": "2026-11-12T02:26:56Z",
+   "last": "2026-11-12T02:27:13Z",
+   "records": 10
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on OPS-WS-710",
+   "first": "2026-11-12T02:27:19Z",
+   "last": "2026-11-12T02:27:26Z",
+   "records": 7
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on FIN-LT-271",
+   "first": "2026-11-12T02:28:39Z",
+   "last": "2026-11-12T02:28:56Z",
+   "records": 10
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on SRV-WEB01",
+   "first": "2026-11-12T02:29:14Z",
+   "last": "2026-11-12T02:29:25Z",
+   "records": 9
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on FIN-LT-799",
+   "first": "2026-11-12T02:30:40Z",
+   "last": "2026-11-12T02:30:46Z",
+   "records": 8
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on SRV-SQL01",
+   "first": "2026-11-12T02:31:02Z",
+   "last": "2026-11-12T02:31:14Z",
+   "records": 10
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on ENG-PC-560",
+   "first": "2026-11-12T02:31:35Z",
+   "last": "2026-11-12T02:31:49Z",
+   "records": 8
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on DC01-4",
+   "first": "2026-11-12T02:32:43Z",
+   "last": "2026-11-12T02:32:52Z",
+   "records": 7
+  }
+ ]
+}

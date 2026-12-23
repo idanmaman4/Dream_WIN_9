@@ -1,0 +1,173 @@
+{
+ "set": "set_11",
+ "attacked": true,
+ "title": "Stolen server account, no malware at first, files sent out",
+ "level": "hard",
+ "outcome": "data theft",
+ "summary": "No malware at the start: a stolen server account signs in from a workstation.",
+ "attack_start": "2026-11-12T00:37:24Z",
+ "attack_records": 112,
+ "harmless_injected": 0,
+ "tick_seconds": 120,
+ "live_day_until": "2026-11-12T04:00:00Z",
+ "footholds": [
+  {
+   "host": "WKS16",
+   "hostname": "IT-LT-488",
+   "user": "CORP\\svc_mgmtadmin",
+   "process": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "pid": 17856,
+   "time": "2026-11-12T00:38:24Z"
+  },
+  {
+   "host": "SRV-MGMT",
+   "hostname": "SRV-MGMT01",
+   "user": "CORP\\svc_mgmtadmin",
+   "process": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "pid": 19744,
+   "time": "2026-11-12T00:53:20Z"
+  },
+  {
+   "host": "SRV-MGMT",
+   "hostname": "SRV-MGMT01",
+   "user": "CORP\\svc_mgmtadmin",
+   "process": "C:\\ProgramData\\Intel\\DSA\\DSATray.exe",
+   "pid": 20485,
+   "time": "2026-11-12T00:56:43Z"
+  },
+  {
+   "host": "SRV-FILE",
+   "hostname": "SRV-FILE01",
+   "user": "CORP\\Administrator",
+   "process": "C:\\ProgramData\\Intel\\DSA\\DSATray.exe",
+   "pid": 27494,
+   "time": "2026-11-12T01:50:29Z"
+  }
+ ],
+ "c2": [
+  {
+   "value": "metrics8.prod-content.services",
+   "kind": "domain",
+   "from_host": "SRV-MGMT",
+   "style": "ip",
+   "since": "2026-11-12T00:56:43Z"
+  },
+  {
+   "value": "45.77.114.24",
+   "kind": "ip",
+   "from_host": "SRV-MGMT",
+   "style": "ip",
+   "since": "2026-11-12T00:56:43Z"
+  }
+ ],
+ "persistence": [
+  {
+   "host": "SRV-MGMT",
+   "hostname": "SRV-MGMT01",
+   "artifact_id": "art-4823",
+   "type": "service",
+   "name": "gupdatem2",
+   "command": "C:\\ProgramData\\Intel\\DSA\\DSATray.exe",
+   "time": "2026-11-12T01:07:00Z"
+  }
+ ],
+ "credentials": [
+  {
+   "account": "CORP\\svc_mgmtadmin",
+   "tier": "local_admin",
+   "dumped_on": "SRV-MGMT",
+   "time": "2026-11-12T01:26:26Z"
+  },
+  {
+   "account": "CORP\\Administrator",
+   "tier": "domain_admin",
+   "dumped_on": "SRV-MGMT",
+   "time": "2026-11-12T01:26:26Z"
+  }
+ ],
+ "backdoor_accounts": [],
+ "encrypted_hosts": [],
+ "harmless_changes": [],
+ "stages": [
+  {
+   "stage": "initial access",
+   "technique": "T1078",
+   "what": "Stolen account CORP\\svc_mgmtadmin signs in on IT-LT-488",
+   "first": "2026-11-12T00:37:24Z",
+   "last": "2026-11-12T00:38:24Z",
+   "records": 2
+  },
+  {
+   "stage": "discovery",
+   "technique": "T1087/T1018/T1482",
+   "what": "Reconnaissance commands on IT-LT-488",
+   "first": "2026-11-12T00:46:23Z",
+   "last": "2026-11-12T00:48:24Z",
+   "records": 6
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1021.001",
+   "what": "IT-LT-488 to SRV-MGMT01 as CORP\\svc_mgmtadmin (rdp)",
+   "first": "2026-11-12T00:52:40Z",
+   "last": "2026-11-12T00:53:20Z",
+   "records": 5
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1105",
+   "what": "Tool pulled to SRV-MGMT01",
+   "first": "2026-11-12T00:56:22Z",
+   "last": "2026-11-12T00:56:43Z",
+   "records": 7
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from SRV-MGMT01 (ip)",
+   "first": "2026-11-12T00:57:29Z",
+   "last": "2026-11-12T03:53:01Z",
+   "records": 42
+  },
+  {
+   "stage": "persistence",
+   "technique": "T1543.003",
+   "what": "Auto-start service gupdatem2 on SRV-MGMT01",
+   "first": "2026-11-12T01:06:59Z",
+   "last": "2026-11-12T01:07:00Z",
+   "records": 2
+  },
+  {
+   "stage": "credential access",
+   "technique": "T1003.001",
+   "what": "Passwords taken from SRV-MGMT01: CORP\\svc_mgmtadmin, CORP\\Administrator",
+   "first": "2026-11-12T01:26:26Z",
+   "last": "2026-11-12T01:26:26Z",
+   "records": 1
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1021.006",
+   "what": "SRV-MGMT01 to SRV-FILE01 as CORP\\Administrator (winrm)",
+   "first": "2026-11-12T01:50:05Z",
+   "last": "2026-11-12T01:50:29Z",
+   "records": 8
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from SRV-FILE01 (ip)",
+   "first": "2026-11-12T01:51:34Z",
+   "last": "2026-11-12T03:51:29Z",
+   "records": 31
+  },
+  {
+   "stage": "exfiltration",
+   "technique": "T1560/T1041",
+   "what": "Files packed on SRV-FILE01 and sent out",
+   "first": "2026-11-12T01:59:11Z",
+   "last": "2026-11-12T02:03:30Z",
+   "records": 8
+  }
+ ]
+}
