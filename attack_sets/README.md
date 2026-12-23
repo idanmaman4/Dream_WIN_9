@@ -22,5 +22,7 @@
 - The logs are a recording. Blocking or isolating changes nothing in them.
 - Encrypted hosts keep their normal background activity after encryption.
 - Sets 14 to 16 also replay about 125 harmless records from the baseline week, and new apps, a new web tool and IT work. The real live day we exported did not contain such activity, so these sets may be noisier than the range.
+- The export has no service entries in any `host_details` file, so the format of the injected ones follows the run keys and tasks. It is a guess.
+- There is no `manifest.json` in a set.
 - `host_details` shows the state at the end of the set.
 - The ratings are the author's own judgement, supported by `check.py` and `detect_check.py`.

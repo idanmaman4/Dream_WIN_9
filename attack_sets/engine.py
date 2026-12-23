@@ -29,12 +29,12 @@ def load(path):
 
 
 def dump_rows(rows, path):
-    with open(path, "w", encoding="utf-8", newline="\r\n") as f:
-        f.write("[\n" + ",\n".join(json.dumps(r) for r in rows) + "\n]\n" if rows else "[\n\n]\n")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("[\n" + ",\n".join(json.dumps(r) for r in rows) + "\n]\n" if rows else "[\n]\n")
 
 
 def dump_pretty(obj, path):
-    with open(path, "w", encoding="utf-8", newline="\r\n") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(obj, f, indent=1)
 
 
