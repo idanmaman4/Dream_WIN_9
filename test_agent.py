@@ -448,10 +448,12 @@ STOP = {"content": []}
 
 class Loop(unittest.TestCase):
     """main() with a scripted model: each reply is returned, or raised if it is an exception."""
+    BOTH = {"content": tool("block_ioc", ioc="203.0.113.7")["content"] + tool("isolate", host="NOPE")["content"]}
 
     def play(self, replies, rounds, later=(), host=None):
         world = FakeRange(proc("vssadmin.exe delete shadows"))
-        world.acted, asked, replies = [], [], iter(replies)
+        world.acted, world.bodies, asked, replies = [], [], [], iter(replies)
+        world.naps = []
         world.host = host or (lambda name: {
             "autoruns": [{"artifact_id": "art-1", "type": "run_key", "name": "Upd", "command": "C:\\x\\upd.exe"}],
             "scheduled_tasks": [{"artifact_id": "art-2", "type": "scheduled_task", "name": "\\T", "path": "C:\\y.exe"}],
@@ -471,6 +473,7 @@ class Loop(unittest.TestCase):
 
         def post(url, headers, body):
             asked.append(json.loads(json.dumps(body))["messages"])
+            world.bodies.append(body)
             reply = next(replies)
             if isinstance(reply, Exception):
                 raise reply
@@ -478,7 +481,7 @@ class Loop(unittest.TestCase):
         clock = iter(range(0, 100000, 60))
         with mock.patch.multiple(agent, RangeClient=lambda *a, **k: world, _post=post, _engine=None,
                                  load_dotenv=lambda: None), \
-                mock.patch.object(agent.time, "sleep"), \
+                mock.patch.object(agent.time, "sleep", world.naps.append), \
                 mock.patch.object(agent.time, "monotonic", lambda: next(clock)), \
                 mock.patch.dict(os.environ, ANTHROPIC_API_KEY="x"), \
                 mock.patch.object(sys, "argv", ["agent.py", "--iterations", str(rounds)]), \
@@ -494,12 +497,79 @@ class Loop(unittest.TestCase):
             with self.subTest(repr(failure)):
                 world, asked, _ = self.play([failure, tool("block_ioc", ioc="203.0.113.7"), STOP], rounds=3)
                 self.assertEqual(world.acted, ["203.0.113.7"])
-                self.assertEqual(len(asked), 3)             # failed, asked again, then not a third time
+                self.assertEqual(len(asked), 2)             # failed, asked again, then not a third time
+
+    def test_a_cut_off_reply_is_asked_again_with_an_action_required(self):
+        for reason in ("max_tokens", "refusal"):
+            for content in ([{"type": "thinking", "thinking": "", "signature": "x"}],
+                            tool("block_ioc", ioc="203.0.113.99")["content"]):      # maybe incomplete: must not run
+                with self.subTest(reason=reason, content=content[0]["type"]):
+                    cut = {"stop_reason": reason, "content": content}
+                    world, asked, out = self.play([cut, tool("block_ioc", ioc="203.0.113.7"), STOP], rounds=2)
+                    self.assertEqual(world.acted, ["203.0.113.7"])
+                    self.assertEqual([b.get("tool_choice") for b in world.bodies], [None, {"type": "any"}])
+                    self.assertEqual(asked[0], asked[1])
+                    self.assertIn(reason, out)
+                    # Cut off twice: a failure, so the same evidence is asked about again in a later round.
+                    world, asked, out = self.play([cut, cut, tool("block_ioc", ioc="203.0.113.7"), STOP], rounds=3)
+                    self.assertEqual((world.acted, len(asked)), (["203.0.113.7"], 3))
+                    self.assertIn("model call failed", out)
+
+    def test_thinking_is_skipped_only_for_news_on_a_host_with_several_leads(self):
+        def choices(*hosts):
+            bodies = []
+            with mock.patch.object(agent, "_post", lambda u, h, body: bodies.append(body) or STOP):
+                agent.decide_anthropic("k", "m", [{"host": "W", "leads": leads} for leads in hosts], None,
+                                       lambda m: None, agent.Memory())
+            self.assertEqual((bodies[0]["max_tokens"], bodies[0]["output_config"]), (4000, {"effort": "low"}))
+            return [b.get("tool_choice") for b in bodies]
+        new, old = {"new": True}, {}
+        self.assertEqual(choices([new]), [None])
+        self.assertEqual(choices([new], [new]), [None])
+        self.assertEqual(choices([old, old], [new]), [None])
+        self.assertEqual(choices([new], [new, old]), [{"type": "any"}])
+
+    def test_wait_ends_the_decision_and_is_no_action(self):
+        later = [proc("bcdedit.exe /set {default} recoveryenabled No")]
+        _, asked, _ = self.play([tool("wait"), STOP], rounds=3, later=later)
+        self.assertEqual(len(asked), 2)
+        self.assertNotIn("earlier actions", asked[1][0]["content"])
+
+    def test_shared_artifacts_are_written_once_and_nothing_is_lost(self):
+        same = ["run_key Upd: C:\\u.exe", "service S: C:\\s x.exe"]
+        evidence = [{"host": f"W{i}", "leads": [], "artifacts": [f"art-{i}{j} {w}" for j, w in enumerate(same)]}
+                    for i in range(3)]
+        evidence[1]["artifacts"].append("art-9 run_key Evil: C:\\ProgramData\\e.exe")
+        evidence.append({"host": "W9", "leads": []})
+        before = json.dumps(evidence)
+        out, shared = agent.share_artifacts(evidence)
+        self.assertEqual(json.dumps(evidence), before)
+        table = json.loads(shared.split("\n")[-1])
+        back = [[i + " " + (table[w[1:]] if w[:1] == "=" else w) for i, _, w in (a.partition(" ") for a in e.get("artifacts", ()))]
+                for e in out]
+        self.assertEqual(back, [e.get("artifacts", []) for e in evidence])
+        self.assertIn("art-9 run_key Evil: C:\\ProgramData\\e.exe", out[1]["artifacts"])
+        self.assertEqual(agent.share_artifacts(evidence[:2])[1], "")
+
+    def test_only_hosts_with_news_are_read_again(self):
+        client, memory = mock.Mock(), agent.Memory()
+        client.host.return_value = {"autoruns": [{"artifact_id": "art-1", "type": "run_key", "name": "U", "command": "c"}]}
+        old, new = [{"host": "W1", "leads": [{}]}], [{"host": "W1", "leads": [{"new": True}]}]
+        for evidence, reads in ((new, 1), (old, 1), (new, 2), (old, 2)):
+            self.assertEqual(agent.with_artifacts(client, evidence, memory)[0]["artifacts"], ["art-1 run_key U: c"])
+            self.assertEqual(client.host.call_count, reads)
+        memory.note("remove_persistence", {"host": "W1", "artifact_id": "art-1"}, {"ok": True})
+        agent.with_artifacts(client, old, memory)
+        self.assertEqual(client.host.call_count, 3)
+
+    def test_the_loop_only_pauses_when_nothing_was_decided(self):
+        world, _, _ = self.play([STOP], rounds=3)
+        self.assertEqual(world.naps, [0.5, 2, 2])
 
     def test_a_retry_is_told_what_was_already_done(self):
-        _, asked, _ = self.play([tool("block_ioc", ioc="203.0.113.7"), TimeoutError(), STOP], rounds=3)
+        _, asked, _ = self.play([self.BOTH, TimeoutError(), STOP], rounds=3)
         self.assertNotIn("earlier actions", asked[0][0]["content"])
-        self.assertIn('oldest first:\n["block_ioc {\\"ioc\\":\\"203.0.113.7\\"} -> accepted: {\\"ok\\":true}"]', asked[2][0]["content"])
+        self.assertIn('oldest first:\n["block_ioc {\\"ioc\\":\\"203.0.113.7\\"} -> accepted: {\\"ok\\":true}",', asked[2][0]["content"])
 
     def test_leads_stay_new_until_the_model_was_asked(self):
         later = [proc("bcdedit.exe /set {default} recoveryenabled No")]
@@ -516,10 +586,10 @@ class Loop(unittest.TestCase):
 
     def test_later_decisions_know_earlier_actions_and_refusals(self):
         later = [proc("bcdedit.exe /set {default} recoveryenabled No")]
-        _, asked, _ = self.play([tool("block_ioc", ioc="203.0.113.7"), tool("isolate", host="NOPE"), STOP, STOP],
-                                rounds=2, later=later)
-        self.assertIn("203.0.113.7", asked[3][0]["content"])
-        self.assertIn("FAILED: refused: no such host", asked[3][0]["content"])
+        _, asked, _ = self.play([self.BOTH, STOP, STOP], rounds=2, later=later)
+        self.assertEqual([len(m) for m in asked], [1, 3, 1])       # the refusal is answered, then a new decision
+        self.assertIn("203.0.113.7", asked[2][0]["content"])
+        self.assertIn("FAILED: refused: no such host", asked[2][0]["content"])
 
     def test_the_model_is_asked_again_when_something_comes_back(self):
         def details(ids):
@@ -528,14 +598,14 @@ class Loop(unittest.TestCase):
                 return {"autoruns": [{"artifact_id": i, "type": "run_key", "name": "Upd", "command": "C:\\x.exe"}] if i else []}
             return host
         remove = tool("remove_persistence", host="WKS01", artifact_id="art-1")
-        _, asked, _ = self.play([remove, STOP, STOP], rounds=8,
+        _, asked, _ = self.play([remove, STOP], rounds=8,
                                 host=details(iter(["art-1", None, "art-9", "art-9"])))
-        self.assertEqual(len(asked), 3)
-        self.assertIn("art-1 is there again as art-9 (run_key Upd: C:\\\\x.exe)", asked[2][0]["content"])
-        self.assertNotIn('"new":true', asked[2][0]["content"])
+        self.assertEqual(len(asked), 2)
+        self.assertIn("art-1 is there again as art-9 (run_key Upd: C:\\\\x.exe)", asked[1][0]["content"])
+        self.assertNotIn('"new":true', asked[1][0]["content"])
         looks = mock.Mock(side_effect=details(iter(["art-1"] + [None] * 50)))
-        _, asked, _ = self.play([remove, STOP], rounds=20, host=looks)
-        self.assertEqual((len(asked), looks.call_count), (2, 1 + agent.Memory.CHECKS))     # gone: no news, looks end
+        _, asked, _ = self.play([remove], rounds=20, host=looks)
+        self.assertEqual((len(asked), looks.call_count), (1, 1 + agent.Memory.CHECKS))     # gone: no news, looks end
 
     def test_memory_ignores_twins_and_gives_up_on_an_unreadable_host(self):
         def running(*pids):
