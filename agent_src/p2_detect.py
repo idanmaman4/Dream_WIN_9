@@ -218,6 +218,30 @@ def d_web(w,g,F):
     for (h,a),l in G.items():
         n=sum(str(r.get("status"))=="404" for r in l)
         if len(l)>=12 or n>=5: d_f(F,"web_scan",2,h,l,"%s: %d requests, %d not found"%(a,len(l),n),"T1595",a,ioc=[a])
+D_APP=re.compile(r"(?i)c:\\users\\[^\\]+\\appdata\\local\\programs\\([^\\]+)\\([^\\]+)\.exe")
+def d_app(w,g,F,role):
+    """A person installs an ordinary new program: setup from Downloads, own folder, folder = program = domain name, own
+    autostart, talks to its own domain only. Its findings drop to level 1. Anything else it does cancels that."""
+    nz=lambda s:re.sub(r"[^a-z0-9]","",str(s).lower()); lo=lambda r,k:str(r.get(k) or "").strip('" ').lower(); s1=g("sysmon",1); done=set()
+    for r in s1:
+        h=r.get("host"); im=lo(r,"image"); m=D_APP.fullmatch(im); up=lo(r,"parent_image")
+        if not m or (h,im) in done or role.get(h)!="workstation" or not d_real(r.get("user")): continue
+        nm=nz(m.group(1)); done.add((h,im))
+        if len(nm)<4 or nz(m.group(2))!=nm or "\\downloads\\" not in up or not nz(d_bn(up)).startswith(nm): continue
+        me=(im,up); ips=set(); zs=set(); ok=True; here=lambda e:[x for x in g("sysmon",e) if x.get("host")==h]
+        for x in here(22):
+            if lo(x,"image") in me:
+                z=w_zone(x.get("query_name")); zs.add(z); ips.update(re.findall(r"\d+(?:\.\d+){3}",str(x.get("query_results") or ""))); ok&=nz(z.split(".")[0])==nm
+        ok&=all(x.get("destination_ip") in ips for x in here(3) if lo(x,"image") in me)
+        ok&=all(lo(x,"image")==im or d_bn(x.get("image"))=="reg.exe" and " add " in lo(x,"command_line") and im in lo(x,"command_line") for x in here(1) if lo(x,"parent_image") in me)
+        ok&=not any(lo(x,"source_image") in me for e in (8,10) for x in here(e))
+        ok&=all(lo(x,"target_filename").startswith(im.rsplit("\\",1)[0]) for x in here(11) if lo(x,"image") in me and D_FA.search(lo(x,"target_filename")))
+        if not ok or not zs: continue
+        def own(i):
+            x=w.byid(i) or {}; q=w_zone(x.get("query_name") or x.get("query") or x.get("host_header") or x.get("server_name") or ""); d=x.get("destination_ip") or x.get("dst_ip") or x.get("id.resp_h")
+            return q in zs if q else d in ips if d else any(p in json.dumps(x,ensure_ascii=False).lower().replace("\\\\","\\") for p in me)
+        for f in F.values():
+            if f["h"]==h and f["lvl"]>1 and f["ids"] and all(own(i) for i in f["ids"]): f["lvl"]=1; f["why"]=("ordinary app install by its user: "+f["why"])[:300]
 def d_link(w,g,F):
     by={}
     for f in F.values():
@@ -238,5 +262,6 @@ def detect(w):
         try: z[0](w,g,F,*z[1])
         except Exception as e: w.d_err[z[0].__name__]=repr(e)[:200]
     with ThreadPoolExecutor(3) as p: list(p.map(go,((d_procs,()),(d_reg,()),(d_net,(role,)),(d_files,(role,)),(d_gpo,()),(d_pers,()),(d_auth,(role,)),(d_lsass,()),(d_web,()))))
-    go((d_link,()))
+    if "d_rules" in globals(): go((d_rules,()))  # merged agent only
+    go((d_app,(role,))); go((d_link,()))
     return sorted((f for f in F.values() if f["ids"]),key=lambda f:(f["t"],-f["lvl"]))

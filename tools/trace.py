@@ -1,6 +1,7 @@
 ROOT=__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import sys;sys.path.insert(0,'.')
-import importlib,defender_agent as a
+import importlib,os
+a=importlib.import_module(os.environ.get('AGENT','defender_agent'))  # AGENT=merged_agent runs the merged agent
 o=a.plan
 def q(w,F,A):
     r=o(w,F,A);k=repr(getattr(w,"d_err",None))+repr(getattr(w,"p_err",None))

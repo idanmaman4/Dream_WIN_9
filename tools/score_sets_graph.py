@@ -1,8 +1,9 @@
 """The attack_sets/ benchmark (see score_sets.py) for defender_agent.py: whole live day at once, no model, no actions.
-python3 tools/score_sets_graph.py [set_01 ...]"""
-import csv, json, pathlib, sys
+python3 tools/score_sets_graph.py [set_01 ...]      AGENT=merged_agent scores the merged agent"""
+import csv, importlib, json, os, pathlib, sys
 R = pathlib.Path(__file__).resolve().parent.parent; sys.path[:0] = [str(R), str(R / "attack_sets")]; sys.dont_write_bytecode = True
-import defender_agent as a, local_range, worlds
+import local_range, worlds
+a = importlib.import_module(os.environ.get("AGENT", "defender_agent"))
 S = R / "attack_sets"; read = lambda p: json.loads(p.read_text(encoding="utf-8-sig")); week = worlds.week()
 for n in sys.argv[1:] or sorted(p.name for p in (S / "sets").iterdir()):
     o, w0 = worlds.info(n), local_range.LocalRange(hosts=read(S / "sets" / n / "hosts.json"))

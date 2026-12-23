@@ -23,6 +23,8 @@ STEPS
 3. Cut C2 first, every leg of it. Also remove persistence and kill the process of the same confirmed foothold in the same reply. Then resets that qualify. Do all footholds together: one left alive means not evicted.
 4. NEXT lines are predicted attacker steps. Approve a prevent act under the same evidence rule when its target is tied to a foothold by records. Merely possible targets: reject.
 5. Ransomware rollout seen (shadow copies deleted, encryptor pushed or running): act at once: remove the pushing task, cut C2, kill, disable, and isolate the named hosts not encrypted yet, the source first.
+   Web server broken into (w3wp or httpd starts a shell): remove the planted page (iis_handler) and the new autostart. If a second strong sign follows, isolate that server: it costs no availability.
+   Attackers reuse names of ordinary tasks. An artifact is theirs only if its COMMAND is in a record, not because the name matches.
 6. Timing: now if conf passes the threshold and the facts fit. wait if one more fact would settle it: until = a rule key, host or indicator exactly as written in the data; max_rounds 2-10 (a round is about 3 s). reject if it is normal activity, wrong target or not worth its cost. Waiting on a confirmed C2 costs points every tick.
 
 REPLY: one act call with a decision for EVERY open act id; why = at most 12 words. You may add your own action (act + args instead of id) if EV rows show it and no act covers it. Read tools: at most 5 calls in total (graph_query first: free, sees the whole live graph), only if the answer would change a decision; never delay a clear C2 cut for them. If there is nothing to decide call done. No long text.
@@ -504,9 +506,10 @@ def b_fall(w, C, fast=False):
         fl = {i for c in C for f in (p_s(w).get("fs", {}).get(c["id"]) or ()) if f.get("lvl", 1) >= 3 for i in f["ids"]}
         for c in C:
             ft = [h for h, d in (c.get("hosts") or {}).items() if d.get("foot")]
-            if c.get("stage") in ("persist", "exec", "other"):
-                continue
             for h, d in (c.get("hosts") or {}).items():
+                brk = p_broke(w, p_s(w).get("fs", {}).get(c["id"]) or (), h)
+                if c.get("stage") in ("persist", "exec", "other") and not brk:
+                    continue
                 if c["conf"] < .9 or not d.get("foot") or d.get("conf", 0) < .9 or p_cls(w, h) not in ("ws", "srv") or w.hosts.get(h, {}).get("isolated"):
                     continue
                 i = p_id(w, h)
@@ -514,7 +517,7 @@ def b_fall(w, C, fast=False):
                 t0 = S.setdefault("foot", {}).setdefault((h, cl), time.time())
                 if os.environ.get("ESCDBG"): print("ESC", h, d.get("conf"), cl, round(time.time()-t0,1), flush=True)
                 ev = [q for q in c["ids"] if q in fl and p_onh(w, w.byid(q) or {}, h)][:4]
-                if ev and time.time() - t0 > ((2 if len(ft) > 1 else 5) if cl else 10):
+                if ev and time.time() - t0 > (2 if brk else (2 if len(ft) > 1 else 5) if cl else 10):
                     X.append({"act": "isolate", "args": {"host": i}, "ev": ev, "why": "confirmed foothold, attacker still active after clean-up", "esc": True})
     for x in X:
         if fast and x["act"] == "block_ioc" and rp and not roll:   # one-time download address: clean up first, block if the attacker is still there

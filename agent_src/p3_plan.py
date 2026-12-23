@@ -175,6 +175,13 @@ def p_ref(w,h,skip=()):  # what similar machines hold: Counter, number of machin
         b=p_box(w,x)
         if b:n+=1;c.update({("a",)+p_ak(a) for a in p_arts(b)}|{("p",)+p_pk(p) for p in b.get("processes") or []})
     return c,n
+p_WEB=re.compile(r"(?i)\\(inetpub|wwwroot|htdocs|webapps)\\.*\.(aspx?|ashx|php|jspx?)\b")
+p_WK=("server_shell","web_file","web_shell")
+def p_webs(w,fs,h):return [i for f in fs if f.get("h")==h and f.get("lvl",1)>2 and f.get("k") in p_WK for i in f.get("ids") or []]
+def p_said(w,fs,h,cm):  # a record about h that a finding cites holds this very command
+    cm=" ".join(str(cm or "").lower().split());return len(cm)>8 and any(cm in " ".join(p_txt(r).split()) for f in fs if f.get("lvl",1)>1 and h in(f.get("h"),f.get("src")) for i in (f.get("ids") or [])[:30] for r in p_recs(w,i) if p_onh(w,r,h))
+def p_broke(w,fs,h):  # a server broken into through its web service: a shell or page there and another strong sign from other records
+    W=set(map(str,p_webs(w,fs,h)));return bool(W) and p_cls(w,h)=="srv" and any(f.get("h")==h and f.get("lvl",1)>2 and f.get("k") not in p_WK and not W&set(map(str,f.get("ids") or [])) for f in fs)
 def p_res(w,h,fs,skip=(),fresh=False):  # -> [(score,artifact,ev)],[(score,process,ev)]
     b=p_box(w,h,fresh);ref,n=p_ref(w,h,skip);A=[];P=[]
     if not b:return A,P
@@ -185,9 +192,13 @@ def p_res(w,h,fs,skip=(),fresh=False):  # -> [(score,artifact,ev)],[(score,proce
     gen=lambda x:x in p_LOL or not x
     onh=lambda names:p_ev(w,here,lambda r:p_onh(w,r,h) and any(p_has(p_txt(r),x,True) for x in names))
     for a in p_arts(b):
-        nm,cm=p_ak(a);c=ref[("a",nm,cm)];fl=p_files(cm)|{p_bn(p_prog(cm))};own={x for x in fl if not gen(x)};hit=nm in arts or bool(own&files) or any(x and p_has(cm,x) for x in bad)
+        nm,cm=p_ak(a);c=ref[("a",nm,cm)];fl=p_files(cm)|{p_bn(p_prog(cm))};own={x for x in fl if not gen(x)};told=bool(own&files) or any(x and p_has(cm,x) for x in bad);hit=nm in arts or told
+        if hit and not told and n and c and not p_said(w,here,h,cm):hit=False  # same name, but this command is on other machines too and no record shows it
         odd=1 if n and not c else .7 if n and c==1 else 0;wr=bool(p_WR.search(cm)) or bool(re.search(r"(?i)-e(nc|ncodedcommand)?\s|https?://|frombase64|\bhidden\b",cm))
         q=.95 if hit and odd else .8 if hit and (not n or nm in push) else .78*odd if wr and odd else .5*odd if not n or odd else 0
+        if odd==1 and p_WEB.search(cm):
+            ev=p_webs(w,here,h)[:4]
+            if ev:A.append((.9*p_lift(strong,1,.5),a,ev));continue
         if q<.45:continue
         ev=onh({nm}|own|({str(x).lower() for x in p_files(cm)} if hit else set())) or (p_ev(w,here,lambda r:p_onh(w,r,h)) if odd and wr else [])
         if ev:A.append((q*p_lift(strong,1,.5),a,ev))
@@ -458,7 +469,8 @@ def p_guard(w,act,a,C,ev):
         z=next((x for x in p_arts(b) if str(x["artifact_id"]).lower()==k[2]),None) or next((x for x in p_arts(p_box(w,h,True)) if str(x["artifact_id"]).lower()==k[2]),None)
         if not z:return no("no artifact %s on %s"%(str(a.get("artifact_id"))[:30],h))
         ak=p_ak(z);c=ref[("a",)+ak];names={ak[0]}|p_files(ak[1])
-        if c>=2 and ak[0] not in nm:return no("artifact is standard software, present on similar machines")
+        if c and not p_said(w,FS,h,ak[1]) and (ak[0] in nm or c>=2) and not (names-{ak[0]}-p_LOL)&({p_bn(x) for f in FS if f["h"]==h and f.get("lvl",1)>1 for x in (f.get("exe") or [])}|nm):return no("artifact is standard software, present on similar machines")
+        if not c and p_WEB.search(ak[1]) and {str(r.get("_id")) for r in R}&{str(i).rpartition(":")[2] for i in p_webs(w,FS,h)}:return True,"ok"
         if any(p_has(t,x,True) for t in on for x in names if x not in p_LOL or ak[0] in nm) or n and not c and hit[0].get("foot") and p_WR.search(ak[1]):return True,"ok"
         return no("cited records do not name this artifact or its file")
     z=next((x for x in b.get("processes") or [] if str(x.get("pid"))==k[2]),None) or next((x for x in p_box(w,h,True).get("processes") or [] if str(x.get("pid"))==k[2]),None)

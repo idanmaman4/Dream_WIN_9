@@ -4,7 +4,7 @@ sys.path.insert(0,ROOT); sys.dont_write_bytecode=True
 from range_sim import start
 scen,mod,dur,out=sys.argv[1],sys.argv[2],float(sys.argv[3]),sys.argv[4]
 s=start(scen,duration=dur,clean='clean' in sys.argv,restricted='restricted' in sys.argv)
-e=dict(os.environ); [e.pop(k,None) for k in('ANTHROPIC_API_KEY','ANTHROPIC_BASE_URL')]
+e=dict(os.environ); e.update(ANTHROPIC_API_KEY='',ANTHROPIC_BASE_URL='')  # empty, not removed: the agent would read the real key from .env and spend money
 log=open(out+'.log','w'); p=subprocess.Popen([sys.executable,'-B','-u',ROOT+'/tools/trace.py',mod,'--api',s.url,'--token','x'],stdout=log,stderr=subprocess.STDOUT,env=e)
 try: p.wait(dur+12); print('agent exit',p.returncode)
 except subprocess.TimeoutExpired: p.kill(); print('agent stopped by time limit')

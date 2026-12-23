@@ -8,7 +8,7 @@ Starter kit for the AI Cyber Range hackathon: build an LLM blue-team agent that 
 
 `starter_kit/` is auto-synced from the organizers' private repo and is provided as-is at eval, so changes to `client.py` won't exist there. Put all custom code in `agent.py`.
 
-There are two agents: `agent.py` (Sigma rules, described below) and `defender_agent.py` (graph agent, built from `agent_src/`; read `AGENT_GUIDE.md`). Never start an attack on the real range without the user's permission.
+There are three agents: `agent.py` (Sigma rules, described below), `defender_agent.py` (graph agent, built from `agent_src/`; read `AGENT_GUIDE.md`) and `merged_agent.py` (both; see "Merged agent"). Never start an attack on the real range without the user's permission.
 
 ## Commands
 
@@ -75,6 +75,9 @@ How the engine works:
 - The real attacker's traffic was not in the firewall log, though the synthetic sets put it there. Don't build on that log.
 - Every rule in `our_rules.py` needs a malicious sample in `test_agent.py`. `SYSTEM` is the other lever. Each `decide` call is a new conversation: the model sees the evidence, each lead host's artifacts (`with_artifacts`), and what it did before (`Memory`, which also re-checks whether killed or removed things came back).
 - `run_tool` refuses to isolate the DC, and `shutdown_all` is not offered.
+- Haiku 5.5 thinks by default and that counts towards `max_tokens`: at the skeleton's 1024 every live reply was cut off before a tool call. Now `MAX_TOKENS`/`EFFORT`, and a cut or refused reply is asked again with `tool_choice: any`.
+- With news on a host that has 2+ leads, the first call already requires a tool (no thinking, 2-3 s instead of 5-10 s). A single lead gets thinking: without it Haiku acted on most harmless ones. `wait` is the "do nothing" tool.
+- A decision ends once all its actions are accepted. The loop then looks again after 0.5 s, otherwise after `--interval` (2 s).
 
 Skeleton behaviours to handle when building on it:
 
@@ -83,6 +86,18 @@ Skeleton behaviours to handle when building on it:
 - `load_dotenv` looks beside the running file and in the current directory. A root-level `agent.py` won't find `starter_kit/.env`; use `./.env`.
 - `client.logs()` returns the oldest matches first; use `logs_latest()` or `since=` for recent events.
 - `score()`'s `attacker_won` doesn't reveal a successful defence, so don't use it alone as the stop signal.
+
+## Merged agent
+
+`python build_agent.py --merged` builds `merged_agent.py` (about 237 KB of the 256 KB limit): `agent_src/` plus `p2b_rules.py`, with the rule engine and `PACKED` copied out of `agent.py`. Never edit it. After changing a rule run `build_rules.py`, then this build. Without `--merged` the build writes `defender_agent.py`, which then also gets the changes in p2, p3 and p4.
+
+- `d_rules` runs the rules over the records `W` already holds and adds findings named `rule_...`. One event seen by both halves counts once, or a case would look surer than it is.
+- `d_app` drops an ordinary app install to level 1: setup from Downloads, folder = program = domain name, talks to its own domain only. Anything else the app does cancels that. An attacker who copies this shape exactly stays hidden until then.
+- A start-up item is the attacker's only if its command is in a record; a matching name is not enough (`p_said`, `TreySyncAgent`).
+- A planted web page is an `iis_handler` artifact, which no clean capture has. `p_broke`: a web server with a second strong sign is isolated within 2 s, because it costs no availability.
+- Tests: `python -m unittest test_merged`, `AGENT=merged_agent python tools/score_sets_graph.py`, `check_agent.py merged_agent.py` (Linux only: it needs `os.killpg`), and `tools/sim_run.py` with `AGENT=merged_agent`.
+- `tools/sim_run.py` must pass an empty model key, not a missing one: the agent reads `./.env`, so a missing key means real, paid calls.
+- Name captures that hold an attack `...-attack`: several tools take the newest `data/*Z` as the clean one.
 
 ## Scoring facts that drive design
 
@@ -99,6 +114,8 @@ Full formulas are in `Scoring Reference — AI Cyber Range.pdf`; action costs ar
 ## Captured logs
 
 `fetch_logs.py` downloads a range's logs into `data/<UTC time>/` (GETs only, but pulls count against query efficiency on a live run). `20261223T124101Z-attack` is the live day of that same world with an intrusion in it; its manifest's `base` names the capture holding its baseline, and `local_range.py` joins them. The two older captures are the same world and hold no visible attack: 7 baseline days (2026-11-05 to 11-11) plus the first hours of the live day. `20261223T120903Z` is partial (no manifest, sysmon/eventlog/network capped at 50,000). Use them for false-positive checks, not to prove detection.
+
+`20261223T141732Z-attack` is another world, saved after our first live run (lost, no action taken, 21 hosts encrypted). It holds that attack, so `local_range.py run` on it reports FAILED for the attack's own leads; pass `--data` with a clean capture. `TreySyncAgent` (one autorun, one task) is ordinary there: on all 31 hosts and in the baseline. The attacker reused the name for its own run key, and Haiku removes the ordinary ones. From first lead to encryption took 30 s.
 
 Facts from them: records use snake_case fields under `results`; pages are capped at 2000; `contains` is case-insensitive over the whole record, key names included, with single backslashes; `event_id` takes one integer; `host` in logs is the hostname (`HR-WS-962`), while actions take the id (`WKS01`), so map through `hosts()`. The attack capture has sysmon 13 (`target_object`, `details`, `event_type`) and eventlog 4799. The older two contain no sysmon 13, and none has eventlog 1102 / 5136 / 5145, so field names for those are unverified.
 
