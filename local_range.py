@@ -1,7 +1,7 @@
 """Test agent.py on captured logs, offline: no range, no token, no budget. Never uploaded.
 
     python local_range.py check                    # every rule: hits in the capture, and does it fire?
-    python local_range.py check --rule bcdedit     # one rule (part of its title or id), with matching records
+    python local_range.py check --rule bcdedit     # one rule (part of its title), with matching records
     python local_range.py run                      # the whole agent.py against the capture, ransomware planted
     python local_range.py run --plant none         # the capture as it is: anything raised is a false positive
     python local_range.py run --real-model         # let Claude decide (ANTHROPIC_* must be set; costs money)
@@ -128,7 +128,7 @@ class LocalRange:
 
 
 # == planting =============================================================================
-FIELDS = {"Image": "image", "CommandLine": "command_line", "TargetFilename": "target_filename"}
+FIELDS = {"Image": "image", "ParentImage": "parent_image", "CommandLine": "command_line", "TargetFilename": "target_filename"}
 
 
 def plant(world, spread=True):
@@ -145,12 +145,13 @@ def plant(world, spread=True):
             at = -1 - i * len(templates[1]) // (2 * len(test_agent.MALICIOUS)) if spread else -1
             if pool:                                # edit a copy of a real record
                 record = copy.deepcopy(pool[max(at, -len(pool))])
-                record.update((FIELDS[k], v) for k, v in sample.items() if k in FIELDS)
+                record.update((FIELDS.get(k, k), v) for k, v in sample.items() if k in FIELDS or k in record and k not in (
+                    "host", "timestamp", "event_id"))
             else:                                   # the capture has no such event: field names are a guess
                 record = dict(sample, host=names[i % len(names)], timestamp=templates[1][at]["timestamp"])
             world.add((kind, eid, record))
             world.planted.append((kind, dict(record, event_id=eid)))
-            planted[(record["host"], rule_id)] = "real format" if pool else "GUESSED format"
+            planted[(record["host"], test_agent.TITLES[rule_id])] = "real format" if pool else "GUESSED format"
     world.sort()
     return planted
 
@@ -175,10 +176,12 @@ def matches(rules, records):
 def check(world, only):
     import agent
     problems = []
-    rules = [r for r in agent.all_rules(problems.append) if only.lower() in (r.title + r.id).lower()]
+    rules = [r for r in agent.all_rules(problems.append) if only.lower() in r.title.lower()]
     if not rules:
         sys.exit(f"no loaded rule matches {only!r}")
-    listed = rules if only else [r for r in rules if not r.packed]
+    import our_rules
+    ours = {r["title"] for r in our_rules.RULES}
+    listed = rules if only else [r for r in rules if r.title in ours]
     live = world.live_day()
 
     def engine_run():
@@ -199,18 +202,17 @@ def check(world, only):
     failed = 0
     for r in listed:
         mine = {k: v for k, v in planted.items() if k[1] == r.id}
-        ok = set(mine) <= after and bool(mine or r.packed)
+        ok = set(mine) <= after and bool(mine or r.title not in ours)
         failed += not ok
         verdict = f"{'caught' if ok else 'MISSED'} ({next(iter(mine.values()))})" if mine else "no sample"
         print(f"{r.title[:62]:<62} {len(before[r.id]):>8} {sum(1 for _, i in leads if i == r.id):>5}  {verdict}")
         if only:
             for x in (before[r.id] + now[r.id])[-5:]:
                 print("    " + json.dumps(x, ensure_ascii=False)[:400])
-    titles = {r.id: r.title for r in rules}
-    print("\nleads on the capture as it is: " + ("; ".join(f"{h}: {titles[r]}" for h, r in sorted(leads)) or "none"))
-    print("dropped as routine: " + ("; ".join(f"{titles[r]} x{n}" for r, n in engine.routine.items()) or "none"))
+    print("\nleads on the capture as it is: " + ("; ".join(f"{h}: {r}" for h, r in sorted(leads)) or "none"))
+    print("dropped as routine: " + ("; ".join(f"{r} x{n}" for r, n in engine.routine.items()) or "none"))
     # Every live record a rule matches must have been noticed by the engine.
-    lost = {(titles[r], x["host"]) for r in now for x in now[r] if (r, x["host"]) not in engine2.leads
+    lost = {(r, x["host"]) for r in now for x in now[r] if (r, x["host"]) not in engine2.leads
             and r not in engine2.routine and (r, x["host"]) not in engine2.pending}
     print(f"engine agrees with trying every rule on every live record: {'yes' if not lost else 'NO, lost ' + str(lost)}")
     print(f"startup read cost: {cost:.1f} points")
@@ -298,8 +300,7 @@ def run(world, planting, rounds, real_model):
             raised.add((line.split()[2].rstrip(":"), line.split(": ", 1)[1].split(" (rule by")[0]))
     code = agent.wait()
     import agent as module
-    titles = {r["id"][:8]: r["title"] for r in module.RULES}
-    expected = {(host, titles[r]) for host, r in planted}
+    expected = set(planted)
     # Packed rules may fire on the planted records too; that is right, not a false positive.
     also = {(x["host"], r.title) for kind, x in world.planted for r in module.all_rules()
             if (kind, x["event_id"]) in r.streams and r.matches(module._normalise(x))}
@@ -322,7 +323,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("command", choices=("check", "run"))
     p.add_argument("--data", type=pathlib.Path, help="capture folder")
-    p.add_argument("--rule", default="", help="check: only rules whose title or id contains this")
+    p.add_argument("--rule", default="", help="check: only rules whose title contains this")
     p.add_argument("--plant", choices=("all", "none"), default="all", help="run: add ransomware activity?")
     p.add_argument("--rounds", type=int, default=6, help="run: agent rounds the live day is spread over")
     p.add_argument("--real-model", action="store_true", help="run: use ANTHROPIC_BASE_URL instead of a stand-in")

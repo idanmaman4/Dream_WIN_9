@@ -4,6 +4,8 @@ import pathlib
 import unittest
 
 import agent
+import build_rules
+import our_rules
 from local_range import LocalRange
 
 OLD, LIVE = "2026-01-01T02:00:00", "2026-01-08T10:00:00"
@@ -23,6 +25,17 @@ def created(name):
     return ("sysmon", 11, {"host": "WKS01", "timestamp": LIVE, "TargetFilename": name})
 
 
+def child(cmd, parent):
+    e = proc(cmd, image=cmd.split()[0] if ":" in cmd.split()[0] else None)
+    e[2]["ParentImage"] = parent if ":" in parent else "C:\\Windows\\System32\\" + parent
+    return e
+
+
+def conn(image, ip, port):
+    return ("sysmon", 3, {"host": "WKS01", "timestamp": LIVE, "image": image, "destination_ip": ip,
+                          "destination_port": port, "process_id": 42, "user": "CORP\\bob"})
+
+
 def event(kind, eid, **data):
     # EventData nested, as Windows events often are
     return (kind, eid, {"host": "DC01", "timestamp": LIVE, "event_id": eid, "data": data})
@@ -35,18 +48,20 @@ class FakeRange(LocalRange):
         self.add(*events)
 
 
-OURS = agent.load_rules(agent.RULES)
+TITLES = {r["id"][:8]: r["title"] for r in our_rules.RULES}
+IDS = {title: rule_id for rule_id, title in TITLES.items()}
 ALL = agent.all_rules()
+SIGMA = [r for r in ALL if IDS.get(r.title, "a0")[:2] != "a0"]       # the 20 tuned ones
 
 
-def new_engine(rules=OURS):
+def new_engine(rules=SIGMA):
     return agent.LeadEngine(rules, say=lambda m: None)
 
 
-def run(*events, rules=OURS):
+def run(*events, rules=SIGMA):
     engine = new_engine(rules)
     engine.poll(FakeRange(*events))
-    return sorted((host, rule_id[:8]) for rule_id, host in engine.leads)
+    return sorted((host, IDS.get(title, title)) for title, host in engine.leads)
 
 
 ENC = base64.b64encode("Set-MpPreference -DisableRealtimeMonitoring $true".encode("utf-16-le")).decode()
@@ -76,6 +91,35 @@ MALICIOUS = {
     "78bc5783": [event("defender", 1116, ThreatName="Ransom:Win32/Generic")],
     "8b9606c9": [reg("HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\LegalNoticeText",
                      "Your files are encrypted")],
+    # The steps before the encryption (names differ from any capture on purpose)
+    "a0000001": [child("C:\\ProgramData\\Acme\\upd.exe", "powershell.exe")],
+    "a0000002": [child("C:\\ProgramData\\Acme\\upd.exe -svc", "wbem\\WmiPrvSE.exe")],
+    "a0000003": [child("net.exe use", "C:\\Windows\\Temp\\abcd.exe")],
+    "a0000004": [child("cmd.exe /Q", "regsvr32.exe")],
+    "a0000005": [proc("nltest.exe /dclist:corp.local"), proc('net.exe group "Domain Admins" /domain')],
+    "a0000006": [proc("powershell.exe foreach ($c in $t) { Get-LocalGroupMember -Group 'Administrators' -ComputerName $c }")],
+    "a0000007": [conn("C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "10.0.0.%d" % i, 445) for i in range(3)],
+    "a0000008": [reg("HKU\\S-1\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Acme", "C:\\ProgramData\\Acme\\upd.exe")],
+    "a0000009": [event("eventlog", 4698, task_name="\\Acme", command="C:\\Windows\\Temp\\abcd.exe")],
+    "a0000010": [event("eventlog", 7045, service_name="Acme", image_path="C:\\Windows\\abcd.exe")],
+    "a0000011": [("sysmon", 10, {"host": "WKS01", "timestamp": LIVE, "source_image": "C:\\ProgramData\\Acme\\upd.exe",
+                                 "target_image": "C:\\Windows\\System32\\lsass.exe", "granted_access": "0x1010"})],
+    "a0000012": [created("C:\\ProgramData\\Acme\\x.dmp")],
+    "a0000013": [conn("C:\\Windows\\System32\\mshta.exe", "203.0.113.7", 443)],
+    "a0000014": [("sysmon", 22, {"host": "WKS01", "timestamp": LIVE, "image": "C:\\ProgramData\\Acme\\upd.exe",
+                                 "query_name": "cdn.example.net", "process_id": 42})],
+    "a0000015": [("sysmon", 11, {"host": "WKS01", "timestamp": LIVE, "target_filename": "C:\\ProgramData\\Acme\\upd.exe",
+                                 "image": "C:\\Windows\\System32\\wscript.exe"})],
+    "a0000016": [("sysmon", 11, {"host": "WKS01", "timestamp": LIVE, "target_filename": "C:\\Windows\\abcd.exe",
+                                 "image": "C:\\Windows\\System32\\svchost.exe"})],
+    "a0000017": [proc('wscript.exe "C:\\Users\\bob\\Downloads\\Update.js"')],
+    "a0000018": [proc('winword.exe /n "Invoice.docm"')],
+    "a0000019": [proc('wmic.exe /node:PC1 process call create "C:\\Windows\\Temp\\abcd.exe"')],
+    "a0000020": [event("eventlog", 4769, service_name=s, ticket_encryption="0x17") for s in ("a/b", "c/d", "e/f")],
+    "a0000021": [proc("net.exe user acme Passw0rd /add /domain")],
+    "a0000022": [proc("powershell.exe Compress-Archive -Path 'D:\\Shares\\HR\\*' -DestinationPath 'C:\\ProgramData\\x.zip'")],
+    "a0000023": [proc("netsh.exe advfirewall set allprofiles state off")],
+    "a0000024": [created("C:\\Windows\\SYSVOL\\domain\\scripts\\abcd.exe")],
 }
 BENIGN = [
     proc("vssadmin.exe list shadows"), proc("vssadmin.exe create shadow /for=C:"),
@@ -94,16 +138,25 @@ BENIGN = [
 
 class Rules(unittest.TestCase):
     def test_every_rule_compiles(self):
-        problems = []
-        agent.load_rules(agent.RULES, say=problems.append)
-        self.assertEqual(problems, [])
-        self.assertEqual(len({r["id"] for r in agent.RULES}), len(agent.RULES))
+        self.assertEqual(len(TITLES), len(our_rules.RULES))
+        self.assertEqual(set(IDS) - {r.title for r in ALL}, set())
 
     def test_every_rule_has_a_sample_and_only_it_fires(self):
-        self.assertEqual({r["id"][:8] for r in agent.RULES}, set(MALICIOUS))
+        self.assertEqual(set(TITLES), set(MALICIOUS))
         for rule_id, events in MALICIOUS.items():
-            with self.subTest(rule_id):
-                self.assertEqual([r for _, r in run(*events)], [rule_id])
+            with self.subTest(TITLES[rule_id]):
+                if rule_id.startswith("a0"):                # these overlap on purpose
+                    self.assertIn(rule_id, [r for _, r in run(*events, rules=ALL)])
+                else:
+                    self.assertEqual([r for _, r in run(*events)], [rule_id])
+
+    def test_packed_rules_are_up_to_date(self):
+        for r in our_rules.RULES:
+            packed = next(x for x in ALL if x.title == r["title"])
+            fresh = build_rules.convert_ours(r)
+            again = agent.Rule(fresh[0], r["level"], *fresh[2:])
+            self.assertEqual((packed.streams, packed.needles, packed.count), (again.streams, again.needles, again.count),
+                             "run build_rules.py")
 
     def test_benign_look_alikes_raise_nothing(self):
         for e in BENIGN:
@@ -123,23 +176,18 @@ class Rules(unittest.TestCase):
         found = new_engine().poll(FakeRange(e))[0]
         self.assertEqual((found["host"], found["leads"][0]["user"]), ("WKS07", "CORP\\bob"))
 
-    def test_bad_rules_are_skipped_not_fatal(self):
-        good = {"title": "t", "id": "x", "level": "high", "logsource": "file_event",
-                "detection": {"a": {"F": "1"}, "condition": "a"}}
-        bad = [dict(good, detection=d) for d in (
-            {"a": {"F|nope": "1"}, "condition": "a"}, {"a": {"F": "1"}, "condition": "b"},
-            {"a": {"F": "1"}, "condition": "a and"}, {"a": {"F": "1"}, "condition": "(a"},
-            {"a": {"F": "1"}, "condition": "a a"}, {"a": {"F|re": "("}, "condition": "a"}, {"a": {"F": "1"}})]
-        bad += [dict(good, logsource="nope"), dict(good, level="nope")]
-        problems = []
-        self.assertEqual(len(agent.load_rules([good] + bad, say=problems.append)), 1)
-        self.assertEqual(len(problems), len(bad))
-        self.assertEqual(agent.load_rules([dict(good, enabled=False), dict(good, level="low")]), [])
+    def test_bad_conditions_are_refused(self):
+        for text in ("b", "a and", "(a", "a a"):
+            with self.subTest(text), self.assertRaises((KeyError, IndexError, AssertionError)):
+                build_rules.condition(text, {"a": {"f": "1"}})
+        with self.assertRaises(ValueError):
+            agent._compile_field("F|nope", "1")
 
     def test_condition_precedence(self):
-        sels = {n: (lambda e, n=n: n in e, None) for n in ("a", "b", "c")}
-        test, _ = agent._compile_condition("a or b and not c", sels)
-        self.assertEqual([test(x) for x in ("a", "ac", "b", "bc", "")], [True, True, True, False, False])
+        tree = build_rules.condition("a or b and not c", {n: {n: "1"} for n in "abc"})
+        test, _ = agent._compile_tree(tree, set())
+        self.assertEqual([test(dict.fromkeys(x, "1")) for x in ("a", "ac", "b", "bc", "")],
+                         [True, True, True, False, False])
 
 
 class Noise(unittest.TestCase):
@@ -189,12 +237,12 @@ class Noise(unittest.TestCase):
 
 class ServerSearch(unittest.TestCase):
     def test_every_rule_can_be_searched_for_or_has_an_event_id_of_its_own(self):
-        for rule in agent.load_rules(agent.RULES):
+        for rule in ALL:
             with self.subTest(rule.title):
                 self.assertTrue(rule.needles or all(e is not None for _, e in rule.streams))
 
     def test_needles_never_lose_a_match(self):
-        rules = {r.id[:8]: r for r in agent.load_rules(agent.RULES)}
+        rules = {IDS.get(r.title): r for r in ALL}
         for rule_id, events in MALICIOUS.items():
             for kind, eid, record in events:
                 with self.subTest(rule_id):
@@ -204,8 +252,8 @@ class ServerSearch(unittest.TestCase):
 
     def test_needles_follow_the_condition(self):
         def needles(condition, **sels):
-            sels = {n: agent._compile_selection(s, set()) for n, s in sels.items()}
-            return agent._compile_condition(condition, sels)[1]
+            sels = {n: build_rules.selection(s, None, None) for n, s in sels.items()}
+            return agent._compile_tree(build_rules.condition(condition, sels), set())[1]
         a, b = {"F|contains": ["alpha", "beta"]}, {"F|endswith": "\\gamma.exe"}
         self.assertEqual(needles("a and b", a=a, b=b), {"\\gamma.exe"})
         self.assertEqual(needles("a or b", a=a, b=b), {"alpha", "beta", "\\gamma.exe"})
@@ -236,15 +284,30 @@ def web(path):
                               "path": path, "status": 200, "user_agent": "Mozilla/5.0"})
 
 
+class Steps(unittest.TestCase):
+    def test_apps_a_user_installed_are_left_alone(self):
+        app = "C:\\Users\\bob\\AppData\\Local\\Programs\\Acme\\Acme.exe"
+        key = 'reg.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Acme /d "%s" /f' % app
+        self.assertEqual(run(child(key, app), rules=ALL), [])
+
+    def test_a_lead_names_the_outside_address_even_if_seen_later(self):
+        start = child("C:\\ProgramData\\Acme\\upd.exe", "powershell.exe")
+        call = conn("C:\\ProgramData\\Acme\\upd.exe", "203.0.113.7", 443)
+        inside = conn("C:\\ProgramData\\Acme\\upd.exe", "10.1.1.1", 443)
+        rules = [r for r in ALL if IDS.get(r.title) == "a0000001" or 3 in [e for _, e in r.streams]]
+        leads = new_engine(rules).poll(FakeRange(start, inside, call))[0]["leads"]
+        self.assertIn(["203.0.113.7"], [lead.get("contacted") for lead in leads])
+
+
 class Packed(unittest.TestCase):
     """The rules build_rules.py packs from all_rules.yml."""
 
     def test_all_load_and_the_file_is_small_enough(self):
         problems = []
-        self.assertGreater(len(agent.all_rules(problems.append)), 1400)
+        self.assertGreater(len(agent.all_rules(problems.append)), 800)
         self.assertEqual(problems, [])
         self.assertEqual(len({r.id for r in ALL}), len(ALL))
-        self.assertLess(pathlib.Path(agent.__file__).stat().st_size, 256_000)
+        self.assertLess(pathlib.Path(agent.__file__).stat().st_size, 120_000)
 
     def test_samples(self):
         child = proc("powershell.exe -w hidden")
@@ -253,7 +316,7 @@ class Packed(unittest.TestCase):
                 "Office child": child, "Mimikatz": proc("m.exe sekurlsa::logonpasswords"),
                 "comsvcs": proc("rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 624 C:\\t.dmp full"),
                 "Cobalt Strike": event("eventlog", 7045, ServiceName="a1b2", ImagePath="\\\\127.0.0.1\\ADMIN$\\a1b2.exe"),
-                "path traversal": web("/cgi-bin/.%2e/.%2e/.%2e/.%2e/etc/passwd")}.items():
+                "SQL injection": web("/app/item?id=1' UNION SELECT name FROM users--")}.items():
             with self.subTest(name):
                 self.assertTrue(run(e, rules=ALL))
 

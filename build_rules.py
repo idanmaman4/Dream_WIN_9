@@ -1,15 +1,15 @@
-"""Pack all_rules.yml (SigmaHQ rules) into agent.py, between the PACKED RULES markers.
+"""Pack our_rules.py and the fitting part of all_rules.yml into agent.py, between the PACKED RULES markers.
 
-    python build_rules.py [rules.json]      # needs PyYAML; only for building, agent.py itself needs nothing
+    python build_rules.py [rules.json]      # needs PyYAML (or the rules already as JSON); agent.py needs neither
 
-What it does to each rule:
-  * drops it if the range has no such log (Cisco, Exchange, the Application log...), if it needs a site
-    list ("expand"), or if agent.py already has a hand-tuned version (same id);
-  * renames fields to the ones the range logs, and removes tests on fields it never logs (such as
-    OriginalFileName), then simplifies; a rule that can no longer match anything is dropped;
-  * drops two lists of thousands of driver hashes, and merges four lists of emoji into one pattern;
-  * keeps title, id, level, ATT&CK technique, author and logic. The rest stays in all_rules.yml.
-Rules are (c) their authors, Detection Rule License 1.1: https://github.com/SigmaHQ/Detection-Rule-License
+What it does to all_rules.yml:
+  * drops rules for logs or fields the range doesn't have, for single CVEs and malware families, and the few
+    that are very long lists; see LOGGED, MAX_CHARS and KEEP;
+  * drops the ones our_rules.py has a tuned version of (same id), and those in DISABLED;
+  * renames fields to the ones the range logs, removes tests on fields it never logs, and simplifies;
+  * keeps title, level, ATT&CK technique, author and logic.
+The format has no key names: seven columns, compressed. Rules are (c) their authors, Detection Rule License 1.1:
+https://github.com/SigmaHQ/Detection-Rule-License
 """
 import base64
 import collections
@@ -21,7 +21,17 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 BEGIN, END = "# >>> PACKED RULES (made by build_rules.py, do not edit)", "# <<< PACKED RULES"
-LIMIT = 250_000             # bytes; the upload is refused above 256 KB
+LIMIT = 120_000             # bytes for the whole of agent.py
+MAX_CHARS = 900             # longest logic, as JSON, that is worth its space...
+KEEP = {"Suspicious Microsoft Office Child Process", "System File Execution Location Anomaly",      # ...except these
+        "Suspicious Process By Web Server Process", "Suspicious Web Server Child Process Hacking Activity",
+        "Malicious PowerShell Commandlets - ProcessCreation"}
+DISABLED = {"PsExec Service Child Process Execution as LOCAL SYSTEM"}   # the admins here use PsExec every day
+# Event ids the range logs, or would log during an attack. Everything else can't fire.
+LOGGED = {"sysmon": {1, 3, 8, 10, 11, 13, 22},
+          "eventlog": {104, 1102, 4624, 4625, 4672, 4688, 4697, 4698, 4699, 4702, 4719, 4720, 4728, 4732, 4738,
+                       4768, 4769, 4776, 4799, 5136, 5140, 5145, 7045},
+          "http": set()}    # mostly lists of odd user agents; attacks here use HTTPS, which shows none
 
 # Sigma category or service -> log kind, event ids, and the fields that log has (None: we have never seen
 # one of these events, so any field may exist).
@@ -239,9 +249,33 @@ def convert(rule):
         ids = event_ids(tree)
         if not ids:
             raise ValueError("no event id")
+    ids = [i for i in ids if i in LOGGED.get(kind, {i})]
+    if not ids:
+        raise ValueError("event not logged here")
+    if len(json.dumps(tree)) > MAX_CHARS and rule["title"] not in KEEP:
+        raise ValueError("very long list")
     techniques = [t[7:].upper() for t in rule.get("tags", []) if re.match(r"attack\.t\d", t)]
-    return [rule["title"], rule["id"][:8], rule["level"][0], " ".join(techniques[:2]), kind,
-            sorted(ids, key=str), tree, rule["author"]]
+    return [rule["title"], rule["level"][0], techniques[:2], rule["author"],
+            " ".join([kind] + [str(i or 0) for i in sorted(ids, key=str)]), tree, 0]
+
+
+def convert_ours(rule):
+    import our_rules
+    source, detection = rule["logsource"], dict(rule["detection"])
+    text = detection.pop("condition")
+    tree = condition(text, {n: selection(s, None, None) for n, s in detection.items()})
+    if isinstance(tree, bool):
+        raise ValueError("always or never true")
+    streams = collections.OrderedDict()
+    for kind, eid in our_rules.LOGSOURCES[source] if isinstance(source, str) else source:
+        streams.setdefault(kind, []).append(str(eid or 0))
+    extra = {}
+    if rule.get("routine") != "any host":
+        extra["same_actor"] = 1
+    if "threshold" in rule:
+        extra["count"] = [key(rule["threshold"]["field"]), rule["threshold"]["count"]]
+    return [rule["title"], rule["level"][0], [t for t in rule.get("tags", []) if t], rule.get("author", ""),
+            "|".join(" ".join([k] + v) for k, v in streams.items()), tree, extra or 0]
 
 
 def main():
@@ -253,23 +287,35 @@ def main():
         rules = [r for r in yaml.load_all((HERE / "all_rules.yml").read_text(encoding="utf-8"), Loader=loader) if r]
     agent = (HERE / "agent.py").read_text(encoding="utf-8")
     start, stop = agent.index(BEGIN), agent.index(END)
-    ours = set(re.findall(r'"id": "([0-9a-f]{8})-', agent[:start]))
-    packed, dropped = [], collections.Counter()
-    for r in rules:
+    import our_rules
+    ours = {r["id"][:8] for r in our_rules.RULES}
+    packed = [convert_ours(r) for r in our_rules.RULES if r.get("enabled", True)]
+    dropped = collections.Counter()
+    sources = re.findall(r"^# source: (\S+)", (HERE / "all_rules.yml").read_text(encoding="utf-8"), re.M)
+    assert len(sources) == len(rules)
+    for r, path in zip(rules, sources):
         try:
             if r["id"][:8] in ours:
-                raise ValueError("hand-tuned version in agent.py")
+                raise ValueError("tuned version in our_rules.py")
+            if path.startswith("rules-emerging-threats"):
+                raise ValueError("a single CVE, campaign or malware family")
+            if r["title"] in DISABLED:
+                raise ValueError("switched off")
             packed.append(convert(r))
         except (ValueError, re.error) as e:
             dropped[str(e) if isinstance(e, ValueError) else f"bad regex: {e}"] += 1
-    packed.sort(key=lambda r: (r[4], str(r[5]), r[7], r[0]))                # similar rules compress better
+    if len({r[0] for r in packed}) != len(packed):
+        sys.exit("two rules have the same title: " + str([t for t, n in collections.Counter(
+            r[0] for r in packed).items() if n > 1]))
+    packed.sort(key=lambda r: (r[4], r[3], r[0]))                           # similar rules compress better
     # Columns, not rows, for the same reason.
     data = json.dumps(list(zip(*packed)), separators=(",", ":"), ensure_ascii=False).encode()
-    blob = base64.b85encode(lzma.compress(data, format=lzma.FORMAT_ALONE, preset=9 | lzma.PRESET_EXTREME)).decode()
+    blob = base64.b85encode(lzma.compress(data, format=lzma.FORMAT_ALONE, filters=[
+        {"id": lzma.FILTER_LZMA1, "preset": 9 | lzma.PRESET_EXTREME, "lc": 4, "lp": 0, "pb": 0}])).decode()
     lines = "\n".join(f'    "{blob[i:i + 110]}"' for i in range(0, len(blob), 110))
     agent = agent[:start] + f"{BEGIN}\nPACKED = (\n{lines}\n)\n" + agent[stop:]
     size = len(agent.encode())
-    print(f"{len(rules)} rules read, {len(packed)} packed into {len(blob):,} characters")
+    print(f"{len(rules)} + {len(our_rules.RULES)} rules read, {len(packed)} packed into {len(blob):,} characters")
     for why, n in dropped.most_common():
         print(f"  dropped {n:>4}: {why}")
     print(f"agent.py: {size:,} bytes")

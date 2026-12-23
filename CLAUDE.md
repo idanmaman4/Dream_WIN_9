@@ -17,6 +17,7 @@ python -m unittest test_agent                                            # all r
 python -m unittest test_agent.Rules.test_every_rule_compiles             # a single test
 python local_range.py check [--rule bcdedit]                             # every rule against a capture in data/, plus a planted sample
 python build_rules.py                                                    # repack all_rules.yml into agent.py (needs PyYAML, dev only)
+python score_sets.py [set_01 ...]                                         # rules against the generated attacks and their answer keys
 python local_range.py run [--plant none]                                 # the whole agent.py against a capture, with a stand-in model
 python agent.py --check-rules --api $RANGE_API --token $TOKEN            # what each rule sees on a range: no actions, no model calls
 
@@ -54,15 +55,21 @@ sha256sum agent.py
 
 The loop in `skeleton_agent.py` `main()`: `gather_evidence(client)` → if the evidence JSON changed since last round, `decide_anthropic()` runs a tool-use loop (up to 4 model calls) → `run_tool()` maps tool calls to `RangeClient` actions → `score()` → `scorecard()` to check whether the run has ended (HTTP 409 means still live).
 
-In the skeleton `gather_evidence` is an empty stub. In `agent.py` it runs `LeadEngine` over two rule sets: `RULES` (20 hand-tuned Sigma rules as readable dicts, format documented above the list) and `PACKED` (about 1,450 rules from `all_rules.yml`, compressed). Never edit `PACKED`: change `build_rules.py` or `all_rules.yml` and rebuild. Switch any rule off by putting the first 8 characters of its id in `DISABLED`.
+In the skeleton `gather_evidence` is an empty stub. In `agent.py` it runs `LeadEngine` over about 900 packed Sigma rules (`PACKED`, at the end of the file). Never edit `PACKED`. The sources are:
+
+- `our_rules.py`: 20 tuned SigmaHQ rules for the encryption phase and 24 of our own (`a00000..`) for the steps before it, as readable dicts; format at the top of the file. Not uploaded.
+- `all_rules.yml`: SigmaHQ rules. `build_rules.py` keeps those that can fire on this range; tune with `LOGGED`, `MAX_CHARS`, `KEEP` and `DISABLED` there.
+
+After changing either, run `build_rules.py`, then the tests. It refuses to write an `agent.py` over 120,000 bytes (our own target; the upload limit is 256 KB).
 
 How the engine works:
 
 - Each round it makes one count per log feed (`FEEDS`), and downloads only the records added since last round, once for all rules. The cursor starts at the live day (day 8).
-- The baseline is never downloaded. When a rule fires, the server is asked (`contains` + `until`) if the same thing happened on a baseline day; if so it is routine and dropped. Packed rules compare with any host, `RULES` only with the same host and user.
+- The baseline is never downloaded. When a rule fires, the server is asked (`contains` + `until`) if the same thing happened on a baseline day; if so it is routine and dropped. On any host counts, except for rules without `"routine": "any host"` in `our_rules.py`: those need the same host and user.
 - `needles` are strings of which any match must contain at least one; they rule out most rules before their tests run.
 - Each rule raises one lead per host, and rules firing on the same record share one lead. The returned list must stay unchanged until there is a new lead, because any change triggers a paid model call.
-- Every rule in `RULES` needs a malicious sample in `test_agent.py`. `SYSTEM` is the other lever. The model sees only the returned evidence, and each `decide` call starts a new conversation with no memory of earlier actions.
+- A lead's `contacted` lists outside addresses the same process used (`_note_contact`), so the model can find what to block.
+- Every rule in `our_rules.py` needs a malicious sample in `test_agent.py`. `SYSTEM` is the other lever. The model sees only the returned evidence, and each `decide` call starts a new conversation with no memory of earlier actions.
 
 Skeleton behaviours to handle when building on it:
 
@@ -89,6 +96,10 @@ Full formulas are in `Scoring Reference — AI Cyber Range.pdf`; action costs ar
 `fetch_logs.py` downloads a range's logs into `data/<UTC time>/` (GETs only, but pulls count against query efficiency on a live run). `20261223T124101Z-attack` is the live day of that same world with an intrusion in it; its manifest's `base` names the capture holding its baseline, and `local_range.py` joins them. The two older captures are the same world and hold no visible attack: 7 baseline days (2026-11-05 to 11-11) plus the first hours of the live day. `20261223T120903Z` is partial (no manifest, sysmon/eventlog/network capped at 50,000). Use them for false-positive checks, not to prove detection.
 
 Facts from them: records use snake_case fields under `results`; pages are capped at 2000; `contains` is case-insensitive over the whole record, key names included, with single backslashes; `event_id` takes one integer; `host` in logs is the hostname (`HR-WS-962`), while actions take the id (`WKS01`), so map through `hosts()`. The attack capture has sysmon 13 (`target_object`, `details`, `event_type`) and eventlog 4799. The older two contain no sysmon 13, and none has eventlog 1102 / 5136 / 5145, so field names for those are unverified.
+
+## Generated attacks
+
+`attack_sets/` (a teammate's) holds 22 synthetic live days with answer keys; read its README first. Don't tune on sets 17 to 22, and never let the agent read `answers/`. `attack_sets/detect_check.py` expects an older `agent.py` with other classes; use `score_sets.py`. `raw_data/` is the raw form of the same clean export.
 
 ## Submissions folder
 
