@@ -62,7 +62,7 @@ In the skeleton `gather_evidence` is an empty stub. In `agent.py` it runs `LeadE
 - `our_rules.py`: 20 tuned SigmaHQ rules for the encryption phase and 24 of our own (`a00000..`) for the steps before it, as readable dicts; format at the top of the file. Not uploaded.
 - `all_rules.yml`: SigmaHQ rules. `build_rules.py` keeps those that can fire on this range; tune with `LOGGED`, `MAX_CHARS`, `KEEP` and `DISABLED` there.
 
-After changing either, run `build_rules.py`, then the tests. It refuses to write an `agent.py` over 120,000 bytes (our own target; the upload limit is 256 KB).
+After changing either, run `build_rules.py`, then the tests. It refuses to write an `agent.py` over 130,000 bytes (our own target; the upload limit is 256 KB).
 
 How the engine works:
 
@@ -71,7 +71,8 @@ How the engine works:
 - `needles` are strings of which any match must contain at least one; they rule out most rules before their tests run.
 - Each rule raises one lead per host, and rules firing on the same record share one lead. The returned list must stay unchanged until there is a new lead, because any change triggers a paid model call.
 - A lead's `contacted` lists outside addresses the same process used (`_note_contact`), so the model can find what to block.
-- Every rule in `our_rules.py` needs a malicious sample in `test_agent.py`. `SYSTEM` is the other lever. The model sees only the returned evidence, and each `decide` call starts a new conversation with no memory of earlier actions.
+- Every rule in `our_rules.py` needs a malicious sample in `test_agent.py`. `SYSTEM` is the other lever. Each `decide` call is a new conversation: the model sees the evidence, each lead host's artifacts (`with_artifacts`), and what it did before (`Memory`, which also re-checks whether killed or removed things came back).
+- `run_tool` refuses to isolate the DC, and `shutdown_all` is not offered.
 
 Skeleton behaviours to handle when building on it:
 

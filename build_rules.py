@@ -21,7 +21,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 BEGIN, END = "# >>> PACKED RULES (made by build_rules.py, do not edit)", "# <<< PACKED RULES"
-LIMIT = 120_000             # bytes for the whole of agent.py
+LIMIT = 130_000             # bytes for the whole of agent.py
 MAX_CHARS = 900             # longest logic, as JSON, that is worth its space...
 KEEP = {"Suspicious Microsoft Office Child Process", "System File Execution Location Anomaly",      # ...except these
         "Suspicious Process By Web Server Process", "Suspicious Web Server Child Process Hacking Activity",

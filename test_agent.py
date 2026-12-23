@@ -1,7 +1,15 @@
 """Offline tests for agent.py's detection rules: python -m unittest test_agent"""
 import base64
+import contextlib
+import http.client
+import io
+import json
+import os
 import pathlib
+import sys
 import unittest
+import urllib.error
+from unittest import mock
 
 import agent
 import build_rules
@@ -307,7 +315,7 @@ class Packed(unittest.TestCase):
         self.assertGreater(len(agent.all_rules(problems.append)), 800)
         self.assertEqual(problems, [])
         self.assertEqual(len({r.id for r in ALL}), len(ALL))
-        self.assertLess(pathlib.Path(agent.__file__).stat().st_size, 120_000)
+        self.assertLess(pathlib.Path(agent.__file__).stat().st_size, build_rules.LIMIT)
 
     def test_samples(self):
         child = proc("powershell.exe -w hidden")
@@ -352,6 +360,162 @@ class Packed(unittest.TestCase):
         self.assertTrue(hit("F|cidr", ["10.0.0.0/8", "::1/128"], "10.1.2.3"))
         self.assertFalse(hit("F|cidr", "10.0.0.0/8", "11.1.2.3"))
         self.assertFalse(hit("F|cidr", "10.0.0.0/8", "not an ip"))
+
+
+def tool(name, **args):
+    return {"content": [{"type": "tool_use", "id": "t1", "name": name, "input": args}]}
+
+
+STOP = {"content": []}
+
+
+class Loop(unittest.TestCase):
+    """main() with a scripted model: each reply is returned, or raised if it is an exception."""
+
+    def play(self, replies, rounds, later=(), host=None):
+        world = FakeRange(proc("vssadmin.exe delete shadows"))
+        world.acted, asked, replies = [], [], iter(replies)
+        world.host = host or (lambda name: {
+            "autoruns": [{"artifact_id": "art-1", "type": "run_key", "name": "Upd", "command": "C:\\x\\upd.exe"}],
+            "scheduled_tasks": [{"artifact_id": "art-2", "type": "scheduled_task", "name": "\\T", "path": "C:\\y.exe"}],
+            "services": [], "processes": [{"pid": 1}]})
+        world.block_ioc = lambda ioc: world.acted.append(ioc) or {"ok": True}
+        world.remove_persistence = lambda *a: world.acted.append(a) or {"ok": True}
+        world.report_ai_usage = lambda *a: {}
+        world.scorecard = mock.Mock(side_effect=agent.RangeError("409"))
+        scores = []
+
+        def score():
+            scores.append(1)
+            if len(scores) == 1:
+                world.add(*later)
+            return {"live_score": 1, "max_live_score": 50, "availability_now": 1}
+        world.score = score
+
+        def post(url, headers, body):
+            asked.append(json.loads(json.dumps(body))["messages"])
+            reply = next(replies)
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+        clock = iter(range(0, 100000, 60))
+        with mock.patch.multiple(agent, RangeClient=lambda *a, **k: world, _post=post, _engine=None,
+                                 load_dotenv=lambda: None), \
+                mock.patch.object(agent.time, "sleep"), \
+                mock.patch.object(agent.time, "monotonic", lambda: next(clock)), \
+                mock.patch.dict(os.environ, ANTHROPIC_API_KEY="x"), \
+                mock.patch.object(sys, "argv", ["agent.py", "--iterations", str(rounds)]), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            agent.main()
+        self.assertEqual(len(scores), rounds, out.getvalue())
+        return world, asked, out.getvalue()
+
+    def test_every_kind_of_model_failure_is_survived_and_retried(self):
+        for failure in (urllib.error.HTTPError("u", 529, "busy", {}, None), urllib.error.URLError("down"),
+                        TimeoutError("slow"), http.client.IncompleteRead(b""), ValueError("not json"),
+                        {"content": [None]}):
+            with self.subTest(repr(failure)):
+                world, asked, _ = self.play([failure, tool("block_ioc", ioc="203.0.113.7"), STOP], rounds=3)
+                self.assertEqual(world.acted, ["203.0.113.7"])
+                self.assertEqual(len(asked), 3)             # failed, asked again, then not a third time
+
+    def test_a_retry_is_told_what_was_already_done(self):
+        _, asked, _ = self.play([tool("block_ioc", ioc="203.0.113.7"), TimeoutError(), STOP], rounds=3)
+        self.assertNotIn("earlier actions", asked[0][0]["content"])
+        self.assertIn('oldest first:\n["block_ioc {\\"ioc\\":\\"203.0.113.7\\"} -> accepted: {\\"ok\\":true}"]', asked[2][0]["content"])
+
+    def test_leads_stay_new_until_the_model_was_asked(self):
+        later = [proc("bcdedit.exe /set {default} recoveryenabled No")]
+        for first, new in ((TimeoutError(), 2), (STOP, 1)):
+            with self.subTest(first):
+                _, asked, _ = self.play([first, STOP], rounds=2, later=later)
+                self.assertEqual(asked[1][0]["content"].count('"new":true'), new)
+
+    def test_the_model_gets_artifact_ids_and_can_remove_one(self):
+        world, asked, _ = self.play([tool("remove_persistence", host="WKS01", artifact_id="art-1"), STOP], rounds=2)
+        self.assertEqual(world.acted, [("WKS01", "art-1")])
+        sent = json.loads(asked[0][0]["content"].split("\n", 1)[1])
+        self.assertEqual(sent[0]["artifacts"], ["art-1 run_key Upd: C:\\x\\upd.exe", "art-2 scheduled_task \\T: C:\\y.exe"])
+
+    def test_later_decisions_know_earlier_actions_and_refusals(self):
+        later = [proc("bcdedit.exe /set {default} recoveryenabled No")]
+        _, asked, _ = self.play([tool("block_ioc", ioc="203.0.113.7"), tool("isolate", host="NOPE"), STOP, STOP],
+                                rounds=2, later=later)
+        self.assertIn("203.0.113.7", asked[3][0]["content"])
+        self.assertIn("FAILED: refused: no such host", asked[3][0]["content"])
+
+    def test_the_model_is_asked_again_when_something_comes_back(self):
+        def details(ids):
+            def host(name):
+                i = next(ids)
+                return {"autoruns": [{"artifact_id": i, "type": "run_key", "name": "Upd", "command": "C:\\x.exe"}] if i else []}
+            return host
+        remove = tool("remove_persistence", host="WKS01", artifact_id="art-1")
+        _, asked, _ = self.play([remove, STOP, STOP], rounds=8,
+                                host=details(iter(["art-1", None, "art-9", "art-9"])))
+        self.assertEqual(len(asked), 3)
+        self.assertIn("art-1 is there again as art-9 (run_key Upd: C:\\\\x.exe)", asked[2][0]["content"])
+        self.assertNotIn('"new":true', asked[2][0]["content"])
+        looks = mock.Mock(side_effect=details(iter(["art-1"] + [None] * 50)))
+        _, asked, _ = self.play([remove, STOP], rounds=20, host=looks)
+        self.assertEqual((len(asked), looks.call_count), (2, 1 + agent.Memory.CHECKS))     # gone: no news, looks end
+
+    def test_memory_ignores_twins_and_gives_up_on_an_unreadable_host(self):
+        def running(*pids):
+            return {"processes": [{"pid": p, "name": "a.exe", "command_line": "a.exe"} for p in pids]}
+
+        def killed(*before):
+            memory, client = agent.Memory(), mock.Mock()
+            client.host.return_value = running(*before)
+            memory.look(client, "WKS01")
+            memory.note("kill_process", {"host": "WKS01", "pid": 42}, {"ok": True})
+            client.host.reset_mock()
+            return memory, client
+        clock = iter(range(0, 100000, 60))
+        with mock.patch.object(agent.time, "monotonic", lambda: next(clock)), \
+                contextlib.redirect_stdout(io.StringIO()):
+            memory, client = killed(42, 43)
+            client.host.return_value = running(43)
+            self.assertFalse(memory.check(client))
+            client.host.return_value = running(43, 77)
+            self.assertTrue(memory.check(client))
+            self.assertIn("42 is there again as 77", memory.back[0])
+            memory, client = killed(42)                     # still running: the kill did nothing
+            self.assertTrue(memory.check(client) or memory.check(client))
+            memory, client = killed(42)
+            client.host.side_effect = agent.RangeError("404")
+            for _ in range(50):
+                memory.check(client)
+            self.assertEqual(client.host.call_count, agent.Memory.CHECKS)
+
+    def test_an_address_found_late_is_passed_on_once(self):
+        later = conn("C:\\Windows\\System32\\vssadmin.exe", "203.0.113.7", 443)
+        later[2]["ProcessId"] = 42
+        _, asked, _ = self.play([STOP, STOP], rounds=4, later=[later])
+        self.assertEqual(len(asked), 2)
+        self.assertNotIn("203.0.113.7", asked[0][0]["content"])
+        lead = json.loads(asked[1][0]["content"].split("\n", 1)[1])[0]["leads"][0]
+        self.assertEqual((lead["contacted"], lead["new"]), (["203.0.113.7"], True))
+
+    def test_harmful_actions_are_refused(self):
+        self.assertNotIn("shutdown_all", [t[0] for t in agent.TOOLS])
+        client = mock.Mock()
+        client.hosts.return_value = [{"id": "DC01", "hostname": "DC01-4", "role": "dc", "ip": "10.0.0.10"},
+                                     {"id": "WKS01", "hostname": "HR-WS-1", "role": "workstation", "ip": "10.0.0.11"}]
+        for name in ("DC01", "dc01-4", " DC01-4.corp.local", "10.0.0.10", "DC", "", None):
+            self.assertIn("refused", agent.run_tool(client, "isolate", {"host": name}, print)["error"])
+        self.assertIn("error", agent.run_tool(client, "shutdown_all", {}, print))
+        client.isolate.assert_not_called()
+        client.shutdown_all.assert_not_called()
+        for name in ("WKS01", "HR-WS-1", "hr-ws-1.corp.local"):
+            agent.run_tool(client, "isolate", {"host": name}, lambda m: None)
+        self.assertEqual(client.isolate.call_count, 3)
+
+    def test_without_host_details_the_model_is_still_asked(self):
+        for bad in (mock.Mock(side_effect=agent.RangeError("500")), lambda name: None):
+            _, asked, _ = self.play([STOP], rounds=2, host=bad)
+            self.assertEqual(len(asked), 1)
+            self.assertNotIn('"artifacts"', asked[0][0]["content"])
 
 
 if __name__ == "__main__":
