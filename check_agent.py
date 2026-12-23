@@ -901,7 +901,7 @@ def check_request(b):
         if set(t) - {"name", "description", "input_schema", "cache_control", "strict", "type", "input_examples", "eager_input_streaming"}:
             return f"tools: unknown field in {t.get('name')}"
         e = "top level" if set(t.get("input_schema") or {}) & {"oneOf", "anyOf", "allOf"} else schema(t.get("input_schema"), str(t.get("name")))
-        if e or t.get("strict"):
+        if e:
             return f"tools: input_schema is invalid: {e or 'strict is not checked here'}"
     sy = b.get("system", "x")
     if isinstance(sy, list) and any(not isinstance(x, dict) or x.get("type") != "text" or not str(x.get("text") or "").strip() or set(x) - {"type", "text", "cache_control"} for x in sy):

@@ -48,9 +48,9 @@ LABEL = re.compile(r"[A-Za-z0-9 _.-]{2,40}")
 
 
 class Attacker:
-    def __init__(self, sim, seconds, emit, entry=None):
+    def __init__(self, sim, seconds, emit, entry=None, seed=None, brief=""):
         """Takes a player's own copy of the simulator and replaces the recorded attack by an empty one."""
-        self.sim, self.emit, self.rng = sim, emit, random.Random()
+        self.seed = seed if seed is not None else random.randrange(10 ** 6); self.sim, self.emit, self.rng, self.brief = sim, emit, random.Random(self.seed), brief
         web = {x[2] for x in sim.old if x[1] == "weblogs"} & set(sim.info); self.known_as = {}                    # programs of the normal week: path and hash
         for x in sim.old:
             if x[1] == "sysmon" and x[3] == 1: r = json.loads(x[4]); self.known_as.setdefault(r["image"].rsplit("\\", 1)[-1].lower(), (r["image"], r.get("hashes")))
@@ -65,7 +65,7 @@ class Attacker:
         t0 = secs(self.T["break_in"][0][0]) - 300; t1 = t0 + 16 * 3600
         sim.live = [x for x in sim.live if x[8] is None and secs(x[0]) <= t1]
         sim.lab = dict(copy.deepcopy({k: v for k, v in sim.lab.items() if k != "stages"}), attacked_hosts=[], accounts=[], indicators=[], stages=[{"name": WORDS[k][0], "technique": WORDS[k][1], "records": {}, "start": stamp(t0)} for k in ORDER])
-        sim.obj, sim.chan, sim.total = ORDER.index("run_ransomware"), {}, collections.Counter()
+        sim.obj, sim.chan, sim.total, sim.inert, sim.shared, sim.assist, sim.roll = ORDER.index("run_ransomware"), {}, collections.Counter(), set(), set(), False, collections.defaultdict(list)
         sim.S, sim.P = [t0, t1], [0., float(t1 - t0)]; sim.speed = (t1 - t0) / float(seconds)
         self.id, self.seen, self.known, self.ready, self.log = 900000, {}, set(), False, []
         ws = [h["hostname"] for h in sim.hosts if h["role"] == "workstation"]; kind = entry or self.rng.choice(("web", "mail"))
@@ -83,25 +83,16 @@ class Attacker:
             self.seen[i] = "refused" if refused else ok
             r, h = x[7], x[2]; pic = str(r.get("image")).rsplit("\\", 1)[-1].lower()
             for k in sim.used: sim.used[k] -= self.entry_ip                                  # the web client's address is an indicator, not a connection the implant lives on
-            if ok and x[1] == "sysmon":
-                if x[3] == 1 and pic == "werfault.exe": sim.procs[h] = [p for p in sim.procs[h] if p["pid"] != r["process_id"]]      # ends by itself
-                if x[3] == 3 and pic in INSIDE and h in sim.foot: self.deep.add(h)
-                if x[3] == 13 and "currentversion\\run" in str(r.get("target_object")).lower():       # real host pages list the run key as an artifact of its own
-                    n = r["target_object"].split("\\Run\\", 1)[-1].strip("\\"); old = next((a for a in sim.arts[h] if a["type"] == "run_key" and a["name"] == n and a["artifact_id"] not in sim.gone), None)
-                    if old: old["command"] = old["path"] = r["details"]
-                    else: sim.aid += 7; sim.arts[h].append({"artifact_id": "art-%d" % sim.aid, "type": "run_key", "name": n, "command": r["details"], "path": r["details"]})
+            if ok and x[1] == "sysmon" and x[3] == 3 and pic in INSIDE and h in sim.foot: self.deep.add(h)
             return ok
         sim.attack = attack
-        alive0, detail0 = sim.alive, sim.detail
+        alive0 = sim.alive
 
         def alive(h):
             """Seen on a real run (extreme1): with the implant inside a trusted program, removing both ways back did not evict; the machine had to be isolated or its connections cut."""
             if h in self.deep and h in sim.foot and h not in sim.iso and sim.used[h]: return bool(sim.used[h] - sim.closed)
             return alive0(h)
 
-        def detail(h):
-            d = detail0(h); keys = [a for a in d["scheduled_tasks"] if a.get("type") == "run_key"]
-            d["scheduled_tasks"] = [a for a in d["scheduled_tasks"] if a not in keys]; d["autoruns"] = d.get("autoruns", []) + keys; return d
         self.plan, self.due = {}, {}; advance0 = sim.advance
 
         def advance():
@@ -112,7 +103,7 @@ class Attacker:
                 if sim.over or sim.won or not gone or h not in self.deep or not alive(h): self.due.pop(h, None); continue
                 if sim.real() < self.due.setdefault(h, sim.real() + REPLANT): continue
                 self.due.pop(h); sim.arts[h] = [a for a in sim.arts[h] if a not in gone]; self.plant_again(h, *args)
-        sim.alive, sim.detail, sim.advance = alive, detail, advance
+        sim.alive, sim.advance = alive, advance
 
     def address(self):
         while True:
@@ -132,6 +123,7 @@ class Attacker:
             ends = {s.ip[r[k]] for k in ("ip_address", "client_ip", "id.orig_h", "src_ip", "source_ip", "id.resp_h", "dst_ip", "destination_ip") if r.get(k) in s.ip} | ({r["host"]} & set(s.info))
             y = (r["timestamp"], x[1], r["host"], r.get("event_id"), raw, raw.lower().replace("\\\\", "\\"), ends, r if move else None, ORDER.index(move) if move else None)
             self.group[self.id] = ids[0] if ids else self.id
+            if move == "run_ransomware": s.roll[r["host"]].append(y)
             s.live.insert(max(s.pos, bisect.bisect_right([z[0] for z in s.live], y[0])), y); ids.append(self.id)
         return ids
 
@@ -183,14 +175,14 @@ class Attacker:
             h = self.host(m.get("host"), False)
             if h not in self.openings: raise ValueError("that machine is not one of your openings: " + ", ".join(self.openings))
             if h in self.web:                                                   # through the web application, as in most recorded real runs
-                path, cmd = self.rng.choice(WEB); ip = self.address(); self.entry_ip.add(ip); self.run_as[h] = "svc_web"; lab["attacked_hosts"].append(h); w3 = S32 + "inetsrv\\w3wp.exe"; cmd = 'powershell -NoLogo -NoProfile -Command "%s"' % cmd
+                path, cmd = self.rng.choice(WEB); ip = self.address(); self.entry_ip.add(ip); s.inert.add(ip); self.run_as[h] = "svc_web"; lab["attacked_hosts"].append(h); w3 = S32 + "inetsrv\\w3wp.exe"; cmd = 'powershell -NoLogo -NoProfile -Command "%s"' % cmd
                 return "breaks in on the web server %s through %s, from %s" % (h, path, ip), self.inject(k, {"\0": ""}, [
                     row("sysmon", {"host": h, "channel": SYS, "event_id": 1, "image": PS, "parent_image": w3, "command_line": cmd, "user": "CORP\\svc_web", "process_id": 1, "parent_process_id": 2, "hashes": self.program("powershell.exe")[1]}),
                     row("eventlog", {"host": h, "channel": SEC, "event_id": 4688, "new_process_name": PS, "parent_process_name": w3, "command_line": cmd, "subject_user": "CORP\\svc_web", "new_process_id": 1}),
                     row("firewall", {"host": "fw-01", "action": "allow", "src_ip": ip, "src_port": self.rng.randint(2000, 64000), "dst_ip": info[h]["ip"], "dst_port": 443, "protocol": "tcp", "direction": "outbound", "rule": "allow-web-inbound", "application": "ssl"})]
                     + [row("weblogs", {"host": h, "remote_ip": ip, "method": m2, "path": path, "status": 200, "bytes": z, "user_agent": AGENT, "referer": "-"}) for m2, z in (("POST", 312), ("GET", 44))]
                     + [row("network", {"log": "http", "host": "zeek-sensor", "id.orig_h": ip, "id.resp_h": info[h]["ip"], "host_header": "app.corp.local", "uri": path, "method": "GET", "user_agent": AGENT, "status_code": 200})])
-            p, c2, u = exe("odbcconf.exe").lower(), self.address(), self.who(h); lab["attacked_hosts"].append(h); real, z = self.program(p)
+            p, c2, u = exe("odbcconf.exe").lower(), self.address(), self.who(h); s.inert.add(c2); lab["attacked_hosts"].append(h); real, z = self.program(p)
             f = self.rng.choice(("invoice", "report", "schedule", "minutes")) + str(self.rng.randint(10, 99)) + ".dat"
 
             def fix(r):
@@ -236,7 +228,7 @@ class Attacker:
             f = self.home[self.v["srv"]]; u = known[u]; lab["accounts"].append("CORP\\" + u); lab["attacked_hosts"].append(b); svc = m.get("method") == "service"; name = exe("MicrosoftEdgeUpdateCore.exe")
             self.deep.discard(b); self.plan.pop(b, None); self.run_as[b] = u
             for z in (s.foot, s.parent): z.pop(b, None)                 # a machine that was cleaned can be entered again
-            s.used.pop(b, None); s.procs.pop(b, None); s.arts.pop(b, None)
+            s.used.pop(b, None); s.arts.pop(b, None)
 
             def fix(r):
                 if svc and "WmiPrvSE" in str(r.get("parent_image")): r["parent_image"] = "C:\\Windows\\System32\\services.exe"
@@ -275,9 +267,22 @@ class Attacker:
         s = self.sim; mine = [h for h in s.foot if s.alive(h)]; lost = [h for h in s.foot if h not in mine]
         kind = lambda r: ", ".join("%s (%s)" % (h["hostname"], h["user"]) for h in s.hosts if (h["role"] == r if r != "server" else h["role"] not in ("workstation", "dc")))
         left = int(s.P[-1] / s.speed - s.real())
-        return "Your openings: %s\nDomain controller: %s\nServers: %s\nWorkstations: %s\nYou hold: %s\nLost: %s\nPasswords you know: %s\nRansomware prepared: %s\nTime left: %d seconds; each answer of yours costs about 5\nHISTORY\n%s\n\nYour next move or moves?" % (
+        return "Your openings: %s\nDomain controller: %s\nServers: %s\nWorkstations: %s\nYou hold: %s\nLost: %s\nPasswords you know: %s\nRansomware prepared: %s\nWhat the defender did so far (second: action target): %s\nTime left: %d seconds; each answer of yours costs about 5\nHISTORY\n%s\n\nYour next move or moves?" % (
             ", ".join(self.openings) + (" (web server)" if self.openings[0] in self.web else ""), s.dc, kind("server"), kind("workstation"), ", ".join("%s (%s)" % (h, "own connection" if s.used[h] - s.closed else "depends on " + str(s.parent.get(h))) for h in mine) or "nothing yet", ", ".join(lost) or "nothing",
-            ", ".join(sorted(self.known)) or "none", "yes" if self.ready else "no", left, "\n".join(self.log[-24:]) or "none")
+            ", ".join(sorted(self.known)) or "none", "yes" if self.ready else "no", "; ".join("%d: %s %s" % (a["real"], a["action"], a["target"]) for a in s.acts[-30:]) or "nothing", left, "\n".join(self.log[-24:]) or "none")
+
+    def again(self, script, going):
+        """The same game once more: the moves of a saved game at the same seconds, whatever the defender does now."""
+        for m, at in script:
+            while going() and self.sim.real() < at: time.sleep(.1)
+            if not going(): return
+            try:
+                with self.sim.lock: say, ids = self.play(m)
+            except (ValueError, KeyError, TypeError) as e: self.emit({"t": "red_move", "text": "Not possible: %s" % e, "ok": False, "move": m}); continue
+            time.sleep(4 if m["move"] == "wait" else 2.2)
+            with self.sim.lock: self.sim.advance(); ok, note = self.outcome(m, ids)
+            self.emit({"t": "red_move", "text": say, "ok": ok, "note": note, "ttp": WORDS.get(m["move"], ("", ""))[1], "move": m, "sec": at})
+        while going(): time.sleep(.5)
 
     def run(self, ask, model, going):
         """Until the game ends: the model picks, the simulator plays, the model hears what came of it."""
@@ -286,7 +291,7 @@ class Attacker:
             n += 1; t = time.time(); text = []
             with self.sim.lock: view = self.view()
             self.emit({"t": "red_start", "n": n, "prompt": view})
-            try: end = ask(model, SYSTEM, view, lambda k, x: self.emit({"t": "red_delta", "n": n, "kind": k, "text": x}), 45)
+            try: end = ask(model, SYSTEM + self.brief, view, lambda k, x: self.emit({"t": "red_delta", "n": n, "kind": k, "text": x}), 45)
             except (RuntimeError, OSError) as e:
                 bad += 1; self.emit({"t": "red_end", "n": n, "ms": int((time.time() - t) * 1000), "error": str(e)[:200]})
                 if bad > 2: return "The attacker model does not answer."
@@ -301,11 +306,12 @@ class Attacker:
             bad = 0
             for m in moves:
                 if not going(): return
+                at = round(self.sim.real(), 1)
                 try:
                     with self.sim.lock: say, ids = self.play(m)
                 except (ValueError, KeyError, TypeError) as e:
                     self.log.append("%s: not possible, %s" % (json.dumps(m)[:120], e)); self.emit({"t": "red_move", "text": "Not possible: %s" % e, "ok": False}); break
                 time.sleep(4 if m["move"] == "wait" else 2.2)
                 with self.sim.lock: self.sim.advance(); ok, note = self.outcome(m, ids)
-                self.log.append("%s: %s" % (say, note)); self.emit({"t": "red_move", "text": say, "ok": ok, "note": note, "ttp": WORDS.get(m["move"], ("", ""))[1]})
+                self.log.append("%s: %s" % (say, note)); self.emit({"t": "red_move", "text": say, "ok": ok, "note": note, "ttp": WORDS.get(m["move"], ("", ""))[1], "move": m, "sec": at})
                 if not ok: break

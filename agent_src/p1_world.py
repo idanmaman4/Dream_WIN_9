@@ -109,8 +109,9 @@ class W:
             if other or s._low or (by and any(tot[k] < n for k, n in s.tot.items() if n)): s.say("[world] range restarted"); s.clear(); s._low = False
             d = {k[:10]: n for k, n in w_counts(st.get("by_day")).items() if re.match(r"\d{4}-\d\d-\d\d", k)}
             if d and not s.day:
-                s.day = max(d); v = sorted(d.values())
-                if len(d) > 2 and d[s.day] > v[len(v) // 2] / 2.0:      # a full last day is still a normal day: nothing live yet, the live day comes next
+                k = sorted(d); v = sorted(d[x] for x in k[:7]); m = v[len(v) // 2] / 2.0; s.day = k[-1]
+                if len(k) > 7 and all(d[x] > m for x in k[:7]): s.day = k[7]      # 7 normal days, then the live day. The newest date is wrong once log time is past midnight
+                elif len(d) > 2 and d[s.day] > m:      # a full last day is still a normal day: nothing live yet, the live day comes next
                     s.day = (datetime.date.fromisoformat(s.day) + datetime.timedelta(1)).isoformat()
             if not s.day: return []
             if d: s.nd = sum(k < s.day for k in d)

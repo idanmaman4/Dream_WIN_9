@@ -119,8 +119,9 @@ class W:
             if other or s._low or (by and any(tot[k] < n for k, n in s.tot.items() if n)): s.say("[world] range restarted"); s.clear(); s._low = False
             d = {k[:10]: n for k, n in w_counts(st.get("by_day")).items() if re.match(r"\d{4}-\d\d-\d\d", k)}
             if d and not s.day:
-                s.day = max(d); v = sorted(d.values())
-                if len(d) > 2 and d[s.day] > v[len(v) // 2] / 2.0:      # a full last day is still a normal day: nothing live yet, the live day comes next
+                k = sorted(d); v = sorted(d[x] for x in k[:7]); m = v[len(v) // 2] / 2.0; s.day = k[-1]
+                if len(k) > 7 and all(d[x] > m for x in k[:7]): s.day = k[7]      # 7 normal days, then the live day. The newest date is wrong once log time is past midnight
+                elif len(d) > 2 and d[s.day] > m:      # a full last day is still a normal day: nothing live yet, the live day comes next
                     s.day = (datetime.date.fromisoformat(s.day) + datetime.timedelta(1)).isoformat()
             if not s.day: return []
             if d: s.nd = sum(k < s.day for k in d)
@@ -2219,9 +2220,12 @@ def b_act(w, C, inp):
     return "\n".join(res) or "no decisions", bad, new
 
 
+b_LATER = re.compile("address seen once|wait for more|not known yet|check failed|cannot check")   # true only for now: must not close the act for good
+
+
 def b_ref(k, lab, why, res):
     S = b_S
-    S["ref"][k] = S["ref"].get(k, 0) + 1
+    S["ref"][k] = S["ref"].get(k, 0) + (not b_LATER.search(why))
     S["n"]["refused"] += 1
     one = S["ref"][k] < 2
     S["n"]["dropped"] += not one
@@ -2353,7 +2357,7 @@ def b_fall(w, C, fast=False):
         new = new or n
         cut = {x["args"].get("host") for i, x in enumerate(L) if x["act"] == "isolate" and out[i][0] == "ok"}
         for i, x in enumerate(L):
-            if out[i][0] == "refused":
+            if out[i][0] == "refused" and not b_LATER.search(out[i][1]):
                 S["ref"][x["key"]] = S["ref"].get(x["key"], 0) + 1
     return new
 
@@ -2679,8 +2683,11 @@ def main():
             except Exception as e:
                 S["err"] = S.get("err", 0) + 1
                 print("round %d: pull %s %s" % (n, type(e).__name__, b_cl(e, 160)), flush=True)
-            if S.pop("rst", None) or S.get("err", 0) != e0:   # reset or failed reads: drop the cases, act only after a full clean round
-                rs = S.get("err", 0) == e0
+            rst, bad = S.pop("rst", None), S.get("err", 0) != e0
+            S["skip"] = S.get("skip", 0) + 1 if bad else 0
+            if rst or bad and (S["skip"] < 3 or w.bad & {"sysmon", "eventlog"} or not w.hosts):   # reset or failed reads: drop the cases, act only after a full clean round. One log that stays broken must not stop the defence: from the third round on act with the rest
+                rs = not bad
+                tp = 0.0
                 C, A, S["F"], S["A"] = [], [], [], []
                 if rs:
                     for k in ("done", "ref", "rej", "wait", "sig", "bad", "hold", "wn", "ids", "dec", "more"):
