@@ -1,0 +1,15 @@
+[agent] model claude-haiku-5-5
+ERRS {}None
+FIND 2026-11-12T00:11:55Z [] A 0
+round 1: live 49.9/50.0 availability 1.0 | cases none | waiting 0
+round 2: live 49.8/50.0 availability 1.0 | cases none | waiting 0
+FIND 2026-11-12T00:18:00Z [(3, 'office_child', 'HR-WS-426'), (3, 'runkey', 'HR-WS-426')] A 14
+  [reflex] remove_persistence host=WKS13 artifact_id=art-6276 -> ok run_key '\IT\DesktopHourlyAgent' runs C:\ProgramData\Slack\Update\SlackUpdate.exe
+  [reflex] remove_persistence host=WKS13 artifact_id=art-6140 -> ok scheduled_task '\IT\DesktopHourlyAgent' runs C:\Program Files (x86)\NVIDIA Corporation\U..
+round 3: live 49.8/50.0 availability 1.0 | cases C1:0.96:persist | waiting 0
+  [ai] isolate host=WKS13 -> ok Foothold on HR-WS-426 with planted autorun; isolation evicts it
+  [ai] 6.3s calls 1 tokens 5889/1023 | proposed 1 verified 1 refused(unsupported) 0 | total 1/1/0
+  [verified facts] hosts WKS13 | indicators - | accounts -
+round 5: live 48.9/50.0 availability 0.96 | cases C1:0.96:persist | waiting 0
+run over - score_v2 96.7, outcome evicted. Stopping.
+[agent] end: {'proposed': 1, 'verified': 1, 'refused': 0, 'dropped': 0, 'auto': 2}, model calls 1 failed 0, tokens 5889/1023, query cost 18.4

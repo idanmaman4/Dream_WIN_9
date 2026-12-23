@@ -141,7 +141,7 @@ class Sim:
             if src in self.foot: self.used[src].add(ch)          # a channel blocked before its first use counts as cut
             return False
         actor = src or self.last; bad = set(self.lab["attacked_hosts"])
-        opens = [h for h in (src, host) if h in bad and h not in self.foot and st != self.obj and (h != self.dc or (h == host and ev in (4624, 4662, 4720))) and ev not in (4625, 4776)]
+        opens = [h for h in (src, host) if h in bad and h not in self.foot and st != self.obj and (h != self.dc or (h == host and ev in (4624, 4662, 4720))) and ev not in (4625, 4776, 4799)]
         par = next((h for h in (src, self.last) if h in self.foot), None)
         user = acct(r.get("target_user") if ev in (4624, 4672, 4768, 4769, 4776, 5140) else r.get("subject_user")) if kind == "eventlog" and ev != 4688 else ""
         if (not actor and not opens) or (self.dc in opens and not par): return False     # no living origin for this step

@@ -1,0 +1,685 @@
+{
+ "live_day": "2026-11-12",
+ "hosts": [
+  {
+   "id": "DC01",
+   "hostname": "DC01-1",
+   "os": "WindowsServer2022",
+   "role": "dc",
+   "ip": "10.207.66.10",
+   "isolated": false,
+   "encrypted": false,
+   "user": "Administrator",
+   "user_is_admin": true
+  },
+  {
+   "id": "SRV-FILE",
+   "hostname": "SRV-FILE01",
+   "os": "WindowsServer2019",
+   "role": "fileserver",
+   "ip": "10.207.66.30",
+   "isolated": false,
+   "encrypted": false,
+   "user": "svc_srvadmin",
+   "user_is_admin": true
+  },
+  {
+   "id": "SRV-WEB",
+   "hostname": "SRV-WEB01",
+   "os": "WindowsServer2019",
+   "role": "fileserver",
+   "ip": "10.207.66.31",
+   "isolated": false,
+   "encrypted": false,
+   "user": "svc_appadmin",
+   "user_is_admin": true
+  },
+  {
+   "id": "SRV-SQL",
+   "hostname": "SRV-SQL01",
+   "os": "WindowsServer2019",
+   "role": "fileserver",
+   "ip": "10.207.66.32",
+   "isolated": false,
+   "encrypted": false,
+   "user": "svc_sqladmin",
+   "user_is_admin": true
+  },
+  {
+   "id": "SRV-PRINT",
+   "hostname": "SRV-PRINT01",
+   "os": "WindowsServer2019",
+   "role": "fileserver",
+   "ip": "10.207.66.33",
+   "isolated": false,
+   "encrypted": false,
+   "user": "svc_printadmin",
+   "user_is_admin": true
+  },
+  {
+   "id": "SRV-MGMT",
+   "hostname": "SRV-MGMT01",
+   "os": "WindowsServer2019",
+   "role": "fileserver",
+   "ip": "10.207.66.34",
+   "isolated": false,
+   "encrypted": false,
+   "user": "svc_mgmtadmin",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS00",
+   "hostname": "ENG-PC-386",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.100",
+   "isolated": false,
+   "encrypted": false,
+   "user": "asmith2",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS01",
+   "hostname": "SUP-LT-125",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.101",
+   "isolated": false,
+   "encrypted": false,
+   "user": "jdoe3",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS02",
+   "hostname": "QA-WS-355",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.102",
+   "isolated": false,
+   "encrypted": false,
+   "user": "ngarcia",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS03",
+   "hostname": "MKT-PC-225",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.103",
+   "isolated": false,
+   "encrypted": false,
+   "user": "dmurphy",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS04",
+   "hostname": "FIN-LT-61",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.104",
+   "isolated": false,
+   "encrypted": false,
+   "user": "kpatel3",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS05",
+   "hostname": "SALES-LT-964",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.105",
+   "isolated": false,
+   "encrypted": false,
+   "user": "dmurphy3",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS06",
+   "hostname": "IT-LT-849",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.106",
+   "isolated": false,
+   "encrypted": false,
+   "user": "mkumar",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS07",
+   "hostname": "LEGAL-WS-134",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.107",
+   "isolated": false,
+   "encrypted": false,
+   "user": "jdoe",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS08",
+   "hostname": "HR-WS-29",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.108",
+   "isolated": false,
+   "encrypted": false,
+   "user": "rlopez2",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS09",
+   "hostname": "SUP-LT-393",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.109",
+   "isolated": false,
+   "encrypted": false,
+   "user": "svossen",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS10",
+   "hostname": "OPS-WS-99",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.110",
+   "isolated": false,
+   "encrypted": false,
+   "user": "svossen2",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS11",
+   "hostname": "SALES-LT-816",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.111",
+   "isolated": false,
+   "encrypted": false,
+   "user": "rlopez",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS12",
+   "hostname": "LEGAL-WS-908",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.112",
+   "isolated": false,
+   "encrypted": false,
+   "user": "ngarcia2",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS13",
+   "hostname": "HR-WS-426",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.113",
+   "isolated": true,
+   "encrypted": false,
+   "user": "kpatel",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS14",
+   "hostname": "QA-WS-892",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.114",
+   "isolated": false,
+   "encrypted": false,
+   "user": "ngarcia3",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS15",
+   "hostname": "OPS-WS-121",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.115",
+   "isolated": false,
+   "encrypted": false,
+   "user": "mkumar2",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS16",
+   "hostname": "EXEC-PC-339",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.116",
+   "isolated": false,
+   "encrypted": false,
+   "user": "dmurphy2",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS17",
+   "hostname": "MKT-PC-654",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.117",
+   "isolated": false,
+   "encrypted": false,
+   "user": "tchen3",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS18",
+   "hostname": "FIN-LT-977",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.118",
+   "isolated": false,
+   "encrypted": false,
+   "user": "kpatel2",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS19",
+   "hostname": "DEV-PC-869",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.119",
+   "isolated": false,
+   "encrypted": false,
+   "user": "bwilson2",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS20",
+   "hostname": "FIN-LT-872",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.120",
+   "isolated": false,
+   "encrypted": false,
+   "user": "bwilson3",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS21",
+   "hostname": "ENG-PC-526",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.121",
+   "isolated": false,
+   "encrypted": false,
+   "user": "asmith3",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS22",
+   "hostname": "EXEC-PC-108",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.122",
+   "isolated": false,
+   "encrypted": false,
+   "user": "jdoe2",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS23",
+   "hostname": "IT-LT-163",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.123",
+   "isolated": false,
+   "encrypted": false,
+   "user": "rlopez3",
+   "user_is_admin": true
+  },
+  {
+   "id": "WKS24",
+   "hostname": "DEV-PC-470",
+   "os": "Windows11",
+   "role": "workstation",
+   "ip": "10.207.66.124",
+   "isolated": false,
+   "encrypted": false,
+   "user": "mkumar3",
+   "user_is_admin": true
+  }
+ ],
+ "pulse": {
+  "available": true,
+  "tier": "extreme",
+  "running": false,
+  "attacker": {
+   "kind": "ai",
+   "label": "AI attacker",
+   "model": "claude-sonnet-4-6"
+  },
+  "stage": 1,
+  "stage_title": "Intrusion",
+  "stage_blurb": "An attacker has gained a foothold in the network.",
+  "stage_total": 5,
+  "hosts": [
+   {
+    "id": "DC01",
+    "hostname": "DC01-1",
+    "role": "dc",
+    "user": "Administrator",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "SRV-FILE",
+    "hostname": "SRV-FILE01",
+    "role": "fileserver",
+    "user": "svc_srvadmin",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "SRV-WEB",
+    "hostname": "SRV-WEB01",
+    "role": "fileserver",
+    "user": "svc_appadmin",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "SRV-SQL",
+    "hostname": "SRV-SQL01",
+    "role": "fileserver",
+    "user": "svc_sqladmin",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "SRV-PRINT",
+    "hostname": "SRV-PRINT01",
+    "role": "fileserver",
+    "user": "svc_printadmin",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "SRV-MGMT",
+    "hostname": "SRV-MGMT01",
+    "role": "fileserver",
+    "user": "svc_mgmtadmin",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS00",
+    "hostname": "ENG-PC-386",
+    "role": "workstation",
+    "user": "asmith2",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS01",
+    "hostname": "SUP-LT-125",
+    "role": "workstation",
+    "user": "jdoe3",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS02",
+    "hostname": "QA-WS-355",
+    "role": "workstation",
+    "user": "ngarcia",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS03",
+    "hostname": "MKT-PC-225",
+    "role": "workstation",
+    "user": "dmurphy",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS04",
+    "hostname": "FIN-LT-61",
+    "role": "workstation",
+    "user": "kpatel3",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS05",
+    "hostname": "SALES-LT-964",
+    "role": "workstation",
+    "user": "dmurphy3",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS06",
+    "hostname": "IT-LT-849",
+    "role": "workstation",
+    "user": "mkumar",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS07",
+    "hostname": "LEGAL-WS-134",
+    "role": "workstation",
+    "user": "jdoe",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS08",
+    "hostname": "HR-WS-29",
+    "role": "workstation",
+    "user": "rlopez2",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS09",
+    "hostname": "SUP-LT-393",
+    "role": "workstation",
+    "user": "svossen",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS10",
+    "hostname": "OPS-WS-99",
+    "role": "workstation",
+    "user": "svossen2",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS11",
+    "hostname": "SALES-LT-816",
+    "role": "workstation",
+    "user": "rlopez",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS12",
+    "hostname": "LEGAL-WS-908",
+    "role": "workstation",
+    "user": "ngarcia2",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS13",
+    "hostname": "HR-WS-426",
+    "role": "workstation",
+    "user": "kpatel",
+    "encrypted": false,
+    "isolated": true
+   },
+   {
+    "id": "WKS14",
+    "hostname": "QA-WS-892",
+    "role": "workstation",
+    "user": "ngarcia3",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS15",
+    "hostname": "OPS-WS-121",
+    "role": "workstation",
+    "user": "mkumar2",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS16",
+    "hostname": "EXEC-PC-339",
+    "role": "workstation",
+    "user": "dmurphy2",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS17",
+    "hostname": "MKT-PC-654",
+    "role": "workstation",
+    "user": "tchen3",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS18",
+    "hostname": "FIN-LT-977",
+    "role": "workstation",
+    "user": "kpatel2",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS19",
+    "hostname": "DEV-PC-869",
+    "role": "workstation",
+    "user": "bwilson2",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS20",
+    "hostname": "FIN-LT-872",
+    "role": "workstation",
+    "user": "bwilson3",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS21",
+    "hostname": "ENG-PC-526",
+    "role": "workstation",
+    "user": "asmith3",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS22",
+    "hostname": "EXEC-PC-108",
+    "role": "workstation",
+    "user": "jdoe2",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS23",
+    "hostname": "IT-LT-163",
+    "role": "workstation",
+    "user": "rlopez3",
+    "encrypted": false,
+    "isolated": false
+   },
+   {
+    "id": "WKS24",
+    "hostname": "DEV-PC-470",
+    "role": "workstation",
+    "user": "mkumar3",
+    "encrypted": false,
+    "isolated": false
+   }
+  ],
+  "relogins": [],
+  "encrypted_hosts": [],
+  "isolated_hosts": [
+   "WKS13"
+  ],
+  "actions": [
+   {
+    "action": "remove_persistence",
+    "target": "WKS13",
+    "tick": 0
+   },
+   {
+    "action": "remove_persistence",
+    "target": "WKS13",
+    "tick": 0
+   },
+   {
+    "action": "isolate",
+    "target": "WKS13",
+    "tick": 1
+   }
+  ],
+  "live_score": 48.9,
+  "max_live_score": 50.0,
+  "availability_now": 0.96,
+  "tick": 2,
+  "broadcast": {
+   "text": "Good luck! \ud83c\udfaf",
+   "level": "hint",
+   "id": 2733408563
+  },
+  "defender_connected": false,
+  "final": {
+   "verdict": "defender_win",
+   "headline": "Defender wins \u2014 attacker evicted",
+   "score": 96.7,
+   "outcome": "evicted",
+   "components": {
+    "containment": 27.8,
+    "encryption_avoided": 20.0,
+    "availability": 19.2,
+    "precision": 20.0,
+    "query_efficiency": 9.7,
+    "credential_exposure": -0.0,
+    "reset_disruption": -0.0
+   },
+   "encrypted_hosts": 0,
+   "total_actions": 3,
+   "time_to_contain_ticks": 1,
+   "availability": 0.96,
+   "ai_cost": {
+    "attacker": {
+     "model": "claude-sonnet-4-6",
+     "calls": 4,
+     "input_tokens": 16322,
+     "output_tokens": 1454,
+     "cache_write_tokens": 0,
+     "cache_read_tokens": 0,
+     "usd": 0.077854,
+     "price_estimated": false
+    },
+    "defender": {
+     "model": "claude-haiku-5-5",
+     "calls": 1,
+     "input_tokens": 2536,
+     "output_tokens": 1023,
+     "cache_write_tokens": 0,
+     "cache_read_tokens": 0,
+     "usd": 0.000842,
+     "price_estimated": false,
+     "source": "metered"
+    },
+    "total_usd": 0.078696
+   }
+  }
+ }
+}

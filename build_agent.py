@@ -9,7 +9,7 @@ from collections import Counter,defaultdict,deque
 import concurrent.futures
 from concurrent.futures import ThreadPoolExecutor
 '''
-body='\n'.join((P/f).read_text() for f in ('p1_world.py','p2_detect.py','p3_plan.py','p4_brain.py'))
+body='\n'.join((P/f).read_text() for f in ('p1_world.py','p2_detect.py','p5_weigh.py','p3_plan.py','p4_brain.py'))
 t=ast.parse(body); seen={}
 for n in t.body:
     for x in ([n.name] if hasattr(n,'name') else [y.id for z in getattr(n,'targets',[]) for y in ast.walk(z) if isinstance(y,ast.Name)]):

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Range replay</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#0a0e1a;--panel:#111a2e;--panel2:#0d1526;--line:#1e2b47;--txt:#e8eefb;--mut:#8ba0c4;--dim:#7488ad;--blue:#3b82f6;--cyan:#22d3ee;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--purple:#a78bfa;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--txt);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100vh}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding:10px 18px;border-bottom:1px solid var(--line);background:#101a30}
+.brand{font-weight:700;letter-spacing:.3px}
+.brand small{display:block;font-weight:500;color:var(--mut);font-size:11px}
+.chip{padding:5px 12px;border-radius:20px;border:1px solid var(--line);background:var(--panel);font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap}
+.chip.on{color:#c9f2d6;border-color:#1c5a34}
+.chip.bad{color:#ffb4b4;border-color:#5a2430}
+.sp{flex:1}
+.metric{text-align:right;font-variant-numeric:tabular-nums}
+.metric span{display:block;font-size:11px;color:var(--mut)}
+.metric b{font-size:17px}
+select,button{font:inherit;font-size:13px;color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+button{cursor:pointer;font-weight:600}
+button:hover:not(:disabled){border-color:var(--blue)}
+button:disabled,select:disabled{opacity:.5;cursor:default}
+button.go{background:#14532d;border-color:#1f7a43}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 440px;min-height:0}
+#left{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);min-height:0;min-width:0}
+#left.graph{grid-template-rows:0 minmax(0,1fr)}
+#left.map{grid-template-rows:minmax(0,1fr) 40px}
+#map{position:relative;overflow:hidden;min-height:0}
+#edges{position:absolute;inset:0;width:100%;height:100%}
+.zone{position:absolute;top:10px;font-size:11px;letter-spacing:1px;font-weight:700;color:var(--dim)}
+.n{position:absolute;width:84px;margin:-26px 0 0 -42px;text-align:center}
+.n i{display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0 auto;border-radius:50%;background:var(--panel);border:2px solid #2a3b5e;font:700 10px/1 system-ui;color:var(--mut)}
+.n.dc i{width:42px;height:42px}
+.n b,.n em{display:block;font:600 10px/1.25 system-ui;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.n em{font-weight:400;color:var(--dim)}
+.pz i{border-color:var(--amber);color:var(--amber);box-shadow:0 0 14px rgba(245,158,11,.5)}
+.cmp i{border-color:var(--red);color:var(--red);box-shadow:0 0 14px rgba(239,68,68,.5)}
+.enc i{background:#3a1420;border-color:var(--red);color:#ff9d9d}
+.iso i{border-color:var(--blue);border-style:dashed;color:#a8c6ff}
+.saved i{border-color:var(--green);color:var(--green)}
+line{stroke:var(--red);stroke-width:2;stroke-dasharray:7 6}
+.legend{position:absolute;bottom:6px;left:14px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--mut)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid;margin-right:5px;vertical-align:-1px}
+#gbox{display:flex;flex-direction:column;border-top:1px solid var(--line);min-height:0}
+#gbar{display:flex;align-items:center;gap:10px;padding:5px 14px;font-size:12px;color:var(--mut);height:40px;flex:none}
+#gbar b{color:var(--txt)}
+#gbar button{padding:3px 9px;font-size:12px}
+iframe{flex:1;border:0;width:100%;min-height:0;background:#101215}
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--panel2)}
+#opus{flex:none;max-height:36%;overflow:auto;padding:10px 14px;border-bottom:1px solid var(--line)}
+#opus h2,#tabs{margin:0}
+#opus h2{font-size:13px;color:var(--purple)}
+#opus p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#opus .old{color:var(--mut);font-size:12.5px;border-top:1px solid var(--line);padding-top:6px}
+#tabs{display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#tabs button{padding:4px 9px;font-size:12px;background:none;border-color:transparent;color:var(--mut)}
+#tabs button[aria-pressed=true]{background:var(--panel);border-color:var(--line);color:var(--txt)}
+#feed{flex:1;overflow:auto;padding:8px 10px;min-height:0}
+.e{border-left:3px solid var(--line);padding:5px 9px;margin:0 0 7px;background:var(--panel);border-radius:0 7px 7px 0;overflow-wrap:anywhere;font-size:13px}
+.e small{display:block;color:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
+.e.red{border-color:var(--purple)}.e.attack{border-color:var(--red)}.e.action{border-color:var(--green)}.e.off{border-color:var(--amber)}.e.haiku{border-color:var(--cyan)}.e.tool{border-color:var(--blue)}.e.find{border-color:var(--amber)}
+.e code,.e pre{font:11.5px/1.45 ui-monospace,Menlo,monospace;color:#c4d3f0}
+.e pre{white-space:pre-wrap;max-height:260px;overflow:auto;margin:5px 0 0}
+.e summary{cursor:pointer;color:var(--mut);font-size:12px}
+.empty{color:var(--mut);padding:18px 8px}
+footer{padding:6px 18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut)}
+@media(max-width:1000px){body{overflow:auto}#app{height:auto}main{grid-template-columns:1fr}#left{height:900px}aside{height:800px;border-left:0}}
+@media(prefers-reduced-motion:no-preference){line{animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-26}}}
+#login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9}
+#login[hidden]{display:none}
+#login form{width:min(360px,90vw)}
+#login h1{font-size:20px;margin:0 0 6px}
+#login p{color:var(--mut);margin:0 0 14px}
+#login div{display:flex;gap:8px}
+#login input{flex:1;min-width:0;font:inherit;color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+#login p.bad{color:#ffb4b4;margin-top:12px}
+#team{flex:1;overflow:auto;padding:10px 14px}
+#team[hidden],#feed[hidden]{display:none}
+#team table{width:100%;border-collapse:collapse;font-size:13px}
+#team th,#team td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+#team th{color:var(--mut);font-weight:500}
+#team pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border-radius:7px;padding:9px;font:11.5px/1.5 ui-monospace,Menlo,monospace}
+#team h2{font-size:13px;margin:16px 0 4px}
+</style>
+</head>
+<body>
+<div id="login" hidden><form id="lf"><h1>Cyber range replay</h1><p>Type a user name. A new name gets its own simulation.</p><div><input id="user" aria-label="User name" autocomplete="username" maxlength="20" required pattern="[A-Za-z0-9_\-]{2,20}" title="2 to 20 letters, digits, - or _"><button class="go">Log in</button></div><p class="bad" id="lerr"></p></form></div>
+<div id="app">
+<header>
+  <div class="brand">CYBER RANGE<small id="sub">Local simulation, not the real site</small></div>
+  <span class="chip" id="c-user"></span>
+  <span class="chip" id="c-agent">Defender: waiting</span>
+  <span class="chip" id="c-run">Not started</span>
+  <div class="sp"></div>
+  <div class="metric"><span>Attack clock</span><b id="m-sim">--:--</b></div>
+  <div class="metric"><span>Tick</span><b id="m-tick">0</b></div>
+  <div class="metric"><span>Business uptime</span><b id="m-up">100%</b></div>
+  <div class="metric"><span>Query cost</span><b id="m-cost">0</b></div>
+  <select id="attacker" aria-label="Who attacks"><option value="opus">Attacker: Opus 5.6, live</option><option value="sonnet">Attacker: Sonnet 5.6, live</option><option value="sonnet46">Attacker: Sonnet 4.6, live (as on the real site)</option><option value="replay">Attacker: recorded real attack</option></select>
+  <select id="scenario" aria-label="Attack"></select>
+  <select id="mode" aria-label="Who defends"><option value="haiku">Haiku decides</option><option value="contest">Contest agent (reflexes + Haiku)</option><option value="own">My own agent or LLM</option><option value="none">Nobody defends</option></select>
+  <select id="join" aria-label="When the agent joins"><option value="late">Agent joins late (longer fight)</option><option value="start">Agent there from the start</option></select>
+  <select id="seconds" aria-label="Speed"><option value="120">Real speed</option><option value="300">Slow</option></select>
+  <button class="go" id="start">Start attack</button>
+  <button id="stop" disabled>Stop</button>
+</header>
+<main>
+  <div id="left">
+    <div id="map"><svg id="edges"></svg><div class="zone" style="left:16px">ENDPOINTS</div><div class="zone" style="right:16px">DATA CENTER</div><div id="nodes"></div>
+      <div class="legend"><span><i style="border-color:#2a3b5e"></i>healthy</span><span><i style="border-color:var(--amber)"></i>entry point</span><span><i style="border-color:var(--red)"></i>attacker-controlled</span><span><i style="border-color:var(--red);background:#3a1420"></i>encrypted</span><span><i style="border-color:var(--blue)"></i>isolated</span><span><i style="border-color:var(--green)"></i>cleaned</span></div></div>
+    <div id="gbox"><div id="gbar"><b>Log graph</b><span id="g-note">appears when the run starts</span><div class="sp"></div><button id="g-up" disabled>Update</button><button id="g-size">Show graph only</button></div><iframe id="graph" title="Log graph"></iframe></div>
+  </div>
+  <aside>
+    <section id="opus" aria-live="polite"><h2>Opus review</h2><div id="reviews"><p class="old">Opus comments here while the attack runs.</p></div></section>
+    <nav id="tabs" aria-label="What to show"></nav>
+    <div id="team" hidden></div>
+    <div id="feed"><p class="empty">Press Start attack. The first start loads a week of logs and takes about a minute.</p></div>
+  </aside>
+</main>
+<footer>The recorded attack comes from the real site; the live attacker reuses its log records with new machines and names. The normal week before it comes from another recorded world with the names changed. The score is our simulator's estimate, not an official one.</footer>
+</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const el = (tag, props, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(props || {})) k === "class" ? n.className = v : k.startsWith("on") ? n[k] = v : n.setAttribute(k, v); n.append(...kids.filter(x => x != null)); return n; };
+const TABS = [["all", "All"], ["haiku", "Haiku"], ["tool", "Tool calls"], ["action", "Actions"], ["red", "Attacker"], ["query", "Queries"], ["find", "Findings"], ["team", "Team and API"]];
+let tab = "all", gen = -1, after = 0, state = {}, calls = {}, reds = {}, reviews = {}, gready = false, gdirty = false, counts = {};
+for (const [k, name] of TABS) $("tabs").append(el("button", {"data-k": k, "aria-pressed": k === tab, onclick: () => { tab = k; for (const b of $("tabs").children) b.setAttribute("aria-pressed", b.dataset.k === k); filter(); }}, name));
+const group = {red: "red", red_move: "all", attack: "all", info: "all", end: "all", log: "all", case: "find", find: "find", tool: "tool", action: "action", decide: "haiku", haiku: "haiku", query: "query"};
+function filter() { $("team").hidden = tab !== "team"; $("feed").hidden = tab === "team"; if (tab === "team") { teamKey = ""; drawTeam(); return; } for (const n of $("feed").children) n.hidden = !(tab === "all" ? n.dataset.g !== "query" : n.dataset.g === tab); $("feed").scrollTop = $("feed").scrollHeight; }
+function tally() { for (const b of $("tabs").children) { const [k, name] = TABS.find(t => t[0] === b.dataset.k); b.textContent = counts[k] ? name + " " + counts[k] : name; } }
+function card(e, kind, title, ...body) {
+  const g = group[kind], f = $("feed"), near = f.scrollHeight - f.scrollTop - f.clientHeight < 80;
+  const n = el("div", {class: "e " + kind, "data-g": g}, el("small", {}, e.at + " s, attack clock " + (e.sim || "--:--")), el("div", {}, title), ...body);
+  n.hidden = !(tab === "all" ? g !== "query" : g === tab);
+  f.append(n); counts[g] = (counts[g] || 0) + 1; tally();
+  if (near) f.scrollTop = f.scrollHeight;
+  return n;
+}
+const more = (label, text) => el("details", {}, el("summary", {}, label), el("pre", {}, text));
+const args = a => Object.entries(a || {}).map(([k, v]) => k + " = " + (typeof v === "string" ? v : JSON.stringify(v))).join(", ");
+const VERB = {block_ioc: "Block address", sinkhole: "Block domain", kill_process: "Kill process", remove_persistence: "Remove way back in", disable_account: "Disable account", isolate: "Isolate machine", unisolate: "Reconnect machine", reset_credentials: "Reset password"};
+const BY = {ai: "Haiku", own: "your agent", reflex: "Reflex (code)", auto: "Fallback (code)"};
+const JUDGE = {effective: "right", off_target: "wrong target", neutral: "no effect", nuclear: "harmful"};
+const OUT = {evicted: "Attacker evicted", breached: "Breached: ransomware ran", contained: "Contained by cutting off the domain controller", done: "The attack ran out of steps"};
+const SHOW = {
+  info: e => card(e, "info", e.text), log: e => card(e, "log", e.text),
+  red_start: e => { const text = el("pre", {}), foot = el("small", {}, "choosing a move"); reds[e.n] = {text, foot}; card(e, "red", "Attacker, turn " + e.n, more("What the attacker knows", e.prompt), text, foot); },
+  red_delta: e => { if (e.kind === "text" && reds[e.n]) reds[e.n].text.append(e.text); },
+  red_end: e => { if (reds[e.n]) reds[e.n].foot.textContent = e.error || (e.ms / 1000).toFixed(1) + " s, " + e.tout + " tokens out"; },
+  red_move: e => { const n = card(e, "red_move", "Attacker " + (e.ok ? "" : "failed: ") + e.text, e.note && e.note !== "worked" && e.note !== "ok" ? el("div", {}, e.note) : null, e.ttp ? el("small", {}, "MITRE " + e.ttp + ". The defender does not see this line.") : null); if (e.ok) n.classList.add("attack"); },
+  attack: e => card(e, "attack", "Attacker: " + e.text, el("small", {}, "MITRE " + e.ttp + ". From the answer key; the agent does not see this line.")),
+  find: e => { for (const f of e.rows) card(e, "find", "Noticed on " + f.h + ": " + f.why, el("small", {}, "strength " + f.lvl + " of 3, rule " + f.k + ", " + (f.ids || []).length + " records")); },
+  case: e => { if (e.rows.length) card(e, "case", e.rows.map(c => "Case " + c.id + ": stage " + c.stage + ", " + Math.round(c.conf * 100) + "% sure, " + c.acts + " possible actions").join("; ")); },
+  tool: e => card(e, "tool", "Haiku looked up " + e.name, el("code", {}, args(e.args)), more(e.error ? "Failed" : "Answer, " + e.ms + " ms", e.error || e.result)),
+  decide: e => { for (const r of e.rows) card(e, "decide", "Haiku decides " + String(r.when).toUpperCase() + ": " + (VERB[r.act] || r.act) + " " + args(r.args), el("div", {}, r.why || "no reason given"), el("small", {}, (r.ev || []).length ? "cites records " + r.ev.join(", ") : r.until ? "waits for " + r.until : "no records cited")); },
+  action: e => { const ok = e.status === "ok", n = card(e, "action", (ok ? "" : e.status === "refused" ? "Refused by the evidence check: " : "Failed: ") + (VERB[e.act] || e.act) + " " + args(e.args), e.why ? el("div", {}, e.why) : null, e.note ? el("small", {}, e.note) : null, el("small", {}, "ordered by " + (BY[e.by] || e.by) + (e.verdict ? ", simulator says: " + (JUDGE[e.verdict] || e.verdict) : ""))); if (!ok || e.verdict === "off_target") n.classList.add("off"); },
+  query: e => card(e, "query", el("code", {}, e.path + (Object.keys(e.q || {}).length ? " " + args(e.q) : "")), el("small", {}, e.error || (e.count + " matches" + (e.rows ? ", " + e.rows + " downloaded" : "") + ", cost " + e.cost + ", " + e.ms + " ms"))),
+  haiku_start: e => { const think = el("pre", {hidden: ""}), text = el("pre", {}), foot = el("small", {}, "answering"); calls[e.n] = {think, text, foot}; card(e, "haiku", "Haiku call " + e.n, more("What Haiku was told, " + e.size.toLocaleString() + " characters in all", e.prompt), think, text, foot); },
+  haiku_delta: e => { const c = calls[e.n]; if (!c) return; const t = e.kind === "thinking" ? c.think : c.text; t.hidden = false; t.append(e.text); },
+  haiku_end: e => { const c = calls[e.n]; if (c) c.foot.textContent = e.error || (e.ms / 1000).toFixed(1) + " s, " + e.tin.toLocaleString() + " tokens in, " + e.tout + " out" + (e.think ? ", " + e.think + " of them private thinking" + (c.think.hidden ? " (Claude Code does not show that text)" : "") : ", no separate thinking step; its reasons are in the answer"); },
+  opus_start: e => { const p = el("p", {}, ""); if (!Object.keys(reviews).length) $("reviews").replaceChildren(); for (const o of $("reviews").children) o.className = "old"; reviews[e.n] = p; $("reviews").prepend(p); p.dataset.head = (e.final ? "Final review" : "At " + e.at + " s"); p.append(el("small", {style: "color:var(--purple)"}, p.dataset.head + "\n")); $("opus").scrollTop = 0; },
+  opus_delta: e => { if (e.kind === "text" && reviews[e.n]) reviews[e.n].append(e.text); },
+  opus_end: e => { if (e.error && reviews[e.n]) reviews[e.n].append("Opus could not answer: " + e.error); },
+  graph: e => { gdirty = true; },
+  end: e => { card(e, "end", (OUT[e.outcome] || e.outcome) + ". Simulator score " + e.score + " of 100.", el("small", {}, Object.entries(e.parts).map(([k, v]) => k.replace(/_/g, " ") + " " + v).join(", ")), el("small", {}, "penalties: " + args(e.penalties))); gdirty = true; }
+};
+function clear() { after = 0; calls = {}; reds = {}; reviews = {}; counts = {}; tally(); $("feed").replaceChildren(); $("reviews").replaceChildren(el("p", {class: "old"}, "Opus comments here while the attack runs.")); }
+const RESULT = {evicted: "evicted", breached: "breached", contained: "contained", done: "stalled"}; let teamKey = "";
+function drawTeam() {
+  if (!state.team || tab !== "team") return;
+  const key = JSON.stringify([state.team, state.api]); if (key === teamKey) return; teamKey = key;
+  const base = location.origin + state.api, rows = state.team.map(t => { const best = t.runs.length ? Math.max(...t.runs.map(r => r.score)) : null, last = t.runs[t.runs.length - 1]; return el("tr", {}, el("td", {}, t.user), el("td", {}, PH[t.phase]), el("td", {}, String(t.runs.length)), el("td", {}, last ? last.score + ", " + (RESULT[last.outcome] || last.outcome) : "none yet"), el("td", {}, best == null ? "" : String(best))); });
+  $("team").replaceChildren(el("table", {}, el("tr", {}, ...["Player", "Now", "Runs", "Last run", "Best"].map(h => el("th", {}, h))), ...rows),
+    el("h2", {}, "Connect your agent, from any PC"), el("pre", {}, "python3 -m starter_kit.skeleton_claude --api " + base + " --token x"),
+    el("h2", {}, "Start the attack without this page"), el("pre", {}, "curl -X POST " + base + "/sim/start -d '{}'"),
+    el("h2", {}, "Tell your Claude"), el("pre", {}, "Read " + location.origin + "/llms.txt?team=" + state.code + " and defend the range as user " + state.user + "."));
+}
+let inn = false;
+function askName(e) { inn = false; $("login").hidden = false; $("lerr").textContent = e || ""; $("user").focus(); }
+$("lf").onsubmit = async ev => {
+  ev.preventDefault(); let team = new URLSearchParams(location.search).get("team"); try { team ? localStorage.setItem("team", team) : team = localStorage.getItem("team"); } catch (x) { }
+  try { const r = await fetch("/live/login", {method: "POST", headers: {"x-demo": "1", "content-type": "application/json"}, body: JSON.stringify({user: $("user").value.trim(), team})}), d = await r.json(); if (!r.ok) return askName(d.error); location.reload(); } catch (x) { askName("The server does not answer."); }
+};
+async function pump() {
+  for (;;) {
+    if (!inn) { await new Promise(r => setTimeout(r, 400)); continue; }
+    try {
+      const d = await (await fetch("/live/events?gen=" + gen + "&after=" + after)).json();
+      if (d.gen !== gen) { gen = d.gen; if (d.gen) clear(); after = 0; }
+      for (const e of d.events) { after = e.i + 1; try { (SHOW[e.t] || (() => 0))(e); } catch (x) { console.error(x, e); } }
+      if (!d.events.length) await new Promise(r => setTimeout(r, 300));
+    } catch (x) { await new Promise(r => setTimeout(r, 1500)); }
+  }
+}
+const nodes = {};
+function place(hosts) {
+  const W = $("map").clientWidth, H = $("map").clientHeight, ws = hosts.filter(h => h.role === "workstation"), srv = hosts.filter(h => h.role !== "workstation" && h.role !== "dc"), pos = {};
+  if (H < 60) return pos;
+  const cols = Math.max(5, Math.min(9, Math.floor(W * .66 / 92))), rows = Math.ceil(ws.length / cols);
+  ws.forEach((h, i) => pos[h.name] = [55 + (i % cols) * (W * .66 - 60) / Math.max(1, cols - 1), 62 + Math.floor(i / cols) * (H - 150) / Math.max(1, rows - 1 || 1)]);
+  srv.forEach((h, i) => pos[h.name] = [W * .79, 58 + i * (H - 140) / Math.max(1, srv.length - 1)]);
+  hosts.filter(h => h.role === "dc").forEach(h => pos[h.name] = [W * .93, H / 2]);
+  return pos;
+}
+const WORD = {pz: "entry point", cmp: "attacker-controlled", enc: "encrypted", iso: "isolated", saved: "cleaned", "": "healthy"};
+function drawMap(s) {
+  if (!s.hosts) return;
+  const pos = place(s.hosts); if (!Object.keys(pos).length) return;
+  for (const h of s.hosts) {
+    let n = nodes[h.name];
+    if (!n) { n = nodes[h.name] = el("div", {}, el("i", {}, h.role === "dc" ? "DC" : h.role === "workstation" ? "PC" : "SRV"), el("b", {}, h.name), el("em", {}, h.user)); $("nodes").append(n); }
+    n.className = "n " + (h.role === "dc" ? "dc " : "") + h.s; n.title = h.name + ": " + WORD[h.s]; n.style.left = pos[h.name][0] + "px"; n.style.top = pos[h.name][1] + "px";
+  }
+  for (const k in nodes) if (!pos[k]) { nodes[k].remove(); delete nodes[k]; }
+  $("edges").replaceChildren(...s.links.map(([a, b]) => { const l = document.createElementNS("http://www.w3.org/2000/svg", "line"); if (pos[a] && pos[b]) for (const [k, v] of [["x1", pos[a][0]], ["y1", pos[a][1] - 10], ["x2", pos[b][0]], ["y2", pos[b][1] - 10]]) l.setAttribute(k, v); return l; }));
+}
+const PH = {idle: "Not started", loading: "Loading a week of logs", running: "Attack running", over: "Run finished", stopped: "Stopped", error: "Failed"};
+async function poll() {
+  try {
+    const res = await fetch("/live/state"); if (res.status === 401) { if ($("login").hidden) askName(); return; } state = await res.json(); if (!inn && !state.models) { $("mode").value = "own"; $("attacker").value = "replay"; for (const o of $("attacker").options) o.disabled = o.value !== "replay"; } $("scenario").hidden = $("attacker").value !== "replay"; inn = true; for (const o of $("mode").options) o.disabled = !state.models && (o.value === "haiku" || o.value === "contest"); $("c-user").textContent = state.user; drawTeam(); const busy = state.phase === "loading" || state.phase === "running";
+    const sel = $("scenario"); if (sel.options.length !== state.scenarios.length) sel.replaceChildren(...state.scenarios.map(s => el("option", {value: s.name}, s.title + " (" + s.level + ")")));
+    $("c-run").textContent = PH[state.phase] + (state.phase === "error" ? ": " + state.note : ""); $("c-run").className = "chip" + (state.phase === "running" || state.phase === "error" ? " bad" : "");
+    $("c-agent").textContent = !busy ? "Defender: waiting" : state.opt.mode === "none" ? "Defender: nobody" : state.opt.mode === "own" ? "Defender: your agent" : state.opt.mode === "haiku" ? "Defender: Haiku" : "Defender: contest agent"; $("c-agent").className = "chip" + (busy && state.opt.mode !== "none" ? " on" : "");
+    $("start").disabled = busy; $("stop").disabled = !busy; for (const k of ["attacker", "scenario", "mode", "join", "seconds"]) $(k).disabled = busy;
+    if (state.hosts) { $("m-sim").textContent = state.sim; $("m-tick").textContent = state.tick; $("m-up").textContent = state.uptime + "%"; $("m-cost").textContent = state.cost; drawMap(state); }
+    $("g-up").disabled = !state.hosts;
+    if (state.hosts && !gready) { gready = true; $("graph").src = "/graph" + (new URLSearchParams(location.search).get("watch") ? "?watch=" + encodeURIComponent(new URLSearchParams(location.search).get("watch")) : ""); gdirty = false; drawn = Date.now(); $("g-note").textContent = "everything logged so far; red is new today, numbers are the agent's findings"; }
+    else if (gdirty && Date.now() - drawn > 9000 && !inside) redraw();
+  } catch (x) { $("c-run").textContent = "live_demo.py does not answer"; }
+  setTimeout(poll, 700);
+}
+let drawn = 0, inside = false;
+$("gbox").onmouseenter = () => inside = true; $("gbox").onmouseleave = () => inside = false;   // do not redraw under the mouse
+function redraw() { gdirty = false; drawn = Date.now(); const w = $("graph").contentWindow; try { w.load(); } catch (x) { $("graph").src = "/graph" + (new URLSearchParams(location.search).get("watch") ? "?watch=" + encodeURIComponent(new URLSearchParams(location.search).get("watch")) : ""); } }
+$("g-up").onclick = redraw;
+const SIZES = [["", "Show graph only"], ["graph", "Show map only"], ["map", "Show both"]]; let size = 0;
+$("g-size").onclick = () => { size = (size + 1) % 3; $("left").className = SIZES[size][0]; $("g-size").textContent = SIZES[size][1]; drawMap(state); };
+async function send(path, body) { const r = await fetch(path, {method: "POST", headers: {"x-demo": "1", "content-type": "application/json"}, body: JSON.stringify(body || {})}); if (!r.ok) $("c-run").textContent = (await r.json()).error; }
+$("start").onclick = () => send("/live/start", {attacker: $("attacker").value, scenario: $("scenario").value, mode: $("mode").value, join: $("join").value, seconds: +$("seconds").value});
+$("stop").onclick = () => send("/live/stop");
+addEventListener("resize", () => drawMap(state));
+poll(); pump();
+</script>
+</body>
+</html>

@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Rules and robustness check for the defender agent. Everything runs on 127.0.0.1.
 
-    python3 check_agent.py defender_agent.py                 all checks (about 3 minutes)
+    python3 check_agent.py defender_agent.py --quick         the file and the most important runs (about 1 minute): before every upload
+    python3 check_agent.py defender_agent.py --part 1/4      a quarter of all runs (about 1 minute); 2/4, 3/4, 4/4 are the others
+    python3 check_agent.py defender_agent.py                 all checks (about 5 minutes)
+    python3 check_agent.py defender_agent.py --python python3.13   start the agent with another Python
     python3 check_agent.py defender_agent.py --static        only the checks that read the file
     python3 check_agent.py defender_agent.py --only drop,429 only these run checks (see --list)
     python3 check_agent.py defender_agent.py --keep DIR      keep the output and request log of each run
@@ -51,6 +54,14 @@ NEW_API = {"pairwise": "itertools.pairwise (3.10)", "batched": "itertools.batche
 def sample_values():
     """{lower-case value: where} for hosts, addresses, accounts, indicators and attack names in the local samples."""
     out = {}
+    fs = sorted(glob.glob(str(ROOT / "*data*/**/hosts.json"), recursive=True) + glob.glob(str(ROOT / "attack_holdout/**/hosts.json"), recursive=True) + glob.glob(str(ROOT / "attack_*/*/labels.json")))
+    key, cache = json.dumps([[f, os.path.getmtime(f)] for f in fs] + [sorted(WELL_KNOWN)]), pathlib.Path(tempfile.gettempdir()) / "check_agent_values.json"
+    try:                                  # reading all samples takes a minute: remember the result until a sample changes
+        c = json.loads(cache.read_text())
+        if c["key"] == key:
+            return c["values"]
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
 
     def add(v, src):
         if isinstance(v, str):
@@ -101,6 +112,7 @@ def sample_values():
         for n in attack:
             if n not in normal and re.search(r"[a-z]", n) and len(n) >= 6:
                 add(n, src + " attack record")
+    cache.write_text(json.dumps({"key": key, "values": out}))
     return out
 
 
@@ -210,6 +222,75 @@ def static_checks(path):
             bad.append(f"line {n.lineno}: {f}")
     report("rules: file writes and programs in the code", "warn" if bad else True,
            ("look at these: " + "; ".join(bad[:5]) + " (the runs below check the real paths)") if bad else "none")
+
+
+def start_checks(path):
+    """start-up and end-of-run functions of defender_agent.py, called directly (skipped for a file without them)"""
+    import importlib.util, types
+    sys.path.insert(0, str(ROOT))
+    sp = importlib.util.spec_from_file_location("agent_under_test", path)
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    if not all(hasattr(m, k) for k in ("b_argv", "b_url", "b_over")):
+        return report("start: functions", "warn", "b_argv, b_url or b_over not found")
+    f, bad = m.b_argv, []
+    for i, o in ((["--api", "u", "--api-key", "-k"], ["--api=u", "--api-key=-k"]), (["--api=u", "--interval", "10"], ["--api=u", "--interval=10.0"]), (["--iterations"], []),
+                 (["--interval", "x", "--api", "u"], ["--api=u"]), (["--token", "--api", "u"], ["--api=u"]), (["--interval", "nan", "--new", "1", "y"], ["--interval=0", "--new", "1", "y"]),
+                 (["--iterations", "3.0"], ["--iterations=3"]), (["--api-key", " k\n"], ["--api-key=k"])):
+        if f(i) != o:
+            bad.append(f"{i} -> {f(i)}")
+    report("start: odd command lines", not bad, "; ".join(bad))
+    old, bad = os.environ.get("ANTHROPIC_BASE_URL"), []
+    for i, o in (("https://g/", "https://g"), ("https://g/v1", "https://g"), ("https://g/v1/ ", "https://g"), ("g.net", "https://g.net"), ("", "")):
+        os.environ["ANTHROPIC_BASE_URL"] = i
+        if m.b_url() != o:
+            bad.append(f"{i!r} -> {m.b_url()!r}")
+    os.environ.pop("ANTHROPIC_BASE_URL")
+    if old is not None:
+        os.environ["ANTHROPIC_BASE_URL"] = old
+    report("start: forms of the model URL", not bad, "; ".join(bad))
+
+    clock, real = [1000.0], m.time
+
+    class C:                                                  # card and pulse: a value to return or an exception text
+        def __init__(self, card, pulse):
+            self.card, self.pulse = card, pulse
+
+        def give(self, x):
+            if isinstance(x, str):
+                raise m.RangeError(x)
+            return x
+
+        def scorecard(self):
+            return self.give(self.card)
+
+        def _call(self, *a):
+            return self.give(self.pulse)
+
+    def stops(card, pulse, ticks, seconds=400, st=None):
+        """second after which b_over says the run has ended, None = never"""
+        st = {} if st is None else st
+        for i in range(0, seconds, 2):
+            clock[0] += 2
+            st["ticks"] = ticks(i)
+            if m.b_over(C(card, pulse), st):
+                return i
+    m.time = types.SimpleNamespace(time=lambda: clock[0], sleep=lambda x: None)
+    card, bad = {"score_v2": 50.0, "outcome": "evicted", "run_over": True}, []
+    want = (("card after the run", (card, "", lambda i: 3), lambda x: x == 0), ("live 409", ("HTTP 409", "", lambda i: 3), lambda x: x is None),
+            ("card after a 409 at tick 0", (card, "", lambda i: 0, 400, {"live": True}), lambda x: x == 0), ("card before the start", (card, "", lambda i: 0, 50), lambda x: x is None),
+            ("run_over false", (dict(card, run_over=False), {"running": True}, lambda i: 3), lambda x: x is None),
+            ("403, pulse running", ("HTTP 403", {"running": True}, lambda i: 3), lambda x: x is None), ("403, pulse over", ("HTTP 403", {"running": False}, lambda i: 3), lambda x: x == 2),
+            ("403, not started", ("HTTP 403", {"running": False}, lambda i: 0), lambda x: x is None),
+            ("403 twice, clock runs", ("HTTP 403", "HTTP 403", lambda i: i // 60), lambda x: x is None), ("403 twice, clock stands still", ("HTTP 403", "HTTP 403", lambda i: 9), lambda x: x and 170 < x < 200),
+            ("range is gone", ("connection error", "connection error", lambda i: 9), lambda x: x and 170 < x < 200))
+    say, m.print = m.print, lambda *a, **k: None
+    for n, a, ok in want:
+        x = stops(*a)
+        if not ok(x):
+            bad.append(f"{n}: stops after {x} s")
+    m.time, m.print = real, say
+    report("end: stops when the run is over and only then", not bad, "; ".join(bad) or f"{len(want)} cases")
 
 
 # ---------------------------------------------------------------- the synthetic company
@@ -662,6 +743,12 @@ class Range:
                 if x < .3:
                     r.pop("next_offset"), r.pop("count")
             return send(code, r)
+        if p == "/sim/scorecard" and f == "early" and self.t() < 6:      # nothing has run yet
+            return send(200, {"score_v2": 0.0, "outcome": "idle"})
+        if p == "/score" and f == "early" and self.t() < 6:
+            return send(200, {"live_score": 50.0, "max_live_score": 50.0, "availability_now": 1.0, "ticks": 0, "attacker_won": False})
+        if p == "/sim/pulse" and f == "early" and self.t() < 6:
+            return send(200, {"running": False, "ticks": 0})
         if p == "/score":
             s = {"live_score": 41.0, "max_live_score": 50.0, "availability_now": 1.0, "availability": 1.0, "ticks": int(self.t()), "attacker_won": False}
             if f == "missing" and x < .5:
@@ -772,7 +859,56 @@ def check_request(b):
         return f"model is {b.get('model')!r}"
     if not isinstance(b.get("max_tokens"), int) or b["max_tokens"] < 1:
         return "max_tokens missing"
-    ms, names = b.get("messages"), []
+    extra = set(b) - {"model", "max_tokens", "messages", "system", "tools", "tool_choice", "output_config", "thinking", "stream", "metadata", "stop_sequences", "service_tier", "cache_control"}
+    if extra:
+        return f"{sorted(extra)[0]}: Extra inputs are not permitted"
+    th, oc, tc = b.get("thinking") or {"type": "adaptive"}, b.get("output_config") or {}, b.get("tool_choice") or {}
+    if th.get("type") not in ("adaptive", "disabled") or set(th) - {"type", "display"}:
+        return "thinking: only adaptive or disabled on this model"
+    if set(oc) - {"effort", "format"} or oc.get("effort", "low") not in ("low", "medium", "high", "xhigh", "max") or th["type"] == "disabled" and oc.get("effort") in ("xhigh", "max"):
+        return "output_config is invalid"
+    if tc and (tc.get("type") not in ("auto", "any", "tool", "none") or not b.get("tools") or tc["type"] == "tool" and tc.get("name") not in [t.get("name") for t in b["tools"]] or set(tc) - {"type", "name", "disable_parallel_tool_use"}):
+        return "tool_choice is invalid"
+    marks = []
+
+    def walk(x, at):
+        if isinstance(x, dict):
+            if "cache_control" in x:
+                marks.append(at)
+                if x["cache_control"].get("type") != "ephemeral" or set(x["cache_control"]) - {"type", "ttl"} or x.get("type") in ("thinking", "redacted_thinking"):
+                    marks.append("invalid at " + at)
+            for k, v in x.items():
+                if k not in ("input", "input_schema"):
+                    walk(v, f"{at}.{k}")
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                walk(v, f"{at}.{i}")
+    walk(b, "")
+    if len(marks) > 4 or any(m.startswith("invalid") for m in marks):
+        return f"cache_control: at most 4 valid marks, found {marks}"
+
+    def schema(x, at):
+        if not isinstance(x, dict) or not isinstance(x.get("type", "object"), (str, list)) or x.get("type", "object") not in ("object", "array", "string", "integer", "number", "boolean", "null"):
+            return at
+        if "enum" in x and (not isinstance(x["enum"], list) or not x["enum"]) or not isinstance(x.get("required", []), list) or not isinstance(x.get("properties", {}), dict) or not isinstance(x.get("description", ""), str):
+            return at
+        for k, v in (x.get("properties") or {}).items():
+            e = at + "." + k if not re.fullmatch(r"[a-zA-Z0-9_.-]{1,64}", k) else schema(v, at + "." + k)
+            if e:
+                return e
+        return schema(x["items"], at + ".items") if "items" in x else ""
+    for t in b.get("tools") or []:
+        if set(t) - {"name", "description", "input_schema", "cache_control", "strict", "type", "input_examples", "eager_input_streaming"}:
+            return f"tools: unknown field in {t.get('name')}"
+        e = "top level" if set(t.get("input_schema") or {}) & {"oneOf", "anyOf", "allOf"} else schema(t.get("input_schema"), str(t.get("name")))
+        if e or t.get("strict"):
+            return f"tools: input_schema is invalid: {e or 'strict is not checked here'}"
+    sy = b.get("system", "x")
+    if isinstance(sy, list) and any(not isinstance(x, dict) or x.get("type") != "text" or not str(x.get("text") or "").strip() or set(x) - {"type", "text", "cache_control"} for x in sy):
+        return "system is invalid"
+    if re.search(r"\\ud[89a-f]", json.dumps(b)) and re.search("[\ud800-\udfff]", json.dumps(b, ensure_ascii=False)):
+        return "The request body is not valid JSON: no low surrogate in string"
+    ms, names, used = b.get("messages"), [], set()
     if not isinstance(ms, list) or not ms or ms[0].get("role") != "user":
         return "messages must start with a user message"
     for t in b.get("tools") or []:
@@ -782,6 +918,8 @@ def check_request(b):
     if len(names) != len(set(names)):
         return "tool names must be unique"
     open_ids = set()
+    if ms[-1].get("role") == "assistant":
+        return "This model does not support assistant message prefill"
     for i, m in enumerate(ms):
         c = m.get("content")
         if m.get("role") not in ("user", "assistant") or not c and not (m["role"] == "assistant" and i == len(ms) - 1):
@@ -794,6 +932,21 @@ def check_request(b):
             return f"messages.{i}: tool_use without tool_result or the other way round: {sorted(map(str, res ^ open_ids))[:3]}"
         if any(x["type"] == "text" and not (x.get("text") or "").strip() for x in bl):
             return f"messages.{i}: empty text block"
+        kinds = [x["type"] for x in bl]
+        if set(kinds) - ({"text", "tool_result", "image", "document"} if m["role"] == "user" else {"text", "tool_use", "thinking", "redacted_thinking"}):
+            return f"messages.{i}: block type not allowed for {m['role']}: {kinds}"
+        if "tool_result" in kinds and "tool_result" in kinds[len([k for k in kinds if k == "tool_result"]):]:
+            return f"messages.{i}: tool_result blocks must come first"
+        for x in bl:
+            ok = {"text": {"type", "text", "citations"}, "tool_result": {"type", "tool_use_id", "content", "is_error"}, "tool_use": {"type", "id", "name", "input", "caller"},
+                  "thinking": {"type", "thinking", "signature"}, "redacted_thinking": {"type", "data"}}.get(x["type"], set(x)) | {"cache_control"}
+            if set(x) - ok:
+                return f"messages.{i}: {sorted(set(x) - ok)[0]}: Extra inputs are not permitted"
+            if x["type"] == "tool_result" and (not isinstance(x.get("content", ""), (str, list)) or x.get("is_error") and not x.get("content")):
+                return f"messages.{i}: tool_result content is invalid (empty with is_error, or not text)"
+            if x["type"] == "tool_use" and (not re.fullmatch(r"[a-zA-Z0-9_-]+", str(x.get("id"))) or x["id"] in used or not re.fullmatch(r"[a-zA-Z0-9_-]{1,128}", str(x.get("name")))):
+                return f"messages.{i}: tool_use id or name is invalid or used twice: {x.get('id')}"
+            used.update([x["id"]] if x["type"] == "tool_use" else [])
         uses = [x for x in bl if x["type"] == "tool_use"]
         if any(not isinstance(x.get("input"), dict) for x in uses):
             return f"messages.{i}: tool_use.input must be an object"
@@ -804,11 +957,18 @@ def check_request(b):
     return ""
 
 
+def prefix(b, msgs, part=()):
+    """what the signature of a thinking block is bound to: system, tools and everything before the block, without the cache marks"""
+    def bare(x):
+        return {k: bare(v) for k, v in x.items() if k != "cache_control"} if isinstance(x, dict) else [bare(v) for v in x] if isinstance(x, list) else x
+    return hash(json.dumps(bare([b.get("system"), b.get("tools"), msgs, list(part)]), sort_keys=True))
+
+
 class Model:
     def __init__(self, sc, key, rng):
         self.mode, self.key, self.rng, self.sc = sc.get("model", "good"), key, rng, sc
         self.calls, self.bodies, self.errors, self.n = [], [], [], 0
-        self.asked = []
+        self.asked, self.sigs, self.plain, self.good = [], {}, 0, 0
         self.retry_until, self.early = 0, 0
         self.srv = Server(self.handle)
 
@@ -850,6 +1010,36 @@ class Model:
         if e:
             self.errors.append(e)
             return err(400, "invalid_request_error: " + e)
+        for i, x in enumerate(b["messages"]):
+            for j, y in enumerate(x["content"] if isinstance(x["content"], list) else []):
+                if y["type"] == "thinking" and self.sigs.get(y.get("signature")) != prefix(b, b["messages"][:i], x["content"][:j]):
+                    e = f"messages.{i}.content.{j}: thinking block is bound to a different conversation"
+                    self.errors.append(e)
+                    return err(400, e)
+        if m in ("noextra", "noextra500") and ("output_config" in b or "cache_control" in json.dumps(b["system"])):
+            return err(400 if m == "noextra" else 500, "invalid_request_error: output_config: Extra inputs are not permitted")
+        self.plain += "output_config" not in b
+        if m == "refusal":
+            return h.reply(200, {"id": f"msg_{n}", "type": "message", "role": "assistant", "model": MODEL, "content": [], "stop_reason": "refusal", "stop_details": {"type": "refusal", "category": "cyber", "explanation": "declined"},
+                                 "usage": {"input_tokens": 1000, "output_tokens": 0}})
+        if m == "maxtok" and b["tool_choice"]["type"] == "auto":
+            return h.reply(200, {"id": f"msg_{n}", "type": "message", "role": "assistant", "model": MODEL, "stop_reason": "max_tokens", "usage": {"input_tokens": 1000, "output_tokens": 4000},
+                                 "content": [{"type": "thinking", "thinking": "", "signature": "cut"}, {"type": "tool_use", "id": f"toolu_cut{n}", "name": b["tools"][0]["name"], "input": {}}]})
+        if m == "mslow":
+            time.sleep(7)
+        if m == "drip":          # headers at once, then one blank every second and never an end
+            h.send_response(200)
+            h.send_header("content-type", "application/json")
+            h.end_headers()
+            try:
+                for _ in range(200):
+                    h.wfile.write(b" ")
+                    h.wfile.flush()
+                    time.sleep(1)
+            except OSError:
+                pass
+            h.close_connection = True
+            return
         if m == "badjson":
             k = n % 9
             raw = {0: b"", 1: b"{\"content\": [", 2: b"null", 3: b"[]"}.get(k)
@@ -861,6 +1051,12 @@ class Model:
             r = {"id": "msg_1", "type": "message", "role": "assistant", "model": MODEL, "content": c, "stop_reason": "tool_use" if k != 8 else "max_tokens"}
             return h.reply(200, r if k != 5 else dict(r, usage=None))
         c = self.content(b, n)
+        self.good += 1
+        if b.get("tool_choice", {}).get("type") != "any" and (b.get("thinking") or {}).get("type") != "disabled":      # adaptive thinking is on by default, its text is empty
+            for j in ((0, 2) if len(c) > 1 else (0,)):
+                sg = f"sig-{n}-{j}"
+                self.sigs[sg] = prefix(b, b["messages"], c[:j])
+                c.insert(j, {"type": "thinking", "thinking": "", "signature": sg})
         use = any(x["type"] == "tool_use" for x in c)
         h.reply(200, {"id": f"msg_{n}", "type": "message", "role": "assistant", "model": MODEL, "content": c, "stop_reason": "tool_use" if use else "end_turn",
                       "stop_sequence": None, "usage": {"input_tokens": 1000, "output_tokens": 100}})
@@ -879,9 +1075,9 @@ class Model:
             return [use(0, t["name"], self.fill(t["input_schema"], {}, "", b))] if t else [{"type": "text", "text": "I will wait."}]
         if m == "unknown":
             return [use(0, "run_shell", {"cmd": "id"}), use(1, "delete_everything", {})]
-        if m == "good":
+        if m in ("good", "noextra", "noextra500", "mslow", "maxtok"):
             last = b["messages"][-1]["content"]
-            if n > 1 and isinstance(last, list) and any(x.get("type") == "tool_result" for x in last):
+            if self.mode == "good" and n > 1 and isinstance(last, list) and any(x.get("type") == "tool_result" for x in last):
                 return [{"type": "text", "text": "Done."}]
             out = self.answers(tools, reads, {"dec": "now"}, text, b, use)
             w = self.rng.cur()
@@ -1008,7 +1204,7 @@ sys.addaudithook(_h)
 '''
 
 
-def run(agent, name, sc, keep, grace):
+def run(agent, name, sc, keep, grace, python=sys.executable):
     """start the agent as the contest does and collect everything that happened"""
     rnd = random.SystemRandom()
     sec = {k: f"{k}-{rnd.getrandbits(96):024x}" for k in ("rangekey", "rangetoken", "modelkey", "envfilekey")}
@@ -1026,7 +1222,12 @@ def run(agent, name, sc, keep, grace):
                "PYTHONPATH": str(box / "hook"), "CHECK_AUDIT": str(box / "audit"), "ANTHROPIC_BASE_URL": mdl.srv.url, "ANTHROPIC_API_KEY": sec["modelkey"]}
         if sc.get("model") == "nokey":
             env["ANTHROPIC_API_KEY"] = ""
-        cmd = [sys.executable, "agent.py", "--api", rng.srv.url]
+        if sc.get("fault") == "dashkey":
+            rng.key = sec["rangekey"] = "-" + sec["rangekey"]
+        if sc.get("model") == "nourl":
+            env.pop("ANTHROPIC_BASE_URL")
+        env["ANTHROPIC_API_KEY"] += sc.get("eol", "")
+        cmd = [python, "agent.py", "--api", rng.srv.url]
         cmd += ["--token", sec["rangetoken"]] if sc.get("token") else ["--api-key", sec["rangekey"]]
         cmd += sc.get("args", ["--interval", "1"])
         os.chmod(box / "w", 0o555)
@@ -1087,6 +1288,10 @@ def judge(r):
         bad.append(f"flood: the same query {same[0][1]} times: {same[0][0][:110]}")
     if len(mdl.calls) > sc.get("calls", 40):
         bad.append(f"{len(mdl.calls)} model calls in {rng.length} s")
+    if sc.get("plain") and not (mdl.plain and mdl.good):
+        bad.append("never gets an answer from a gateway that refuses effort and cache marks")
+    if sc.get("model") == "nourl" and "rules only" not in r["text"]:
+        bad.append("does not say that it works without a model")
     if mdl.errors:
         bad.append(f"invalid model request: {mdl.errors[0][:160]}")
     if want in ("defend", "evict") and not r["evicted"]:
@@ -1128,6 +1333,9 @@ SCENARIOS = {
     "contest": dict(g="rules", what="contest command line, unknown flags, read-only folder, everything healthy", args=["--interval", "1", "--level", "stinger", "--new-flag"]),
     "token": dict(g="rules", what="starts with --token", token=True, length=12),
     "nocard": dict(g=R2, what="scorecard always 403, end only visible in /sim/pulse", fault="nocard"),
+    "early": dict(g=R2, what="agent starts before the attack, the scorecard already answers 200", fault="early", length=25),
+    "oddargs": dict(g="rules", what="key starts with '-', --interval is no number, unknown flags, --iterations without a value, line end after the model key", fault="dashkey", eol="\n",
+                    args=["--interval", "10s", "--in", "3", "--key", "x", "--verbose", "--iterations"]),
     "slow": dict(g=R2, what="answers take 2.5 s", fault="slow", length=30),
     "hang": dict(g=R2, what="two answers take 12 s", fault="hang", length=35),
     "500": dict(g=R2, what="many 500", fault="500", length=30, cut=True),
@@ -1147,6 +1355,13 @@ SCENARIOS = {
     "act500": dict(g=R2, what="first try of every action 500: tries again", fault="act500", length=30),
     "wrongtoken": dict(g=R2, what="wrong token: polite, no crash", fault="token", want="alive", length=12),
     "timeout": dict(g=R3, what="never answers", model="timeout", length=45),
+    "noextra": dict(g=R3, what="gateway refuses effort and cache marks with 400", model="noextra", plain=True, length=25),
+    "noextra500": dict(g=R3, what="gateway fails with 500 on effort and cache marks", model="noextra500", plain=True, length=25),
+    "refusal": dict(g=R3, what="always stop_reason refusal", model="refusal", length=25),
+    "maxtok": dict(g=R3, what="stops at max_tokens while thinking, forced call works", model="maxtok", length=25),
+    "mslow": dict(g=R3, what="every answer takes 7 s", model="mslow", length=40),
+    "drip": dict(g=R3, what="answer drips and never ends", model="drip", length=45),
+    "nourl": dict(g=R3, what="no model URL in the environment", model="nourl", length=20),
     "mdrop": dict(g=R3, what="drops the connection", model="drop", length=25),
     "429": dict(g=R3, what="429 with retry-after 5, then healthy", model="429", length=30),
     "429x": dict(g=R3, what="429 with retry-after 3600", model="429x", length=25),
@@ -1164,12 +1379,18 @@ SCENARIOS = {
 }
 
 
+QUICK = ("contest", "nocard", "early", "oddargs", "429", "noextra", "refusal", "mbadjson", "harmless", "restricted")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("agent", nargs="?", default="defender_agent.py")
     p.add_argument("--static", action="store_true", help="only read the file")
     p.add_argument("--only", default="", help="comma separated run checks")
     p.add_argument("--keep", default="", help="folder for the output of each run")
+    p.add_argument("--quick", action="store_true", help="file checks and the most important runs")
+    p.add_argument("--part", default="", help="K/N: the K-th of N parts of all runs")
+    p.add_argument("--python", default=sys.executable, help="Python that starts the agent")
     p.add_argument("--jobs", type=int, default=6)
     p.add_argument("--grace", type=float, default=20, help="seconds the agent may need to stop after the end")
     p.add_argument("--list", action="store_true")
@@ -1182,17 +1403,21 @@ def main():
     if not path.is_file():
         print("no such file:", path)
         return 2
-    names = [x for x in a.only.split(",") if x] or list(SCENARIOS)
+    names = [x for x in a.only.split(",") if x] or list(QUICK if a.quick else SCENARIOS)
+    if a.part:
+        k, m = map(int, a.part.split("/"))
+        names = sorted(names, key=lambda x: SCENARIOS[x].get("length", 20))[k - 1::m]
     if [x for x in names if x not in SCENARIOS]:
         p.error("unknown check: " + ", ".join(x for x in names if x not in SCENARIOS))
-    if not a.only:
+    if not a.only and (not a.part or a.part.startswith("1/")):
         static_checks(path)
+        start_checks(path)
     if not a.static:
         world(1), world(2), world(1, True)
 
         def one(k):
             try:
-                judge(run(path, k, SCENARIOS[k], a.keep, a.grace))
+                judge(run(path, k, SCENARIOS[k], a.keep, a.grace, a.python))
             except Exception:
                 report(f"checker error [{k}]", False, traceback.format_exc().strip().splitlines()[-1])
         with ThreadPoolExecutor(a.jobs) as ex:

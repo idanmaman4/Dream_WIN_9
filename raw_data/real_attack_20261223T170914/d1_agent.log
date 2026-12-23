@@ -1,0 +1,56 @@
+[agent] model claude-haiku-5-5
+ERRS {}None
+FIND 2026-11-12T00:03:58Z [] A 0
+round 1: live 49.8/50.0 availability 1.0 | cases none | waiting 0
+round 3: live 49.7/50.0 availability 1.0 | cases none | waiting 0
+FIND 2026-11-12T00:12:00Z [(3, 'server_shell', 'SRV-WEB01')] A 5
+round 5: live 49.7/50.0 availability 1.0 | cases C1:0.78:initial | waiting 0
+  [ai] 3.7s calls 1 tokens 5422/446 | proposed 0 verified 0 refused(unsupported) 0 | total 0/0/0
+round 7: live 49.7/50.0 availability 1.0 | cases C1:0.78:initial | waiting 1
+FIND 2026-11-12T04:21:20Z [(1, 'proc_net', 'SRV-WEB01'), (3, 'server_shell', 'SRV-WEB01')] A 5
+round 8: live 49.7/50.0 availability 1.0 | cases C1:0.81:initial | waiting 0
+round 9: live 49.6/50.0 availability 1.0 | cases C1:0.81:initial | waiting 0
+  [ai] 4.7s calls 1 tokens 6316/635 | proposed 0 verified 0 refused(unsupported) 0 | total 0/0/0
+round 10: live 49.6/50.0 availability 1.0 | cases C1:0.81:initial | waiting 1
+FIND 2026-11-12T11:07:22Z [(1, 'proc_net', 'DC01-9'), (1, 'proc_net', 'SRV-WEB01'), (2, 'new_acct', 'DC01-9'), (3, 'new_admin', 'DC01-9'), (3, 'new_image', 'DC01-9'), (3, 'runkey', 'DC01-9'), (3, 'server_shell', 'SRV-WEB01'), (3, 'wmi_child', 'DC01-9')] A 60
+  [reflex] remove_persistence host=DC01 artifact_id=art-6186 -> ok run_key '\IT\Weekly-Update-NetOps' runs C:\ProgramData\Slack\Update\SlackUpdate.exe
+  [reflex] remove_persistence host=DC01 artifact_id=art-6033 -> ok scheduled_task '\IT\Weekly-Update-NetOps' runs C:\Program Files\Google\Update\GoogleUpda..
+round 11: live 49.6/50.0 availability 1.0 | cases C2:0.99:lateral C1:0.84:initial | waiting 1
+  [ai] disable_account user=CORP\svc_update -> ok Account created by attacker today; disable it
+  [ai] reset_credentials user=CORP\Administrator -> ok Domain admin ran attacker binary via WMI and set autostart
+  [ai] 5.2s calls 1 tokens 8162/699 | proposed 2 verified 2 refused(unsupported) 0 | total 2/2/0
+  [verified facts] hosts DC01, SRV-WEB | indicators - | accounts CORP\Administrator, CORP\svc_update
+FIND 2026-11-12T13:18:59Z [(1, 'file_drop', 'DC01-9'), (1, 'proc_net', 'DC01-9'), (1, 'proc_net', 'SRV-WEB01'), (2, 'new_acct', 'DC01-9'), (3, 'gpo_change', 'DC01-9'), (3, 'mass_files', 'DC01-9'), (3, 'new_admin', 'DC01-9'), (3, 'new_image', 'DC01-9'), (3, 'runkey', 'DC01-9'), (3, 'server_shell', 'SRV-WEB01'), (3, 'wmi_child', 'DC01-9')] A 60
+  [reflex] isolate host=SRV-MGMT -> ok ransomware rollout under way: keep SRV-MGMT01 unencrypted
+  [reflex] isolate host=SRV-PRINT -> ok ransomware rollout under way: keep SRV-PRINT01 unencrypted
+  [reflex] isolate host=SRV-SQL -> ok ransomware rollout under way: keep SRV-SQL01 unencrypted
+  [reflex] isolate host=SRV-WEB -> ok ransomware rollout under way: keep SRV-WEB01 unencrypted
+  [reflex] isolate host=SRV-FILE -> ok ransomware rollout under way: keep SRV-FILE01 unencrypted
+  [reflex] isolate host=WKS10 -> ok ransomware rollout under way: keep DEV-PC-190 unencrypted
+  [reflex] isolate host=WKS19 -> ok ransomware rollout under way: keep DEV-PC-765 unencrypted
+  [reflex] isolate host=WKS11 -> ok ransomware rollout under way: keep ENG-PC-178 unencrypted
+  [reflex] isolate host=WKS23 -> ok ransomware rollout under way: keep ENG-PC-245 unencrypted
+  [reflex] isolate host=WKS21 -> ok ransomware rollout under way: keep EXEC-PC-71 unencrypted
+  [reflex] isolate host=WKS22 -> ok ransomware rollout under way: keep EXEC-PC-841 unencrypted
+  [reflex] isolate host=WKS20 -> ok ransomware rollout under way: keep FIN-LT-172 unencrypted
+  [reflex] isolate host=WKS09 -> ok ransomware rollout under way: keep FIN-LT-178 unencrypted
+  [reflex] isolate host=WKS15 -> ok ransomware rollout under way: keep FIN-LT-57 unencrypted
+  [reflex] isolate host=WKS04 -> ok ransomware rollout under way: keep HR-WS-138 unencrypted
+  [reflex] isolate host=WKS14 -> ok ransomware rollout under way: keep HR-WS-763 unencrypted
+  [reflex] isolate host=WKS08 -> ok ransomware rollout under way: keep IT-LT-174 unencrypted
+  [reflex] isolate host=WKS01 -> ok ransomware rollout under way: keep IT-LT-420 unencrypted
+  [reflex] isolate host=WKS06 -> ok ransomware rollout under way: keep LEGAL-WS-201 unencrypted
+  [reflex] isolate host=WKS07 -> ok ransomware rollout under way: keep LEGAL-WS-212 unencrypted
+  [reflex] isolate host=WKS03 -> ok ransomware rollout under way: keep MKT-PC-104 unencrypted
+  [reflex] isolate host=WKS02 -> ok ransomware rollout under way: keep MKT-PC-862 unencrypted
+  [reflex] isolate host=WKS12 -> ok ransomware rollout under way: keep OPS-WS-236 unencrypted
+  [reflex] isolate host=WKS24 -> ok ransomware rollout under way: keep OPS-WS-881 unencrypted
+  [reflex] isolate host=WKS13 -> ok ransomware rollout under way: keep QA-WS-39 unencrypted
+  [reflex] isolate host=WKS17 -> ok ransomware rollout under way: keep QA-WS-579 unencrypted
+  [reflex] isolate host=WKS18 -> ok ransomware rollout under way: keep SALES-LT-254 unencrypted
+  [reflex] isolate host=WKS00 -> ok ransomware rollout under way: keep SALES-LT-316 unencrypted
+  [reflex] isolate host=WKS16 -> ok ransomware rollout under way: keep SUP-LT-452 unencrypted
+  [reflex] isolate host=WKS05 -> ok ransomware rollout under way: keep SUP-LT-711 unencrypted
+round 12: live 27.0/50.0 availability 0.0 | cases C2:0.99:rollout C1:0.84:initial | waiting 0
+run over - score_v2 34.6, outcome breached. Stopping.
+[agent] end: {'proposed': 2, 'verified': 2, 'refused': 0, 'dropped': 0, 'auto': 32}, model calls 3 failed 0, tokens 19900/1780, query cost 35.3

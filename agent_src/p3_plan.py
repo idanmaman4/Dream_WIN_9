@@ -23,6 +23,21 @@ p_OWN=re.compile(r"(?i)\.(local|corp|internal|lan|intranet|localdomain|home|arpa
 p_IP=re.compile(r"^\d{1,3}(\.\d{1,3}){3}$")
 p_DOM=re.compile(r"(?i)^(?=.{4,253}$)([a-z0-9_-]{1,63}\.)+[a-z][a-z0-9-]{1,30}$")
 
+p_TASK={"task_odd","task_spread","svc_odd","gpo","gpo_change"}
+def p_k3(w,fs,h,al=0):  # kinds of level 3 findings that put attacker code on h; al=0: without scheduled-task/policy kinds
+    return {f.get("k") for f in fs if f.get("lvl",1)>=3 and h in p_foot(w,f) and p_tac(f)[0]!="impact" and (al or f.get("k") not in p_TASK)}
+def p_pre(w,xs,to=1.5):  # baseline counts of indicators, in parallel and with a time limit: late answers are used next round
+    s=p_s(w);fu=s.setdefault("fu",{})
+    try:
+        ex=s.get("ex") or s.setdefault("ex",concurrent.futures.ThreadPoolExecutor(3))
+        for x in dict.fromkeys(xs):
+            if x and x not in s["pop"] and x not in fu and len(fu)<24 and (p_IP.match(x) and p_pub(x) and x not in w.ip or p_DOM.match(x) and not p_BIG.search(x) and not p_OWN.search(x)):fu[x]=ex.submit(p_base,w,"network" if p_IP.match(x) else "dnsserver",x)
+        if fu:concurrent.futures.wait(list(fu.values()),timeout=to)
+        for x,f in list(fu.items()):
+            if f.done():
+                del fu[x];b=f.result()
+                if b<999:s["pop"][x]=b
+    except Exception:fu.clear()
 def p_bn(x):return re.sub(r'"','',str(x or "")).strip().replace("/","\\").rsplit("\\",1)[-1].lower()
 def p_sn(a):return str(a or "").replace("/","\\").rsplit("\\",1)[-1].split("@")[0].strip().lower()
 def p_ts(t):
@@ -128,7 +143,11 @@ def p_done(w):  # w.done (act,target) in any readable spelling -> normal keys; t
     s=p_s(w)
     for d in list(getattr(w,"done",None) or ()):
         try:
-            act,t=d[0],d[1];q=t if isinstance(t,dict) else None
+            if isinstance(d,dict):
+                if not d.get("ok"):continue
+                act,t=d["act"],d["args"]
+            else:act,t=d[0],d[1]
+            q=t if isinstance(t,dict) else None
             if q is None:
                 p=[x for x in(list(map(str,t)) if isinstance(t,(list,tuple)) else re.split(r"[|/,\s]+|:(?=art|\d+$)",str(t))) if x];q={"host":p[0],"pid":p[-1],"artifact_id":p[-1],"ioc":str(t) if isinstance(t,str) else p[0],"user":str(t) if isinstance(t,str) else p[0]}
             s["cut"].setdefault(p_key(w,act,q),p_ts(getattr(w,"now","")))
@@ -150,6 +169,7 @@ def p_pop(w,x,mine=()):  # -> (factor 0..1, reason): is the indicator shared wit
     if not ip and (p_BIG.search(x) or p_OWN.search(x)):return 0,"well-known or own domain"
     b=s["pop"].get(x)
     if b is None:
+        if x in s.get("fu",()):return 0,"baseline not known yet, ask again"
         b=p_base(w,"network" if ip else "dnsserver",x)
         if b>=999:return 0,"baseline not known yet, ask again"
         s["pop"][x]=b
@@ -182,14 +202,14 @@ def p_res(w,h,fs,skip=(),fresh=False):  # -> [(score,artifact,ev)],[(score,proce
     ex={str(x).lower().strip('" ') for f in mine for x in f.get("exe") or []};files={p_bn(x) for x in ex}|{p_bn(x) for f in mine for x in f.get("art") or []};arts={p_bn(x) for f in mine for x in f.get("art") or []}
     pids={int(x) for f in mine for x in f.get("pid") or [] if str(x).isdigit()};strong=p_or([p_LP.get(f.get("lvl",1),.1) for f in here]);bad={p_ioc(x) for f in here for x in f.get("ioc") or []}
     push={p_bn(x) for f in mine if f.get("lvl",1)>2 and p_tac(f)[0] in("impact","persist") for x in f.get("art") or []}
-    gen=lambda x:x in p_LOL or not x
+    gen=lambda x:x in p_LOL or not x;k3=p_k3(w,fs,h)
     onh=lambda names:p_ev(w,here,lambda r:p_onh(w,r,h) and any(p_has(p_txt(r),x,True) for x in names))
     for a in p_arts(b):
         nm,cm=p_ak(a);c=ref[("a",nm,cm)];fl=p_files(cm)|{p_bn(p_prog(cm))};own={x for x in fl if not gen(x)};hit=nm in arts or bool(own&files) or any(x and p_has(cm,x) for x in bad)
         odd=1 if n and not c else .7 if n and c==1 else 0;wr=bool(p_WR.search(cm)) or bool(re.search(r"(?i)-e(nc|ncodedcommand)?\s|https?://|frombase64|\bhidden\b",cm))
-        q=.95 if hit and odd else .8 if hit and (not n or nm in push) else .78*odd if wr and odd else .5*odd if not n or odd else 0
+        q=.92 if a.get("type")=="iis_handler" and odd==1 and k3 and re.search(r"(?i)\.(aspx?|ashx|asmx|php|jsp)$",cm) else .95 if hit and odd else .8 if hit and (not n or nm in push) else .78*odd if wr and odd else .5*odd if not n or odd else 0
         if q<.45:continue
-        ev=onh({nm}|own|({str(x).lower() for x in p_files(cm)} if hit else set())) or (p_ev(w,here,lambda r:p_onh(w,r,h)) if odd and wr else [])
+        ev=onh({nm}|own|({str(x).lower() for x in p_files(cm)} if hit else set())) or (p_ev(w,here,lambda r:p_onh(w,r,h)) if odd and (wr or q==.92) else [])
         if ev:A.append((q*p_lift(strong,1,.5),a,ev))
     for p in b.get("processes") or []:
         nm,pa=p_pk(p);cl=str(p.get("command_line") or "").lower()
@@ -246,7 +266,7 @@ def p_conf(w,fs,bg):  # noisy-or: best rule of each tactic counts fully, further
     return p_or([p*(1 if i==0 else .35) for l in t.values() for i,p in enumerate(sorted(l,reverse=True))])
 def p_foot(w,f):  # hosts where this finding says attacker code runs
     t,m=p_tac(f);h,src=f.get("h"),f.get("src")
-    if not m:return ()
+    if not m:return (src,) if src and f.get("lvl",1)>2 and str(f.get("ttp","")).startswith(("T1078","T1550")) and p_cls(w,src)!="dc" else ()
     if m==2:return (src,) if src else (h,) if p_cls(w,h)!="dc" else ()
     return (h,src) if t=="lateral" and src else (h,)
 def p_rans(w,fs):
@@ -255,9 +275,9 @@ def p_rans(w,fs):
     for f in fs:
         if f.get("lvl",1)>2 and p_tac(f)[0] in("impact","persist","exec"):
             for a in f.get("art") or []:same[p_bn(a)].add(f.get("h"))
-    push=max(map(len,same.values()),default=0)>=5 or len({f.get("h") for f in t("T1484")})>=5 or bool(t("T1484") and t("T1490"))
-    ren=[f for f in t("T1486")];mass=len({f.get("h") for f in ren})
-    return (.95 if enc and im else .9 if ren else .78 if push else .3 if im else 0),enc,mass
+    ren=[f for f in t("T1486")];mass=len({f.get("h") for f in ren});sign=set(enc)|{f.get("h") for f in ren}
+    dcf=any(p_cls(w,h)=="dc" and p_k3(w,fs,h) for h in {f.get("h") for f in fs if f.get("h")})  # mass isolation only with encryption on two machines, or a DC foothold plus a policy change
+    return ((.95 if enc else .9) if len(sign)>=2 or ren and dcf and t("T1484") else .78 if dcf and t("T1484") else .3) if im else 0,enc,mass
 
 def plan(w,F,A):
     try:return p_plan(w,F or [],A or [])
@@ -271,6 +291,7 @@ def p_plan(w,F,A):
         if h:G.append(dict(f,h=h,src=src if src!=h else None,ids=list(f.get("ids") or [])))
     kh=collections.defaultdict(set)
     for f in G:kh[f.get("k")].add(f["h"])
+    p_pre(w,[p_ioc(x) for f in sorted(G,key=lambda f:-f.get("lvl",1)) for x in (f.get("ioc") or [])[:8]])
     bg={k for k,v in kh.items() if len(v)>=5};cut=p_done(w);C=[];s["just"]={};s["F"]=G;s["fs"]={};n=0
     enc=[h for h,d in w.hosts.items() if d.get("encrypted")]
     for fs in p_join(w,G):
@@ -294,11 +315,11 @@ def p_case(w,fs,c,an,bg,cut,enc):
         ff=[f for f in fs if h in p_foot(w,f)];own=p_conf(w,ff,bg) if ff else 0;p=p_lift(own,c,.5) if own else .3*c
         H[h]={"conf":round(p,2),"why":list(dict.fromkeys(str(f.get("why",""))[:90] for f in sorted(fs,key=lambda f:-f.get("lvl",1)) if h==f["h"] or h==f["src"]))[:4],"foot":own>=.4 and p>=.55}
     feet=[h for h in H if H[h]["foot"]];tac={p_tac(f)[0] for f in fs if f.get("lvl",1)>1};rm,_,mass=p_rans(w,fs);R=22.;E=2+len(cut);acts=[];note=[]
-    def add(act,args,p,ben,imp,ev,why,rank,kind="contain",fix=0.,sev=None):
+    def add(act,args,p,ben,imp,ev,why,rank,kind="contain",fix=0.,sev=None,esc=0):
         k=p_key(w,act,args)
         if act in den or k in cut or not ev or any(p_key(w,a["act"],a["args"])==k for a in acts):return
         x=(sev or p_SEV[act])*imp;v=p*ben-(1-p)*20*x/(E+x)-fix
-        if v>0:acts.append({"id":"","act":act,"args":args,"conf":round(min(p,.99),2),"why":why[:170],"cost":"if wrong -%.1f precision%s; expected %+.1f"%(20*x/(E+x),", fixed -%.1f"%fix if fix else "",v),"ev":ev[:4],"kind":kind,"ev_pts":round(v,1),"rank":rank})
+        if v>0:acts.append({"id":"","act":act,"args":args,"conf":round(min(p,.99),2),"why":why[:170],"cost":"if wrong -%.1f precision%s; expected %+.1f"%(20*x/(E+x),", fixed -%.1f"%fix if fix else "",v),"ev":ev[:4],"kind":kind,"ev_pts":round(v,1),"rank":rank,"esc":esc})
     # C2 legs
     io=collections.defaultdict(list)
     for f in fs:
@@ -334,7 +355,12 @@ def p_case(w,fs,c,an,bg,cut,enc):
         for q,p,ev in pr:add("kill_process",{"host":i,"pid":p["pid"]},min(q,p_lift(hp,1,.6)),3 if good else R/nf/2,im,ev,"attacker process %s %s"%(p.get("name"),str(p.get("command_line"))[:70]),3)
         full=(ar and ar[0][0]>=.7 or gone("remove_persistence")) and (pr and pr[0][0]>=.7 or gone("kill_process")) and "kill_process" not in den and not hot
         if not ar and not pr and not gone("remove_persistence") and not gone("kill_process"):note.append("no artifact or process of the attacker could be resolved on "+h)
-        if h in hot or not good and not full:
+        k3=p_k3(w,fs,h);ka=p_k3(w,fs,h,1);tcl=max([t for q,t in cut.items() if q[0] in("remove_persistence","kill_process") and q[1]==h.lower()] or [0])
+        back=bool(tcl) and any(f.get("lvl",1)>2 and h in p_foot(w,f) and p_ts(f.get("t"))>tcl for f in fs)  # planted again after the clean-up
+        sure=bool(k3) and hp>=.75
+        if k in("ws","srv") and (sure or back and ka):
+            add("isolate",{"host":i},max(hp,.9) if sure else hp,R/min(nf,4),im,p_ev(w,[f for f in fs if f.get("lvl",1)>2 and h in p_foot(w,f)],lambda r:p_onh(w,r,h)),("confirmed foothold (%s): only isolation is proven to evict"%", ".join(sorted(ka))[:60]) if sure else "attacker active again after the clean-up",1.5,fix=.8 if k=="ws" else 0,esc=max(1,len(ka)))
+        elif h in hot or not good and not full:
             ev=p_ev(w,new if h in hot else fs,lambda r:p_onh(w,r,h))
             if k=="ws" or k=="srv" and hp>=.75:add("isolate",{"host":i},hp,R/nf,im,ev,"still active after the C2 cut" if h in hot else "foothold with no C2 to cut and no complete cleanup",4,fix=.8 if k=="ws" else 0)
             else:note.append("%s is a foothold; isolating a %s costs more than it saves"%(h,k))
@@ -357,7 +383,7 @@ def p_case(w,fs,c,an,bg,cut,enc):
                 n=p_sn(a)
                 if n in s["made"] and n not in p_NOB:
                     made.add(n);p=p_lift(p_LP[f["lvl"]],c,.6);act="reset_credentials" if "disable_account" in den else "disable_account"
-                    s["just"][n]=p;add(act,{"user":s["acc"].get(n,a)},p,4,1,p_ev(w,fs,lambda r:p_has(p_txt(r),n),("@"+n,)),"account created by the attacker today",3.5 if act[0]=="d" else 5,"prevent",1.5 if act[0]=="r" and p_tier(w,n)>1 else 0)
+                    s["just"][n]=max(p,s["just"].get(n,0));add(act,{"user":s["acc"].get(n,a)},p,4,1,p_ev(w,fs,lambda r:p_has(p_txt(r),n),("@"+n,)),"account created by the attacker today",3.5 if act[0]=="d" else 5,"prevent",1.5 if act[0]=="r" and p_tier(w,n)>1 else 0)
     dom=next((a.split("\\")[0] for a in s["acc"].values() if "\\" in a and " " not in a.split("\\")[0]),"CORP")
     for n,(p,ben,why,h) in sorted(ac.items()):
         if n in made or n in p_NOB or n.endswith("$") or n=="krbtgt":continue
@@ -448,7 +474,9 @@ def p_guard(w,act,a,C,ev):
         if not roll:
             if not hit or not hit[0].get("foot"):return no(h+" is not a foothold in any case")
             if not any(p_onh(w,r,h) for r in R):return no("cited records are not about "+h)
-            if sum(p_hn(w,x) in hit[1]["hosts"] for x in {q[1] for q in cut if q[0]=="isolate"})>=3:return no("already 3 isolations in this case; cut the C2 instead")
+            fh=s.get("fs",{}).get(hit[1]["id"],());ka=p_k3(w,fh,h,1)
+            if not p_k3(w,fh,h):return no("no level 3 sign on %s besides scheduled tasks or policy; not enough to isolate"%h)
+            if len(ka)<2 and sum(1 for q in cut if q[0]=="isolate")>=2:return no("already 2 isolations and %s has one kind of sign only"%h)
         return True,"ok"
     if not hit:return no(h+" is not part of any case")
     b=p_box(w,h);ref,n=p_ref(w,h,hs);on=[t for r,t in T if p_onh(w,r,h)]
@@ -459,7 +487,7 @@ def p_guard(w,act,a,C,ev):
         if not z:return no("no artifact %s on %s"%(str(a.get("artifact_id"))[:30],h))
         ak=p_ak(z);c=ref[("a",)+ak];names={ak[0]}|p_files(ak[1])
         if c>=2 and ak[0] not in nm:return no("artifact is standard software, present on similar machines")
-        if any(p_has(t,x,True) for t in on for x in names if x not in p_LOL or ak[0] in nm) or n and not c and hit[0].get("foot") and p_WR.search(ak[1]):return True,"ok"
+        if any(p_has(t,x,True) for t in on for x in names if x not in p_LOL or ak[0] in nm) or n and not c and hit[0].get("foot") and (p_WR.search(ak[1]) or z.get("type")=="iis_handler" and p_k3(w,FS,h)):return True,"ok"
         return no("cited records do not name this artifact or its file")
     z=next((x for x in b.get("processes") or [] if str(x.get("pid"))==k[2]),None) or next((x for x in p_box(w,h,True).get("processes") or [] if str(x.get("pid"))==k[2]),None)
     if not z:return no("no process %s on %s"%(k[2][:12],h))
@@ -472,10 +500,12 @@ def p_guard(w,act,a,C,ev):
 def p_in(f,r):return str(r.get("_id")) in {str(i).rpartition(":")[2] for i in f.get("ids") or []}
 
 def fallback(w,C):
-    o=[];iso=0;den=set(getattr(w,"denied",None) or ())
+    o=[];iso=0;den=set(getattr(w,"denied",None) or ());n1=sum(1 for q in p_done(w) if q[0]=="isolate")
     for c in C or []:
         for a in c.get("acts") or []:
             q=.65 if a["act"] in("block_ioc","sinkhole") and den&{"isolate","kill_process"} else .75;roll=c.get("stage")=="rollout"
-            if a.get("conf",0)<q or a.get("ev_pts",0)<=0 or (a["act"]=="isolate" and not roll and (iso>=2 or c.get("stage") in("persist","exec","other"))):continue
-            if guard(w,a["act"],a["args"],C,a.get("ev"))[0]:o.append(a);iso+=a["act"]=="isolate"
+            if a.get("conf",0)<q or a.get("ev_pts",0)<=0 or (a["act"]=="isolate" and not roll and not a.get("esc") and (iso>=2 or c.get("stage") in("persist","exec","other"))):continue
+            if a["act"] in("remove_persistence","kill_process","isolate") and not roll and not any(f.get("lvl",1)>=3 and p_id(w,f.get("h"))==a["args"].get("host") for f in (p_s(w).get("fs",{}).get(c["id"]) or ())):continue
+            if a["act"]=="isolate" and not roll and a.get("esc",0)<2 and n1>=2:continue  # at most 2 isolations on one kind of sign
+            if guard(w,a["act"],a["args"],C,a.get("ev"))[0]:o.append(a);iso+=a["act"]=="isolate";n1+=a["act"]=="isolate" and not roll
     return o

@@ -1,0 +1,66 @@
+{
+ "outcome": "breached",
+ "time_to_contain_ticks": null,
+ "total_actions": 0,
+ "effective_actions": 0,
+ "off_target_actions": 0,
+ "nuclear_actions": 0,
+ "surgical_pct": null,
+ "severity_penalty_points": 0.0,
+ "availability_now": 0.0,
+ "encrypted_hosts": 31,
+ "ai_spend_usd": 0.0,
+ "breakdown": [],
+ "score_v2": 0.0,
+ "components_v2": {
+  "containment": 0.0,
+  "encryption_avoided": 0.0,
+  "availability": 0.0,
+  "precision": 0.0,
+  "query_efficiency": 9.1,
+  "credential_exposure": -10.0,
+  "reset_disruption": -0.0
+ },
+ "fractions_v2": {
+  "containment": 0.0,
+  "encryption_avoided": 0.0,
+  "availability": 0.0,
+  "precision": 0.0,
+  "query_efficiency": 0.913
+ },
+ "weights_v2": {
+  "containment": 30.0,
+  "encryption_avoided": 20.0,
+  "availability": 20.0,
+  "precision": 20.0,
+  "query_efficiency": 10.0
+ },
+ "credentials_exposed": 2,
+ "credential_exposure_penalty": 10.0,
+ "total_queries": 164,
+ "query_cost_total": 378.8,
+ "ai_cost": {
+  "attacker": {
+   "model": "claude-sonnet-4-6",
+   "calls": 8,
+   "input_tokens": 44213,
+   "output_tokens": 2857,
+   "cache_write_tokens": 0,
+   "cache_read_tokens": 0,
+   "usd": 0.193043,
+   "price_estimated": false
+  },
+  "defender": {
+   "model": null,
+   "calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "usd": 0.0,
+   "source": "none"
+  },
+  "total_usd": 0.193043
+ },
+ "phase": "engaged",
+ "run_over": true,
+ "seconds_since_engage": 139.7
+}

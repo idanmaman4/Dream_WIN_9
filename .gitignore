@@ -9,3 +9,5 @@ __pycache__/
 /attack_data/
 /attack_holdout/
 /runs/
+/attack_exotic/
+/attack_exotic_heldout/
