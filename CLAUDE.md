@@ -73,6 +73,12 @@ Full formulas are in `Scoring Reference — AI Cyber Range.pdf`; action costs ar
 - Reads are metered: stats and `count_only` 0.1, `group_by` and host detail 0.2, record pulls 0.5 + limit/1000 (max 3). Budget is 600 + 100 per tick.
 - Bonus (briefing PDF): +10 for scoring 80+ on `extreme` without isolate, unisolate, shutdown_all, kill_process or disable_account. Those return HTTP 403 in that mode, so the agent must tolerate it.
 
+## Captured logs
+
+`fetch_logs.py` downloads a range's logs into `data/<UTC time>/` (GETs only, but pulls count against query efficiency on a live run). Both committed captures are the same world and hold no visible attack: 7 baseline days (2026-11-05 to 11-11) plus the first hours of the live day. `20261223T120903Z` is partial (no manifest, sysmon/eventlog/network capped at 50,000). Use them for false-positive checks, not to prove detection.
+
+Facts from them: records use snake_case fields under `results`; pages are capped at 2000; `host` in logs is the hostname (`HR-WS-962`), while actions take the id (`WKS01`), so map through `hosts()`. They contain no sysmon 13, or eventlog 1102 / 5136 / 5145, so field names for those are unverified.
+
 ## Submissions folder
 
 `submissions/team_XX/agent.zip` are other teams' password-protected entries for the fallback PR route (`SUBMIT_FALLBACK.md`); leave them alone. If the upload portal is down, a fallback PR should touch only your own team's `agent.zip` (encrypted, at most 1 MB), which `.github/workflows/validate-submission.yml` checks.

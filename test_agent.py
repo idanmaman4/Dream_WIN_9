@@ -33,6 +33,9 @@ class FakeRange:
     def stats(self):
         return {"by_day": {OLD[:10]: 5, LIVE[:10]: 5}}
 
+    def hosts(self):
+        return [{"id": "WKS07", "hostname": "HR-WS-962"}]
+
     def logs(self, kind, event_id=None, count_only=False, offset=0, limit=100):
         rows = [r for k, e, r in self.events if k == kind and event_id in (None, e)]
         if count_only:
@@ -117,6 +120,14 @@ class Rules(unittest.TestCase):
         e = ("eventlog", 4688, {"Computer": "WKS02", "TimeCreated": LIVE, "EventData": {
             "NewProcessName": "vssadmin.exe", "CommandLine": "vssadmin delete shadows /all"}})
         self.assertEqual(run(e), [("WKS02", "c947b146")])
+
+    def test_evidence_names_the_host_id_and_the_4688_user(self):
+        e = ("eventlog", 4688, {"host": "HR-WS-962", "timestamp": LIVE, "subject_user": "CORP\\bob",
+                                "new_process_name": "C:\\Windows\\System32\\vssadmin.exe",
+                                "command_line": "vssadmin delete shadows /all"})
+        found = new_engine().poll(FakeRange(e))[0]
+        self.assertEqual((found["host"], found["hostname"]), ("WKS07", "HR-WS-962"))
+        self.assertEqual(found["leads"][0]["event"]["user"], "CORP\\bob")
 
     def test_bad_rules_are_skipped_not_fatal(self):
         good = {"title": "t", "id": "x", "level": "high", "logsource": "file_event",

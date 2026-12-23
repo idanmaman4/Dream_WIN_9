@@ -445,7 +445,7 @@ FIELD_ALIASES = {
     "targetfilename": ("filename", "filepath", "file"),
     "targetobject": ("registrykey", "keypath", "objectname"),
     "details": ("newvalue", "registryvalue", "valuedata"),
-    "user": ("subjectusername", "username", "account", "accountname"),
+    "user": ("subjectuser", "subjectusername", "username", "account", "accountname"),
     "host": ("hostname", "computer", "computername", "hostid"),
     "time": ("timestamp", "ts", "utctime", "timecreated", "eventtime", "datetime"),
     "eventid": ("eventcode",),
@@ -642,6 +642,7 @@ class LeadEngine:
         for rule in rules:
             for s in rule.streams:
                 self.streams.setdefault(s, []).append(rule)
+        self.host_ids = {}          # hostname as logged ("HR-WS-962") -> the id actions take ("WKS01")
         self.live_day = None        # first day that counts as live; anything earlier is baseline
         self.cursor = {}            # stream -> how many of its records we have read
         self.seen_fields = {}       # stream -> field names present in its records
@@ -654,6 +655,11 @@ class LeadEngine:
         if self.live_day is None:
             days = client.stats().get("by_day") or {}
             self.live_day = max(map(str, days), default="")[:10]
+        if not self.host_ids:
+            try:
+                self.host_ids = {h["hostname"].lower(): h["id"] for h in client.hosts()}
+            except (RangeError, OSError, ValueError, KeyError) as e:    # leads then carry the logged name
+                self.say(f"[rules] no host list: {e}")
         before = set(self.leads)
         for stream in self.streams:
             try:
@@ -665,7 +671,8 @@ class LeadEngine:
             hosts = {}
             for (rule_id, host), lead in sorted(self.leads.items()):
                 hosts.setdefault(host, []).append(dict(lead, new=(rule_id, host) in new))
-            self.evidence = [{"host": h, "leads": leads} for h, leads in hosts.items()]
+            self.evidence = [{"host": self.host_ids.get(h.lower(), h), "hostname": h, "leads": leads}
+                             for h, leads in hosts.items()]
         return self.evidence
 
     def _read(self, client, stream):
