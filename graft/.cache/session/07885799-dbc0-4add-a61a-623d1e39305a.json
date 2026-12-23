@@ -1,9 +1,13 @@
 {
-  "lastQuery": "also do not forget the eda jupyter - the logs are generated in runtime they are not ending take max 50K per type",
+  "lastQuery": "in the eda visualize the data for me - and run the jupyter again for me",
   "perAgentQuery": {},
   "graftReads": 0,
-  "sourceReads": 0,
+  "sourceReads": 3,
   "savedTokens": 0,
   "injectedPointers": [],
-  "nudges": 0
+  "nudges": 1,
+  "host": "claude-code",
+  "inputCostMicros": 389945,
+  "inputTokensBilled": 559313,
+  "lastBillingUuid": "eb28dda8-ec66-44be-a976-e2a94b680a4c"
 }

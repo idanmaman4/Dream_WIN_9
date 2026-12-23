@@ -55,6 +55,10 @@ class Api:
         self.base, self.token, self.timeout, self.retries = base, token, timeout, retries
 
     def get(self, path, **params):
+        return json.loads(self.get_bytes(path, **params))
+
+    def get_bytes(self, path, **params):
+        """The response body exactly as sent (checked to be complete JSON, but not changed)."""
         url = self.base + path + ("?" + urllib.parse.urlencode(params) if params else "")
         headers = {"accept-encoding": "gzip"}
         if self.token:
@@ -71,7 +75,8 @@ class Api:
                     raw = r.read()
                     if r.headers.get("content-encoding") == "gzip":
                         raw = gzip.decompress(raw)
-                return json.loads(raw)
+                json.loads(raw)
+                return raw
             except urllib.error.HTTPError as e:
                 why = f"HTTP {e.code}"
                 if e.code not in RETRY_CODES:
