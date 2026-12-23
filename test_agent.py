@@ -1,8 +1,10 @@
 """Offline tests for agent.py's detection rules: python -m unittest test_agent"""
 import base64
+import pathlib
 import unittest
 
 import agent
+from local_range import LocalRange
 
 OLD, LIVE = "2026-01-01T02:00:00", "2026-01-08T10:00:00"
 
@@ -26,30 +28,23 @@ def event(kind, eid, **data):
     return (kind, eid, {"host": "DC01", "timestamp": LIVE, "event_id": eid, "data": data})
 
 
-class FakeRange:
+class FakeRange(LocalRange):
     def __init__(self, *events):
-        self.events, self.pulls = list(events), 0
-
-    def stats(self):
-        return {"by_day": {OLD[:10]: 5, LIVE[:10]: 5}}
-
-    def hosts(self):
-        return [{"id": "WKS07", "hostname": "HR-WS-962"}]
-
-    def logs(self, kind, event_id=None, count_only=False, offset=0, limit=100):
-        rows = [r for k, e, r in self.events if k == kind and event_id in (None, e)]
-        if count_only:
-            return {"count": len(rows)}
-        self.pulls += 1
-        return {"count": len(rows), "events": rows[offset:offset + limit]}
+        super().__init__(hosts=[{"id": "WKS07", "hostname": "HR-WS-962"}],
+                         days={OLD[:10]: 5, LIVE[:10]: 5})
+        self.add(*events)
 
 
-def new_engine():
-    return agent.LeadEngine(agent.load_rules(agent.RULES), say=lambda m: None)
+OURS = agent.load_rules(agent.RULES)
+ALL = agent.all_rules()
 
 
-def run(*events):
-    engine = new_engine()
+def new_engine(rules=OURS):
+    return agent.LeadEngine(rules, say=lambda m: None)
+
+
+def run(*events, rules=OURS):
+    engine = new_engine(rules)
     engine.poll(FakeRange(*events))
     return sorted((host, rule_id[:8]) for rule_id, host in engine.leads)
 
@@ -117,7 +112,7 @@ class Rules(unittest.TestCase):
         self.assertEqual(run(*BENIGN), [])
 
     def test_4688_and_bare_image_name(self):
-        e = ("eventlog", 4688, {"Computer": "WKS02", "TimeCreated": LIVE, "EventData": {
+        e = ("eventlog", 4688, {"Computer": "WKS02", "timestamp": LIVE, "EventData": {
             "NewProcessName": "vssadmin.exe", "CommandLine": "vssadmin delete shadows /all"}})
         self.assertEqual(run(e), [("WKS02", "c947b146")])
 
@@ -126,8 +121,7 @@ class Rules(unittest.TestCase):
                                 "new_process_name": "C:\\Windows\\System32\\vssadmin.exe",
                                 "command_line": "vssadmin delete shadows /all"})
         found = new_engine().poll(FakeRange(e))[0]
-        self.assertEqual((found["host"], found["hostname"]), ("WKS07", "HR-WS-962"))
-        self.assertEqual(found["leads"][0]["event"]["user"], "CORP\\bob")
+        self.assertEqual((found["host"], found["leads"][0]["user"]), ("WKS07", "CORP\\bob"))
 
     def test_bad_rules_are_skipped_not_fatal(self):
         good = {"title": "t", "id": "x", "level": "high", "logsource": "file_event",
@@ -143,8 +137,8 @@ class Rules(unittest.TestCase):
         self.assertEqual(agent.load_rules([dict(good, enabled=False), dict(good, level="low")]), [])
 
     def test_condition_precedence(self):
-        sels = {n: (lambda e, n=n: n in e) for n in ("a", "b", "c")}
-        test = agent._compile_condition("a or b and not c", sels)
+        sels = {n: (lambda e, n=n: n in e, None) for n in ("a", "b", "c")}
+        test, _ = agent._compile_condition("a or b and not c", sels)
         self.assertEqual([test(x) for x in ("a", "ac", "b", "bc", "")], [True, True, True, False, False])
 
 
@@ -158,23 +152,28 @@ class Noise(unittest.TestCase):
         for change in ({"host": "WKS09"}, {"user": "CORP\\eve"}):     # same command, different actor
             self.assertEqual(len(run(nightly, proc(self.CMD % "01/08", **change))), 1)
 
+    def test_routine_encoded_powershell_is_dropped(self):
+        cmd = "powershell.exe -enc " + ENC
+        self.assertEqual(run(proc(cmd, time=OLD), proc(cmd)), [])
+
     def test_repeats_make_one_lead_and_leave_evidence_unchanged(self):
         world, engine = FakeRange(*[proc("vssadmin.exe delete shadows /all")] * 200), new_engine()
         first = engine.poll(world)
         self.assertEqual((len(first), len(first[0]["leads"])), (1, 1))
-        pulls = world.pulls
+        pulls = world.calls["pull"]
         self.assertIs(engine.poll(world), first)
-        self.assertEqual(world.pulls, pulls)                # nothing new: counted, not pulled
-        world.events += [proc("vssadmin.exe delete shadows /all")] * 10
+        self.assertEqual(world.calls["pull"], pulls)                # nothing new: counted, not pulled
+        world.add(*[proc("vssadmin.exe delete shadows /all")] * 10)
         self.assertIs(engine.poll(world), first)
-        world.events.append(proc("bcdedit.exe /set recoveryenabled no"))
-        self.assertEqual([lead["new"] for lead in engine.poll(world)[0]["leads"]], [True, False])
+        world.add(proc("bcdedit.exe /set recoveryenabled no"))
+        self.assertEqual([lead.get("new") for lead in engine.poll(world)[0]["leads"]], [True, None])
 
     def test_reads_every_page_when_the_server_caps_the_limit(self):
-        world = FakeRange(*[proc("whoami.exe")] * 250 + [proc("vssadmin.exe delete shadows")])
-        full = world.logs
-        world.logs = lambda kind, limit=100, **kw: full(kind, limit=min(limit, 100), **kw)
-        self.assertEqual(len(new_engine().poll(world)), 1)
+        world, engine = FakeRange(), new_engine()
+        world.page_cap = 100
+        engine.poll(world)
+        world.add(*[proc("whoami.exe")] * 250 + [proc("vssadmin.exe delete shadows")])
+        self.assertEqual(len(engine.poll(world)), 1)
 
     def test_one_failing_stream_does_not_hide_the_others(self):
         world = FakeRange(proc("vssadmin.exe delete shadows"))
@@ -186,6 +185,110 @@ class Noise(unittest.TestCase):
             return full(kind, **kw)
         world.logs = flaky
         self.assertEqual(len(new_engine().poll(world)), 1)
+
+
+class ServerSearch(unittest.TestCase):
+    def test_every_rule_can_be_searched_for_or_has_an_event_id_of_its_own(self):
+        for rule in agent.load_rules(agent.RULES):
+            with self.subTest(rule.title):
+                self.assertTrue(rule.needles or all(e is not None for _, e in rule.streams))
+
+    def test_needles_never_lose_a_match(self):
+        rules = {r.id[:8]: r for r in agent.load_rules(agent.RULES)}
+        for rule_id, events in MALICIOUS.items():
+            for kind, eid, record in events:
+                with self.subTest(rule_id):
+                    needles = rules[rule_id].needles
+                    self.assertTrue(needles is None or any(
+                        n in "\n".join(agent._normalise(record).values()).lower() for n in needles))
+
+    def test_needles_follow_the_condition(self):
+        def needles(condition, **sels):
+            sels = {n: agent._compile_selection(s, set()) for n, s in sels.items()}
+            return agent._compile_condition(condition, sels)[1]
+        a, b = {"F|contains": ["alpha", "beta"]}, {"F|endswith": "\\gamma.exe"}
+        self.assertEqual(needles("a and b", a=a, b=b), {"\\gamma.exe"})
+        self.assertEqual(needles("a or b", a=a, b=b), {"alpha", "beta", "\\gamma.exe"})
+        self.assertEqual(needles("b and not a", a=a, b=b), {"\\gamma.exe"})
+        self.assertIsNone(needles("b or not a", a=a, b=b))
+        self.assertIsNone(needles("a or b", a=a, b={"F|re": "x+"}))
+        self.assertEqual(needles("a", a={"F": "ab*longer?z"}), {"longer"})
+
+    def test_history_is_searched_not_downloaded(self):
+        world = FakeRange(*[proc("whoami.exe /all", time=OLD)] * 9000 + [proc("vssadmin.exe delete shadows")])
+        self.assertEqual(len(new_engine().poll(world)), 1)
+        self.assertLess(world.cost, 10)
+
+    def test_a_long_backlog_is_finished_in_later_rounds(self):
+        world = FakeRange(*[proc("whoami.exe")] * 9000 + [proc("vssadmin.exe delete shadows")])
+        engine = new_engine()
+        self.assertEqual(engine.poll(world), [])
+        self.assertEqual(len(engine.poll(world)), 1)
+
+    def test_baseline_found_by_another_search_still_counts(self):
+        # "catalog" is searched before "shadow"; days must be judged in time order all the same
+        cmd = "wbadmin.exe delete catalog -quiet shadow"
+        self.assertEqual(run(proc(cmd), proc(cmd, time=OLD)), [])
+
+
+def web(path):
+    return ("weblogs", None, {"host": "SRV-WEB01", "timestamp": LIVE, "remote_ip": "203.0.113.9", "method": "GET",
+                              "path": path, "status": 200, "user_agent": "Mozilla/5.0"})
+
+
+class Packed(unittest.TestCase):
+    """The rules build_rules.py packs from all_rules.yml."""
+
+    def test_all_load_and_the_file_is_small_enough(self):
+        problems = []
+        self.assertGreater(len(agent.all_rules(problems.append)), 1400)
+        self.assertEqual(problems, [])
+        self.assertEqual(len({r.id for r in ALL}), len(ALL))
+        self.assertLess(pathlib.Path(agent.__file__).stat().st_size, 256_000)
+
+    def test_samples(self):
+        child = proc("powershell.exe -w hidden")
+        child[2]["ParentImage"] = "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE"
+        for name, e in {
+                "Office child": child, "Mimikatz": proc("m.exe sekurlsa::logonpasswords"),
+                "comsvcs": proc("rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 624 C:\\t.dmp full"),
+                "Cobalt Strike": event("eventlog", 7045, ServiceName="a1b2", ImagePath="\\\\127.0.0.1\\ADMIN$\\a1b2.exe"),
+                "path traversal": web("/cgi-bin/.%2e/.%2e/.%2e/.%2e/etc/passwd")}.items():
+            with self.subTest(name):
+                self.assertTrue(run(e, rules=ALL))
+
+    def test_ordinary_activity_raises_nothing(self):
+        for e in (proc("notepad.exe notes.txt"), proc("ipconfig.exe /all"), web("/favicon.ico"),
+                  created("C:\\Users\\bob\\Documents\\report.docx")):
+            with self.subTest(e[2]):
+                self.assertEqual(run(e, rules=ALL), [])
+
+    def test_routine_on_any_host_is_dropped_but_not_by_another_program(self):
+        cmd = "sekurlsa::logonpasswords"
+        old = proc(cmd, "C:\\a\\tool.exe", time=OLD, host="WKS02")
+        self.assertEqual(run(old, proc(cmd, "C:\\a\\tool.exe"), rules=ALL), [])
+        self.assertTrue(run(old, proc(cmd, "C:\\b\\other.exe"), rules=ALL))
+
+    def test_rules_on_one_event_share_one_short_lead(self):
+        e = proc("powershell.exe -enc " + ENC + " " + "x" * 3000)
+        copy = ("eventlog", 4688, {"host": "WKS01", "timestamp": LIVE, "new_process_name": e[2]["Image"],
+                                   "command_line": e[2]["CommandLine"], "new_process_id": "42"})
+        engine = new_engine(ALL)
+        (host,) = engine.poll(FakeRange(e, copy))
+        self.assertEqual(len(host["leads"]), 1)
+        self.assertGreater(len(engine.leads), 1)
+        self.assertLess(len(agent.compact(host)), 900)
+        self.assertLessEqual(set(host["leads"][0]), {"why", "at", "user", "pid", "cmd", "parent", "image", "new"})
+
+    def test_wildcards_escapes_and_networks(self):
+        def hit(spec, want, value):
+            return agent._compile_field(spec, want)[0]({"f": value})
+        self.assertTrue(hit("F", "a\\*b?", "A*bc"))
+        self.assertFalse(hit("F", "a\\*b?", "axbc"))
+        self.assertTrue(hit("F|contains", "\\\\\\\\srv\\c$", "x \\\\srv\\C$ y"))
+        self.assertTrue(hit("F|cidr", ["10.0.0.0/8", "::1/128"], "10.1.2.3"))
+        self.assertFalse(hit("F|cidr", "10.0.0.0/8", "11.1.2.3"))
+        self.assertFalse(hit("F|cidr", "10.0.0.0/8", "not an ip"))
 
 
 if __name__ == "__main__":
