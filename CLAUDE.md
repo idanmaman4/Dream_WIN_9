@@ -4,15 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Starter kit for the AI Cyber Range hackathon: build an LLM blue-team agent that defends a simulated Windows AD company (31 hosts) against a live LLM attacker, through one REST API. The engine, attacker and scoring are server-side and not in this repo. The deliverable is a single file, `agent.py` (not created yet), derived from `starter_kit/skeleton_agent.py`, plus a 2–4 page report on the attack (`starter_kit/CONTEST.md` §6a).
+Starter kit for the AI Cyber Range hackathon: build an LLM blue-team agent that defends a simulated Windows AD company (31 hosts) against a live LLM attacker, through one REST API. The engine, attacker and scoring are server-side and not in this repo. The deliverable is a single file, `agent.py`, derived from `starter_kit/skeleton_agent.py`, plus a 2–4 page report on the attack (`starter_kit/CONTEST.md` §6a).
 
 `starter_kit/` is auto-synced from the organizers' private repo and is provided as-is at eval, so changes to `client.py` won't exist there. Put all custom code in `agent.py`.
 
 ## Commands
 
-There is no build, linter or test suite. Run everything from the repo root (the folder containing `starter_kit/`). Examples are Bash syntax.
+There is no build or linter. `test_agent.py` (local only, never uploaded) tests the detection rules offline. Run everything from the repo root (the folder containing `starter_kit/`). Examples are Bash syntax.
 
 ```bash
+python -m unittest test_agent                                            # all rule tests, no range needed
+python -m unittest test_agent.Rules.test_every_rule_compiles             # a single test
+python agent.py --check-rules --api $RANGE_API --token $TOKEN            # what each rule sees on a range: no actions, no model calls
+
 # Requires RANGE_API, TOKEN, ANTHROPIC_BASE_URL, ANTHROPIC_API_KEY (exported or in ./.env)
 python -m starter_kit.skeleton_agent --api $RANGE_API --token $TOKEN --iterations 5   # skeleton; omit --iterations to loop
 python agent.py --api $RANGE_API --token $TOKEN                                       # the submission, as run locally
@@ -47,7 +51,7 @@ sha256sum agent.py
 
 The loop in `skeleton_agent.py` `main()`: `gather_evidence(client)` → if the evidence JSON changed since last round, `decide_anthropic()` runs a tool-use loop (up to 4 model calls) → `run_tool()` maps tool calls to `RangeClient` actions → `score()` → `scorecard()` to check whether the run has ended (HTTP 409 means still live).
 
-`gather_evidence` is an empty stub and the main thing to build; `SYSTEM` is the other lever. The model sees only the returned evidence, and each `decide` call starts a new conversation with no memory of earlier actions.
+In the skeleton `gather_evidence` is an empty stub. In `agent.py` it runs `LeadEngine`: Sigma rules (the `RULES` list, format documented above it) are matched against new records of each `(log kind, event id)` stream, and hits become leads grouped by host. Hits also seen on baseline days are dropped, and each rule raises one lead per host. The returned list must stay unchanged until there is a new lead, because any change triggers a paid model call. Every rule needs a malicious sample in `test_agent.py`. `SYSTEM` is the other lever. The model sees only the returned evidence, and each `decide` call starts a new conversation with no memory of earlier actions.
 
 Skeleton behaviours to handle when building on it:
 
