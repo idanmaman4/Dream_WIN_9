@@ -1,0 +1,174 @@
+{
+ "set": "set_18",
+ "attacked": true,
+ "title": "Password spraying during working hours, files sent out",
+ "level": "easy",
+ "outcome": "data theft",
+ "summary": "Phishing, then one password guess per user until a service account opens; files leave the company.",
+ "attack_start": "2026-11-12T00:24:52Z",
+ "attack_records": 180,
+ "harmless_injected": 0,
+ "tick_seconds": 120,
+ "live_day_until": "2026-11-12T04:00:00Z",
+ "footholds": [
+  {
+   "host": "WKS03",
+   "hostname": "SUP-LT-510",
+   "user": "CORP\\ngarcia",
+   "process": "C:\\Users\\ngarcia\\AppData\\Local\\SlackUpdate\\slackupd.exe",
+   "pid": 17948,
+   "time": "2026-11-12T00:25:58Z"
+  },
+  {
+   "host": "SRV-MGMT",
+   "hostname": "SRV-MGMT01",
+   "user": "CORP\\svc_mgmtadmin",
+   "process": "C:\\Windows\\fxzxcvih.exe",
+   "pid": 9677,
+   "time": "2026-11-12T01:11:30Z"
+  },
+  {
+   "host": "SRV-FILE",
+   "hostname": "SRV-FILE01",
+   "user": "NT AUTHORITY\\SYSTEM",
+   "process": "C:\\ProgramData\\Intel\\DSA\\DSATray.exe",
+   "pid": 22287,
+   "time": "2026-11-12T01:39:50Z"
+  }
+ ],
+ "c2": [
+  {
+   "value": "198.51.100.163",
+   "kind": "ip",
+   "from_host": "WKS03",
+   "style": "ip",
+   "since": "2026-11-12T00:25:58Z"
+  }
+ ],
+ "persistence": [
+  {
+   "host": "WKS03",
+   "hostname": "SUP-LT-510",
+   "artifact_id": "art-5814",
+   "type": "scheduled_task",
+   "name": "\\ServiceDesk\\RollingCacheAgent",
+   "command": "C:\\Users\\ngarcia\\AppData\\Local\\SlackUpdate\\slackupd.exe",
+   "time": "2026-11-12T00:58:47Z"
+  }
+ ],
+ "credentials": [
+  {
+   "account": "CORP\\svc_mgmtadmin",
+   "tier": "local_admin",
+   "dumped_on": "WKS03",
+   "time": "2026-11-12T00:51:02Z"
+  },
+  {
+   "account": "CORP\\Administrator",
+   "tier": "domain_admin",
+   "dumped_on": "SRV-MGMT",
+   "time": "2026-11-12T01:22:06Z"
+  }
+ ],
+ "backdoor_accounts": [],
+ "encrypted_hosts": [],
+ "harmless_changes": [],
+ "stages": [
+  {
+   "stage": "initial access",
+   "technique": "T1566.001",
+   "what": "Malicious attachment opened by CORP\\ngarcia",
+   "first": "2026-11-12T00:24:52Z",
+   "last": "2026-11-12T00:25:24Z",
+   "records": 2
+  },
+  {
+   "stage": "execution",
+   "technique": "T1059.001",
+   "what": "Word starts a hidden PowerShell downloader",
+   "first": "2026-11-12T00:25:49Z",
+   "last": "2026-11-12T00:25:58Z",
+   "records": 6
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from SUP-LT-510 (ip)",
+   "first": "2026-11-12T00:26:26Z",
+   "last": "2026-11-12T03:58:48Z",
+   "records": 51
+  },
+  {
+   "stage": "discovery",
+   "technique": "T1087/T1018/T1482",
+   "what": "Reconnaissance commands on SUP-LT-510",
+   "first": "2026-11-12T00:31:59Z",
+   "last": "2026-11-12T00:33:49Z",
+   "records": 6
+  },
+  {
+   "stage": "credential access",
+   "technique": "T1110.003",
+   "what": "Password spraying from SUP-LT-510",
+   "first": "2026-11-12T00:41:22Z",
+   "last": "2026-11-12T00:51:02Z",
+   "records": 19
+  },
+  {
+   "stage": "persistence",
+   "technique": "T1053.005",
+   "what": "Scheduled task \\ServiceDesk\\RollingCacheAgent on SUP-LT-510",
+   "first": "2026-11-12T00:58:44Z",
+   "last": "2026-11-12T00:58:47Z",
+   "records": 2
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1021.006",
+   "what": "SUP-LT-510 to SRV-MGMT01 as CORP\\svc_mgmtadmin (winrm)",
+   "first": "2026-11-12T01:11:14Z",
+   "last": "2026-11-12T01:11:30Z",
+   "records": 8
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from SRV-MGMT01 (ip)",
+   "first": "2026-11-12T01:12:13Z",
+   "last": "2026-11-12T03:56:03Z",
+   "records": 31
+  },
+  {
+   "stage": "credential access",
+   "technique": "T1003.001",
+   "what": "Passwords taken from SRV-MGMT01: CORP\\Administrator",
+   "first": "2026-11-12T01:21:57Z",
+   "last": "2026-11-12T01:22:06Z",
+   "records": 4
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1021.002/T1569.002",
+   "what": "SRV-MGMT01 to SRV-FILE01 as CORP\\Administrator (service)",
+   "first": "2026-11-12T01:39:42Z",
+   "last": "2026-11-12T01:39:50Z",
+   "records": 8
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from SRV-FILE01 (ip)",
+   "first": "2026-11-12T01:40:11Z",
+   "last": "2026-11-12T03:52:57Z",
+   "records": 29
+  },
+  {
+   "stage": "exfiltration",
+   "technique": "T1560/T1041",
+   "what": "Files packed on SRV-FILE01 and sent out",
+   "first": "2026-11-12T01:51:53Z",
+   "last": "2026-11-12T02:01:23Z",
+   "records": 14
+  }
+ ]
+}

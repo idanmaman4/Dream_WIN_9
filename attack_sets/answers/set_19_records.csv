@@ -1,0 +1,757 @@
+﻿_id,file,timestamp,attacker,stage,technique,what
+482321,sysmon,2026-11-12T00:02:54Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482383,sysmon,2026-11-12T00:07:21Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482463,eventlog,2026-11-12T00:13:32Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+482545,sysmon,2026-11-12T00:17:32Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482580,sysmon,2026-11-12T00:20:51Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482582,sysmon,2026-11-12T00:20:53Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482661,sysmon,2026-11-12T00:26:58Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+482664,sysmon,2026-11-12T00:27:19Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482704,sysmon,2026-11-12T00:27:31Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482736,sysmon,2026-11-12T00:28:41Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482794,sysmon,2026-11-12T00:32:49Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+482795,network,2026-11-12T00:32:49Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+482796,network,2026-11-12T00:32:49Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+482797,firewall,2026-11-12T00:32:49Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+482799,sysmon,2026-11-12T00:33:20Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482816,sysmon,2026-11-12T00:33:28Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+482817,network,2026-11-12T00:33:28Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+482818,network,2026-11-12T00:33:28Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+482819,firewall,2026-11-12T00:33:28Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+482834,sysmon,2026-11-12T00:35:05Z,1,initial access,T1566.001,Attachment opened by CORP\asmith replaces the usual Office helper file
+482840,sysmon,2026-11-12T00:35:39Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+482857,sysmon,2026-11-12T00:36:11Z,1,initial access,T1566.001,Attachment opened by CORP\asmith replaces the usual Office helper file
+482864,sysmon,2026-11-12T00:36:16Z,1,execution,T1574/T1218,Office starts the replaced helper
+482879,sysmon,2026-11-12T00:36:51Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+482880,network,2026-11-12T00:36:51Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+482881,network,2026-11-12T00:36:51Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+482882,firewall,2026-11-12T00:36:51Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+482895,sysmon,2026-11-12T00:36:59Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+482896,network,2026-11-12T00:36:59Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+482897,network,2026-11-12T00:36:59Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+482898,firewall,2026-11-12T00:36:59Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+482906,sysmon,2026-11-12T00:39:31Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+482907,network,2026-11-12T00:39:31Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+482908,network,2026-11-12T00:39:31Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+482909,firewall,2026-11-12T00:39:31Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+482931,sysmon,2026-11-12T00:39:34Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+482932,network,2026-11-12T00:39:34Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+482933,network,2026-11-12T00:39:34Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+482934,firewall,2026-11-12T00:39:34Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+482943,sysmon,2026-11-12T00:40:01Z,0,harmless,,CORP\svossen2 installs Clipnest
+482944,network,2026-11-12T00:40:01Z,0,harmless,,CORP\svossen2 installs Clipnest
+482945,sysmon,2026-11-12T00:40:02Z,0,harmless,,CORP\svossen2 installs Clipnest
+482946,network,2026-11-12T00:40:02Z,0,harmless,,CORP\svossen2 installs Clipnest
+482947,firewall,2026-11-12T00:40:02Z,0,harmless,,CORP\svossen2 installs Clipnest
+482948,sysmon,2026-11-12T00:40:08Z,0,harmless,,CORP\svossen2 installs Clipnest
+482949,sysmon,2026-11-12T00:40:36Z,0,harmless,,CORP\svossen2 installs Clipnest
+482950,sysmon,2026-11-12T00:40:53Z,0,harmless,,CORP\svossen2 installs Clipnest
+482951,sysmon,2026-11-12T00:40:55Z,0,harmless,,CORP\svossen2 installs Clipnest
+482952,sysmon,2026-11-12T00:40:56Z,0,harmless,,CORP\svossen2 installs Clipnest
+482953,sysmon,2026-11-12T00:41:16Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+482954,network,2026-11-12T00:41:16Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+482955,network,2026-11-12T00:41:16Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+482956,firewall,2026-11-12T00:41:16Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+482972,sysmon,2026-11-12T00:41:18Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+482973,network,2026-11-12T00:41:18Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+482974,network,2026-11-12T00:41:18Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+482975,firewall,2026-11-12T00:41:18Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+482990,eventlog,2026-11-12T00:42:42Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+483041,sysmon,2026-11-12T00:44:06Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483042,network,2026-11-12T00:44:06Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483043,network,2026-11-12T00:44:06Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483044,firewall,2026-11-12T00:44:06Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483060,sysmon,2026-11-12T00:45:03Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483061,network,2026-11-12T00:45:03Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483062,network,2026-11-12T00:45:03Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483063,firewall,2026-11-12T00:45:03Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483068,sysmon,2026-11-12T00:45:14Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483109,sysmon,2026-11-12T00:48:18Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483110,network,2026-11-12T00:48:18Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483111,network,2026-11-12T00:48:18Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483112,firewall,2026-11-12T00:48:18Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483113,sysmon,2026-11-12T00:48:25Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483114,network,2026-11-12T00:48:25Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483115,network,2026-11-12T00:48:25Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483116,firewall,2026-11-12T00:48:25Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483128,sysmon,2026-11-12T00:48:58Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483131,sysmon,2026-11-12T00:49:41Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+483132,network,2026-11-12T00:49:41Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+483133,network,2026-11-12T00:49:41Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+483134,firewall,2026-11-12T00:49:41Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+483136,sysmon,2026-11-12T00:49:42Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483139,sysmon,2026-11-12T00:49:55Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+483140,network,2026-11-12T00:49:55Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+483141,network,2026-11-12T00:49:55Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+483142,firewall,2026-11-12T00:49:55Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+483158,eventlog,2026-11-12T00:50:00Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483159,eventlog,2026-11-12T00:50:00Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483160,eventlog,2026-11-12T00:50:00Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483161,sysmon,2026-11-12T00:51:08Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483162,sysmon,2026-11-12T00:51:50Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483190,sysmon,2026-11-12T00:50:51Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483191,network,2026-11-12T00:50:51Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483192,network,2026-11-12T00:50:51Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483193,firewall,2026-11-12T00:50:51Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483195,sysmon,2026-11-12T00:51:41Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483196,network,2026-11-12T00:51:41Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483197,network,2026-11-12T00:51:41Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483198,firewall,2026-11-12T00:51:41Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483200,sysmon,2026-11-12T00:52:04Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483203,sysmon,2026-11-12T00:52:35Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483204,network,2026-11-12T00:52:35Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483205,network,2026-11-12T00:52:35Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483206,firewall,2026-11-12T00:52:35Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483216,sysmon,2026-11-12T00:53:16Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483217,eventlog,2026-11-12T00:53:32Z,0,harmless,,Ordinary task record borrowed from the baseline week
+483262,sysmon,2026-11-12T00:54:06Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483265,sysmon,2026-11-12T00:56:21Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483266,network,2026-11-12T00:56:21Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483267,network,2026-11-12T00:56:21Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483268,firewall,2026-11-12T00:56:21Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483285,sysmon,2026-11-12T00:56:31Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+483286,network,2026-11-12T00:56:31Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+483287,network,2026-11-12T00:56:31Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+483288,firewall,2026-11-12T00:56:31Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+483296,eventlog,2026-11-12T00:57:31Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+483297,eventlog,2026-11-12T00:57:31Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+483298,eventlog,2026-11-12T00:57:31Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+483306,sysmon,2026-11-12T00:57:37Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483324,sysmon,2026-11-12T00:58:02Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+483325,sysmon,2026-11-12T00:58:48Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+483334,sysmon,2026-11-12T00:58:34Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483335,network,2026-11-12T00:58:34Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483336,network,2026-11-12T00:58:34Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483337,firewall,2026-11-12T00:58:34Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483340,sysmon,2026-11-12T00:59:40Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483341,network,2026-11-12T00:59:40Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483342,network,2026-11-12T00:59:40Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483343,firewall,2026-11-12T00:59:40Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483346,sysmon,2026-11-12T00:59:53Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+483347,network,2026-11-12T00:59:53Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+483348,network,2026-11-12T00:59:53Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+483349,firewall,2026-11-12T00:59:53Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+483360,sysmon,2026-11-12T01:00:15Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+483361,network,2026-11-12T01:00:15Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+483362,network,2026-11-12T01:00:15Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+483363,firewall,2026-11-12T01:00:15Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+483371,sysmon,2026-11-12T01:00:40Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483384,eventlog,2026-11-12T01:01:38Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+483391,sysmon,2026-11-12T01:01:53Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483392,network,2026-11-12T01:01:53Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483393,network,2026-11-12T01:01:53Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483394,firewall,2026-11-12T01:01:53Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483462,sysmon,2026-11-12T01:04:06Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483463,network,2026-11-12T01:04:06Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483464,network,2026-11-12T01:04:06Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483465,firewall,2026-11-12T01:04:06Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483470,sysmon,2026-11-12T01:04:31Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483483,sysmon,2026-11-12T01:04:11Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483491,eventlog,2026-11-12T01:06:03Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483492,eventlog,2026-11-12T01:06:03Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483493,eventlog,2026-11-12T01:06:03Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483494,sysmon,2026-11-12T01:06:53Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483495,sysmon,2026-11-12T01:07:36Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483499,sysmon,2026-11-12T01:06:03Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483500,network,2026-11-12T01:06:03Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483501,network,2026-11-12T01:06:03Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483502,firewall,2026-11-12T01:06:03Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483506,sysmon,2026-11-12T01:06:10Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483511,sysmon,2026-11-12T01:06:19Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483512,network,2026-11-12T01:06:19Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483513,network,2026-11-12T01:06:19Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483514,firewall,2026-11-12T01:06:19Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483523,sysmon,2026-11-12T01:07:27Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483537,sysmon,2026-11-12T01:08:13Z,1,credential access,T1003.001,"Passwords read from memory on MKT-PC-129: CORP\asmith, CORP\Administrator"
+483545,sysmon,2026-11-12T01:09:12Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483546,network,2026-11-12T01:09:12Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483547,network,2026-11-12T01:09:12Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483548,firewall,2026-11-12T01:09:12Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483561,sysmon,2026-11-12T01:09:51Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+483562,network,2026-11-12T01:09:51Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+483563,network,2026-11-12T01:09:51Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+483564,firewall,2026-11-12T01:09:51Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+483601,eventlog,2026-11-12T01:10:04Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+483603,sysmon,2026-11-12T01:11:27Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+483604,network,2026-11-12T01:11:27Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+483605,network,2026-11-12T01:11:27Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+483606,firewall,2026-11-12T01:11:27Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+483630,sysmon,2026-11-12T01:11:36Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483633,sysmon,2026-11-12T01:12:09Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483634,network,2026-11-12T01:12:09Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483635,network,2026-11-12T01:12:09Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483636,firewall,2026-11-12T01:12:09Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483654,sysmon,2026-11-12T01:12:22Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483655,network,2026-11-12T01:12:22Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483656,network,2026-11-12T01:12:22Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483657,firewall,2026-11-12T01:12:22Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483659,sysmon,2026-11-12T01:13:17Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483662,sysmon,2026-11-12T01:14:35Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483663,network,2026-11-12T01:14:35Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483664,network,2026-11-12T01:14:35Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483665,firewall,2026-11-12T01:14:35Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483671,eventlog,2026-11-12T01:14:54Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+483673,sysmon,2026-11-12T01:14:56Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483675,eventlog,2026-11-12T01:15:30Z,0,harmless,,Ordinary task record borrowed from the baseline week
+483682,sysmon,2026-11-12T01:15:58Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483683,network,2026-11-12T01:15:58Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483684,network,2026-11-12T01:15:58Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483685,firewall,2026-11-12T01:15:58Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483716,sysmon,2026-11-12T01:17:05Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+483717,network,2026-11-12T01:17:05Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+483718,network,2026-11-12T01:17:05Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+483719,firewall,2026-11-12T01:17:05Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+483722,sysmon,2026-11-12T01:18:25Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483724,sysmon,2026-11-12T01:19:31Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483725,network,2026-11-12T01:19:31Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483726,network,2026-11-12T01:19:31Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483727,firewall,2026-11-12T01:19:31Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483754,sysmon,2026-11-12T01:19:42Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483756,sysmon,2026-11-12T01:19:54Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+483757,network,2026-11-12T01:19:54Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+483758,network,2026-11-12T01:19:54Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+483759,firewall,2026-11-12T01:19:54Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+483775,sysmon,2026-11-12T01:18:12Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483788,sysmon,2026-11-12T01:18:28Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483789,network,2026-11-12T01:18:28Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483790,network,2026-11-12T01:18:28Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483791,firewall,2026-11-12T01:18:28Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483793,sysmon,2026-11-12T01:21:58Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483794,network,2026-11-12T01:21:58Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483795,network,2026-11-12T01:21:58Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483796,firewall,2026-11-12T01:21:58Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483809,sysmon,2026-11-12T01:20:40Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483811,sysmon,2026-11-12T01:22:30Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+483812,network,2026-11-12T01:22:30Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+483813,network,2026-11-12T01:22:30Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+483814,firewall,2026-11-12T01:22:30Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+483839,sysmon,2026-11-12T01:22:53Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483841,sysmon,2026-11-12T01:23:27Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483842,network,2026-11-12T01:23:27Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483843,network,2026-11-12T01:23:27Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483844,firewall,2026-11-12T01:23:27Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483847,sysmon,2026-11-12T01:23:46Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483848,network,2026-11-12T01:23:46Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483849,network,2026-11-12T01:23:46Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483850,firewall,2026-11-12T01:23:46Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483855,eventlog,2026-11-12T01:25:21Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483856,eventlog,2026-11-12T01:25:21Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483857,eventlog,2026-11-12T01:25:21Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483865,sysmon,2026-11-12T01:25:35Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483868,network,2026-11-12T01:25:38Z,1,lateral movement,T1021.002/T1569.002,PsExec from MKT-PC-129 to SRV-PRINT01 as Administrator
+483869,eventlog,2026-11-12T01:25:38Z,1,lateral movement,T1021.002/T1569.002,PsExec from MKT-PC-129 to SRV-PRINT01 as Administrator
+483870,eventlog,2026-11-12T01:25:38Z,1,lateral movement,T1021.002/T1569.002,PsExec from MKT-PC-129 to SRV-PRINT01 as Administrator
+483871,eventlog,2026-11-12T01:25:38Z,1,lateral movement,T1021.002/T1569.002,PsExec from MKT-PC-129 to SRV-PRINT01 as Administrator
+483872,sysmon,2026-11-12T01:25:42Z,1,lateral movement,T1021.002/T1569.002,PsExec from MKT-PC-129 to SRV-PRINT01 as Administrator
+483873,sysmon,2026-11-12T01:25:59Z,1,lateral movement,T1021.002/T1569.002,PsExec from MKT-PC-129 to SRV-PRINT01 as Administrator
+483904,sysmon,2026-11-12T01:26:32Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483905,sysmon,2026-11-12T01:26:58Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483910,network,2026-11-12T01:27:08Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+483921,sysmon,2026-11-12T01:27:19Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483922,network,2026-11-12T01:27:19Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483923,network,2026-11-12T01:27:19Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483924,firewall,2026-11-12T01:27:19Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+483925,sysmon,2026-11-12T01:27:39Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483926,network,2026-11-12T01:27:39Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483927,network,2026-11-12T01:27:39Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483928,firewall,2026-11-12T01:27:39Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+483937,sysmon,2026-11-12T01:28:03Z,0,harmless,,CORP\bwilson2 installs Notecove
+483938,network,2026-11-12T01:28:03Z,0,harmless,,CORP\bwilson2 installs Notecove
+483939,sysmon,2026-11-12T01:28:04Z,0,harmless,,CORP\bwilson2 installs Notecove
+483940,network,2026-11-12T01:28:04Z,0,harmless,,CORP\bwilson2 installs Notecove
+483941,firewall,2026-11-12T01:28:04Z,0,harmless,,CORP\bwilson2 installs Notecove
+483942,sysmon,2026-11-12T01:28:11Z,0,harmless,,CORP\bwilson2 installs Notecove
+483943,sysmon,2026-11-12T01:28:36Z,0,harmless,,CORP\bwilson2 installs Notecove
+483944,sysmon,2026-11-12T01:28:56Z,0,harmless,,CORP\bwilson2 installs Notecove
+483945,sysmon,2026-11-12T01:28:57Z,0,harmless,,CORP\bwilson2 installs Notecove
+483946,sysmon,2026-11-12T01:29:01Z,0,harmless,,CORP\bwilson2 installs Notecove
+483949,sysmon,2026-11-12T01:28:26Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483957,sysmon,2026-11-12T01:29:17Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483958,network,2026-11-12T01:29:17Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483959,network,2026-11-12T01:29:17Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483960,firewall,2026-11-12T01:29:17Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+483968,sysmon,2026-11-12T01:29:19Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483970,sysmon,2026-11-12T01:29:21Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+483971,network,2026-11-12T01:29:21Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+483972,network,2026-11-12T01:29:21Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+483973,firewall,2026-11-12T01:29:21Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+483974,sysmon,2026-11-12T01:29:26Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484027,sysmon,2026-11-12T01:32:03Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484038,sysmon,2026-11-12T01:32:20Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+484039,network,2026-11-12T01:32:20Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+484040,network,2026-11-12T01:32:20Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+484041,firewall,2026-11-12T01:32:20Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+484046,sysmon,2026-11-12T01:34:20Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+484047,network,2026-11-12T01:34:20Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+484048,network,2026-11-12T01:34:20Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+484049,firewall,2026-11-12T01:34:20Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+484055,sysmon,2026-11-12T01:34:45Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+484056,network,2026-11-12T01:34:45Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+484057,network,2026-11-12T01:34:45Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+484058,firewall,2026-11-12T01:34:45Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+484063,sysmon,2026-11-12T01:34:49Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484064,network,2026-11-12T01:34:49Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484065,network,2026-11-12T01:34:49Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484066,firewall,2026-11-12T01:34:49Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484076,sysmon,2026-11-12T01:35:00Z,0,harmless,,IT person troubleshooting the network on OPS-WS-985
+484077,sysmon,2026-11-12T01:35:14Z,0,harmless,,IT person troubleshooting the network on OPS-WS-985
+484102,sysmon,2026-11-12T01:36:03Z,0,harmless,,IT person troubleshooting the network on OPS-WS-985
+484103,sysmon,2026-11-12T01:36:21Z,0,harmless,,IT person troubleshooting the network on OPS-WS-985
+484104,sysmon,2026-11-12T01:37:07Z,0,harmless,,IT person troubleshooting the network on OPS-WS-985
+484105,sysmon,2026-11-12T01:37:55Z,0,harmless,,IT person troubleshooting the network on OPS-WS-985
+484135,sysmon,2026-11-12T01:38:29Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+484136,network,2026-11-12T01:38:29Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+484137,network,2026-11-12T01:38:29Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+484138,firewall,2026-11-12T01:38:29Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906
+484140,sysmon,2026-11-12T01:39:23Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484141,network,2026-11-12T01:39:23Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484142,network,2026-11-12T01:39:23Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484143,firewall,2026-11-12T01:39:23Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484160,sysmon,2026-11-12T01:40:04Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484166,sysmon,2026-11-12T01:40:52Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+484167,network,2026-11-12T01:40:52Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+484168,network,2026-11-12T01:40:52Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+484169,firewall,2026-11-12T01:40:52Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+484200,sysmon,2026-11-12T01:40:33Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484201,network,2026-11-12T01:40:33Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484202,network,2026-11-12T01:40:33Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484203,firewall,2026-11-12T01:40:33Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484204,sysmon,2026-11-12T01:42:01Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+484205,network,2026-11-12T01:42:01Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+484206,network,2026-11-12T01:42:01Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+484207,firewall,2026-11-12T01:42:01Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+484211,sysmon,2026-11-12T01:42:50Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484212,network,2026-11-12T01:42:50Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484213,network,2026-11-12T01:42:50Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484214,firewall,2026-11-12T01:42:50Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484223,sysmon,2026-11-12T01:43:47Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484224,network,2026-11-12T01:43:47Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484225,network,2026-11-12T01:43:47Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484226,firewall,2026-11-12T01:43:47Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484257,network,2026-11-12T01:44:07Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+484286,sysmon,2026-11-12T01:46:09Z,1,persistence,T1053.005,Scheduled task \Microsoft\ContosoLicensingMonitor on SRV-PRINT01
+484287,eventlog,2026-11-12T01:46:41Z,1,persistence,T1053.005,Scheduled task \Microsoft\ContosoLicensingMonitor on SRV-PRINT01
+484308,sysmon,2026-11-12T01:46:16Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484309,network,2026-11-12T01:46:16Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484310,network,2026-11-12T01:46:16Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484311,firewall,2026-11-12T01:46:16Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484312,sysmon,2026-11-12T01:46:19Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484313,network,2026-11-12T01:46:19Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484314,network,2026-11-12T01:46:19Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484315,firewall,2026-11-12T01:46:19Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484318,eventlog,2026-11-12T01:47:28Z,0,harmless,,Ordinary task record borrowed from the baseline week
+484320,sysmon,2026-11-12T01:48:19Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484344,eventlog,2026-11-12T01:48:45Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+484351,sysmon,2026-11-12T01:49:04Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+484352,network,2026-11-12T01:49:04Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+484353,network,2026-11-12T01:49:04Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+484354,firewall,2026-11-12T01:49:04Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+484365,sysmon,2026-11-12T01:49:09Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484384,sysmon,2026-11-12T01:51:04Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484385,network,2026-11-12T01:51:04Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484386,network,2026-11-12T01:51:04Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484387,firewall,2026-11-12T01:51:04Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484392,eventlog,2026-11-12T01:51:07Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+484396,sysmon,2026-11-12T01:51:46Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484397,network,2026-11-12T01:51:46Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484398,network,2026-11-12T01:51:46Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484399,firewall,2026-11-12T01:51:46Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484423,sysmon,2026-11-12T01:52:50Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484424,network,2026-11-12T01:52:50Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484425,network,2026-11-12T01:52:50Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484426,firewall,2026-11-12T01:52:50Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484473,sysmon,2026-11-12T01:54:20Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484500,sysmon,2026-11-12T01:56:53Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484501,network,2026-11-12T01:56:53Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484502,network,2026-11-12T01:56:53Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484503,firewall,2026-11-12T01:56:53Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484528,eventlog,2026-11-12T01:58:08Z,0,harmless,,Ordinary task record borrowed from the baseline week
+484530,sysmon,2026-11-12T01:59:01Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484538,sysmon,2026-11-12T01:59:21Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484539,network,2026-11-12T01:59:21Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484540,network,2026-11-12T01:59:21Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484541,firewall,2026-11-12T01:59:21Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484547,network,2026-11-12T01:59:31Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+484553,sysmon,2026-11-12T01:59:46Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484566,sysmon,2026-11-12T02:00:21Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484567,network,2026-11-12T02:00:21Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484568,network,2026-11-12T02:00:21Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484569,firewall,2026-11-12T02:00:21Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484578,sysmon,2026-11-12T02:01:04Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+484579,network,2026-11-12T02:01:04Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+484580,network,2026-11-12T02:01:04Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+484581,firewall,2026-11-12T02:01:04Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187
+484589,sysmon,2026-11-12T02:02:11Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484596,sysmon,2026-11-12T02:02:17Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484598,sysmon,2026-11-12T02:02:29Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484607,sysmon,2026-11-12T02:02:33Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484610,sysmon,2026-11-12T02:02:57Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484611,network,2026-11-12T02:02:57Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484612,network,2026-11-12T02:02:57Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484613,firewall,2026-11-12T02:02:57Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484621,sysmon,2026-11-12T02:03:03Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484626,sysmon,2026-11-12T02:03:55Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484645,sysmon,2026-11-12T02:02:45Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+484646,network,2026-11-12T02:02:45Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+484647,network,2026-11-12T02:02:45Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+484648,firewall,2026-11-12T02:02:45Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+484651,sysmon,2026-11-12T02:05:03Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+484652,network,2026-11-12T02:05:03Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+484653,network,2026-11-12T02:05:03Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+484654,firewall,2026-11-12T02:05:03Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+484663,eventlog,2026-11-12T02:05:55Z,0,harmless,,Ordinary task record borrowed from the baseline week
+484675,sysmon,2026-11-12T02:06:43Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484692,sysmon,2026-11-12T02:06:55Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484693,network,2026-11-12T02:06:55Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484694,network,2026-11-12T02:06:55Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484695,firewall,2026-11-12T02:06:55Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484733,sysmon,2026-11-12T02:08:10Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484734,network,2026-11-12T02:08:10Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484735,network,2026-11-12T02:08:10Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484736,firewall,2026-11-12T02:08:10Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484749,network,2026-11-12T02:10:33Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+484755,network,2026-11-12T02:11:11Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-PRINT01 to SRV-FILE01 as Administrator
+484756,eventlog,2026-11-12T02:11:11Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-PRINT01 to SRV-FILE01 as Administrator
+484757,eventlog,2026-11-12T02:11:11Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-PRINT01 to SRV-FILE01 as Administrator
+484758,eventlog,2026-11-12T02:11:11Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-PRINT01 to SRV-FILE01 as Administrator
+484759,sysmon,2026-11-12T02:11:16Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-PRINT01 to SRV-FILE01 as Administrator
+484760,sysmon,2026-11-12T02:11:39Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-PRINT01 to SRV-FILE01 as Administrator
+484767,sysmon,2026-11-12T02:11:24Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484768,network,2026-11-12T02:11:24Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484769,network,2026-11-12T02:11:24Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484770,firewall,2026-11-12T02:11:24Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484773,network,2026-11-12T02:12:10Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+484787,eventlog,2026-11-12T02:13:46Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+484789,sysmon,2026-11-12T02:13:50Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484792,sysmon,2026-11-12T02:12:08Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484794,sysmon,2026-11-12T02:14:49Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484795,network,2026-11-12T02:14:49Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484796,network,2026-11-12T02:14:49Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484797,firewall,2026-11-12T02:14:49Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484815,sysmon,2026-11-12T02:15:03Z,0,harmless,,CORP\rlopez2 installs PlanPeak
+484816,network,2026-11-12T02:15:03Z,0,harmless,,CORP\rlopez2 installs PlanPeak
+484817,sysmon,2026-11-12T02:15:04Z,0,harmless,,CORP\rlopez2 installs PlanPeak
+484818,network,2026-11-12T02:15:04Z,0,harmless,,CORP\rlopez2 installs PlanPeak
+484819,firewall,2026-11-12T02:15:04Z,0,harmless,,CORP\rlopez2 installs PlanPeak
+484820,sysmon,2026-11-12T02:15:10Z,0,harmless,,CORP\rlopez2 installs PlanPeak
+484821,sysmon,2026-11-12T02:15:41Z,0,harmless,,CORP\rlopez2 installs PlanPeak
+484822,sysmon,2026-11-12T02:15:58Z,0,harmless,,CORP\rlopez2 installs PlanPeak
+484826,sysmon,2026-11-12T02:15:46Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484827,network,2026-11-12T02:15:46Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484828,network,2026-11-12T02:15:46Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484829,firewall,2026-11-12T02:15:46Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484853,sysmon,2026-11-12T02:16:01Z,0,harmless,,CORP\rlopez2 installs PlanPeak
+484854,sysmon,2026-11-12T02:16:03Z,0,harmless,,CORP\rlopez2 installs PlanPeak
+484867,sysmon,2026-11-12T02:16:23Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+484868,network,2026-11-12T02:16:23Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+484869,network,2026-11-12T02:16:23Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+484870,firewall,2026-11-12T02:16:23Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+484878,sysmon,2026-11-12T02:17:51Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484889,sysmon,2026-11-12T02:18:27Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484890,network,2026-11-12T02:18:27Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484891,network,2026-11-12T02:18:27Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484892,firewall,2026-11-12T02:18:27Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+484927,eventlog,2026-11-12T02:19:29Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+484954,sysmon,2026-11-12T02:20:32Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484955,network,2026-11-12T02:20:32Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484956,network,2026-11-12T02:20:32Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484957,firewall,2026-11-12T02:20:32Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+484963,sysmon,2026-11-12T02:22:01Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484967,sysmon,2026-11-12T02:22:19Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484968,network,2026-11-12T02:22:19Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484969,network,2026-11-12T02:22:19Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484970,firewall,2026-11-12T02:22:19Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+484982,sysmon,2026-11-12T02:22:37Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484987,sysmon,2026-11-12T02:22:40Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484989,sysmon,2026-11-12T02:22:46Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+484990,network,2026-11-12T02:22:46Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+484991,network,2026-11-12T02:22:46Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+484992,firewall,2026-11-12T02:22:46Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+484997,sysmon,2026-11-12T02:22:47Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485002,sysmon,2026-11-12T02:23:15Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485003,network,2026-11-12T02:23:15Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485004,network,2026-11-12T02:23:15Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485005,firewall,2026-11-12T02:23:15Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485021,sysmon,2026-11-12T02:24:06Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485022,network,2026-11-12T02:24:06Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485023,network,2026-11-12T02:24:06Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485024,firewall,2026-11-12T02:24:06Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485025,sysmon,2026-11-12T02:24:38Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485048,sysmon,2026-11-12T02:24:52Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+485049,network,2026-11-12T02:24:52Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+485050,network,2026-11-12T02:24:52Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+485051,firewall,2026-11-12T02:24:52Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+485061,network,2026-11-12T02:25:26Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+485109,sysmon,2026-11-12T02:28:00Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485110,network,2026-11-12T02:28:00Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485111,network,2026-11-12T02:28:00Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485112,firewall,2026-11-12T02:28:00Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485151,sysmon,2026-11-12T02:31:13Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485152,network,2026-11-12T02:31:13Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485153,network,2026-11-12T02:31:13Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485154,firewall,2026-11-12T02:31:13Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485159,sysmon,2026-11-12T02:32:00Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485172,network,2026-11-12T02:32:18Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+485178,sysmon,2026-11-12T02:32:32Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485181,sysmon,2026-11-12T02:33:03Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485182,network,2026-11-12T02:33:03Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485183,network,2026-11-12T02:33:03Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485184,firewall,2026-11-12T02:33:03Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485187,eventlog,2026-11-12T02:33:53Z,0,harmless,,Ordinary task record borrowed from the baseline week
+485202,sysmon,2026-11-12T02:32:24Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485203,network,2026-11-12T02:32:24Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485204,network,2026-11-12T02:32:24Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485205,firewall,2026-11-12T02:32:24Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485208,sysmon,2026-11-12T02:34:56Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485209,network,2026-11-12T02:34:56Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485210,network,2026-11-12T02:34:56Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485211,firewall,2026-11-12T02:34:56Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485225,network,2026-11-12T02:35:45Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+485241,sysmon,2026-11-12T02:36:22Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485260,sysmon,2026-11-12T02:37:20Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485261,network,2026-11-12T02:37:20Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485262,network,2026-11-12T02:37:20Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485263,firewall,2026-11-12T02:37:20Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485267,sysmon,2026-11-12T02:37:27Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+485268,network,2026-11-12T02:37:27Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+485269,network,2026-11-12T02:37:27Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+485270,firewall,2026-11-12T02:37:27Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954
+485285,sysmon,2026-11-12T02:38:25Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+485286,network,2026-11-12T02:38:25Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+485287,network,2026-11-12T02:38:25Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+485288,firewall,2026-11-12T02:38:25Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+485305,sysmon,2026-11-12T02:39:34Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485306,network,2026-11-12T02:39:34Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485307,network,2026-11-12T02:39:34Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485308,firewall,2026-11-12T02:39:34Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485311,network,2026-11-12T02:41:16Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+485324,sysmon,2026-11-12T02:41:16Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485326,sysmon,2026-11-12T02:41:50Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485327,network,2026-11-12T02:41:50Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485328,network,2026-11-12T02:41:50Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485329,firewall,2026-11-12T02:41:50Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485343,sysmon,2026-11-12T02:40:00Z,0,harmless,,IT person troubleshooting the network on HR-WS-371
+485344,sysmon,2026-11-12T02:41:06Z,0,harmless,,IT person troubleshooting the network on HR-WS-371
+485345,sysmon,2026-11-12T02:41:57Z,0,harmless,,IT person troubleshooting the network on HR-WS-371
+485348,sysmon,2026-11-12T02:42:10Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485352,sysmon,2026-11-12T02:42:21Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485362,sysmon,2026-11-12T02:42:32Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485363,network,2026-11-12T02:42:32Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485364,network,2026-11-12T02:42:32Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485365,firewall,2026-11-12T02:42:32Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485367,sysmon,2026-11-12T02:43:18Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485373,sysmon,2026-11-12T02:43:34Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485378,sysmon,2026-11-12T02:43:49Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485379,network,2026-11-12T02:43:49Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485380,network,2026-11-12T02:43:49Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485381,firewall,2026-11-12T02:43:49Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485400,sysmon,2026-11-12T02:42:30Z,0,harmless,,IT person troubleshooting the network on HR-WS-371
+485401,sysmon,2026-11-12T02:43:20Z,0,harmless,,IT person troubleshooting the network on HR-WS-371
+485417,sysmon,2026-11-12T02:44:37Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485433,sysmon,2026-11-12T02:44:47Z,0,harmless,,IT person troubleshooting the network on HR-WS-371
+485436,sysmon,2026-11-12T02:46:43Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485455,sysmon,2026-11-12T02:47:24Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485466,eventlog,2026-11-12T02:47:59Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+485475,sysmon,2026-11-12T02:47:17Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485476,network,2026-11-12T02:47:17Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485477,network,2026-11-12T02:47:17Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485478,firewall,2026-11-12T02:47:17Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485494,sysmon,2026-11-12T02:48:38Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485495,network,2026-11-12T02:48:38Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485496,network,2026-11-12T02:48:38Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485497,firewall,2026-11-12T02:48:38Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485503,sysmon,2026-11-12T02:49:55Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485514,sysmon,2026-11-12T02:50:54Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485516,sysmon,2026-11-12T02:51:08Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485521,sysmon,2026-11-12T02:51:14Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485522,network,2026-11-12T02:51:14Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485523,network,2026-11-12T02:51:14Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485524,firewall,2026-11-12T02:51:14Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485530,network,2026-11-12T02:51:17Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+485571,sysmon,2026-11-12T02:52:36Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485572,network,2026-11-12T02:52:36Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485573,network,2026-11-12T02:52:36Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485574,firewall,2026-11-12T02:52:36Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485577,sysmon,2026-11-12T02:54:03Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485578,network,2026-11-12T02:54:03Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485579,network,2026-11-12T02:54:03Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485580,firewall,2026-11-12T02:54:03Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485585,sysmon,2026-11-12T02:54:19Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+485586,network,2026-11-12T02:54:19Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+485587,network,2026-11-12T02:54:19Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+485588,firewall,2026-11-12T02:54:19Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+485600,sysmon,2026-11-12T02:54:30Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485604,eventlog,2026-11-12T02:54:32Z,0,harmless,,Ordinary task record borrowed from the baseline week
+485605,sysmon,2026-11-12T02:55:38Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485606,network,2026-11-12T02:55:38Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485607,network,2026-11-12T02:55:38Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485608,firewall,2026-11-12T02:55:38Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485621,sysmon,2026-11-12T02:56:21Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485622,network,2026-11-12T02:56:21Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485623,network,2026-11-12T02:56:21Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485624,firewall,2026-11-12T02:56:21Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485636,sysmon,2026-11-12T02:57:09Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485651,eventlog,2026-11-12T02:57:37Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+485660,network,2026-11-12T02:58:16Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+485664,eventlog,2026-11-12T02:58:58Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+485669,sysmon,2026-11-12T02:59:00Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485670,network,2026-11-12T02:59:00Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485671,network,2026-11-12T02:59:00Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485672,firewall,2026-11-12T02:59:00Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485674,sysmon,2026-11-12T02:59:51Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485710,sysmon,2026-11-12T03:00:46Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485711,network,2026-11-12T03:00:46Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485712,network,2026-11-12T03:00:46Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485713,firewall,2026-11-12T03:00:46Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485725,sysmon,2026-11-12T03:01:29Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485726,network,2026-11-12T03:01:29Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485727,network,2026-11-12T03:01:29Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485728,firewall,2026-11-12T03:01:29Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485742,sysmon,2026-11-12T03:02:21Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485745,sysmon,2026-11-12T03:02:23Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485754,network,2026-11-12T03:02:28Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+485758,sysmon,2026-11-12T03:02:52Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485759,network,2026-11-12T03:02:52Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485760,network,2026-11-12T03:02:52Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485761,firewall,2026-11-12T03:02:52Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485763,sysmon,2026-11-12T03:02:52Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485768,sysmon,2026-11-12T03:03:13Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485795,sysmon,2026-11-12T03:04:09Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485842,sysmon,2026-11-12T03:05:47Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485843,network,2026-11-12T03:05:47Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485844,network,2026-11-12T03:05:47Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485845,firewall,2026-11-12T03:05:47Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+485853,sysmon,2026-11-12T03:06:16Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485864,sysmon,2026-11-12T03:08:53Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485865,network,2026-11-12T03:08:53Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485866,network,2026-11-12T03:08:53Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485867,firewall,2026-11-12T03:08:53Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+485878,sysmon,2026-11-12T03:09:48Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485895,sysmon,2026-11-12T03:10:12Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485896,network,2026-11-12T03:10:12Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485897,network,2026-11-12T03:10:12Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485898,firewall,2026-11-12T03:10:12Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+485905,sysmon,2026-11-12T03:10:25Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485906,network,2026-11-12T03:10:25Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485907,network,2026-11-12T03:10:25Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485908,firewall,2026-11-12T03:10:25Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+485919,sysmon,2026-11-12T03:11:20Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+485920,network,2026-11-12T03:11:20Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+485921,network,2026-11-12T03:11:20Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+485922,firewall,2026-11-12T03:11:20Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+485934,sysmon,2026-11-12T03:11:35Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485961,network,2026-11-12T03:13:50Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+485964,sysmon,2026-11-12T03:13:55Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485970,sysmon,2026-11-12T03:15:37Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485978,sysmon,2026-11-12T03:15:43Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485993,sysmon,2026-11-12T03:15:53Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486014,sysmon,2026-11-12T03:16:30Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486019,sysmon,2026-11-12T03:16:32Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486020,network,2026-11-12T03:16:32Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486021,network,2026-11-12T03:16:32Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486022,firewall,2026-11-12T03:16:32Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486030,sysmon,2026-11-12T03:16:50Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486031,network,2026-11-12T03:16:50Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486032,network,2026-11-12T03:16:50Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486033,firewall,2026-11-12T03:16:50Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486038,sysmon,2026-11-12T03:17:14Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486049,eventlog,2026-11-12T03:19:44Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+486065,network,2026-11-12T03:20:06Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+486066,sysmon,2026-11-12T03:20:17Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+486067,network,2026-11-12T03:20:17Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+486068,network,2026-11-12T03:20:17Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+486069,firewall,2026-11-12T03:20:17Z,0,harmless,,New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129
+486080,sysmon,2026-11-12T03:21:14Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+486081,network,2026-11-12T03:21:14Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+486082,network,2026-11-12T03:21:14Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+486083,firewall,2026-11-12T03:21:14Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+486114,sysmon,2026-11-12T03:22:07Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486115,network,2026-11-12T03:22:07Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486116,network,2026-11-12T03:22:07Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486117,firewall,2026-11-12T03:22:07Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486131,sysmon,2026-11-12T03:23:30Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+486132,network,2026-11-12T03:23:30Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+486133,network,2026-11-12T03:23:30Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+486134,firewall,2026-11-12T03:23:30Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+486151,eventlog,2026-11-12T03:24:27Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+486154,sysmon,2026-11-12T03:24:40Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486158,sysmon,2026-11-12T03:25:18Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486167,sysmon,2026-11-12T03:25:19Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486173,sysmon,2026-11-12T03:25:43Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486191,sysmon,2026-11-12T03:25:40Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486192,network,2026-11-12T03:25:40Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486193,network,2026-11-12T03:25:40Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486194,firewall,2026-11-12T03:25:40Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486225,sysmon,2026-11-12T03:26:44Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486226,network,2026-11-12T03:26:44Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486227,network,2026-11-12T03:26:44Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486228,firewall,2026-11-12T03:26:44Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486252,network,2026-11-12T03:28:24Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+486266,sysmon,2026-11-12T03:28:28Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486275,sysmon,2026-11-12T03:30:43Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+486276,network,2026-11-12T03:30:43Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+486277,network,2026-11-12T03:30:43Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+486278,firewall,2026-11-12T03:30:43Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+486312,sysmon,2026-11-12T03:31:47Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486313,network,2026-11-12T03:31:47Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486314,network,2026-11-12T03:31:47Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486315,firewall,2026-11-12T03:31:47Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486331,sysmon,2026-11-12T03:31:09Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486359,sysmon,2026-11-12T03:34:59Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486360,network,2026-11-12T03:34:59Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486361,network,2026-11-12T03:34:59Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486362,firewall,2026-11-12T03:34:59Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486368,sysmon,2026-11-12T03:35:24Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486371,sysmon,2026-11-12T03:35:53Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486386,network,2026-11-12T03:36:00Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+486406,sysmon,2026-11-12T03:36:46Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486407,network,2026-11-12T03:36:46Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486408,network,2026-11-12T03:36:46Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486409,firewall,2026-11-12T03:36:46Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486432,sysmon,2026-11-12T03:38:03Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486439,sysmon,2026-11-12T03:38:55Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+486440,network,2026-11-12T03:38:55Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+486441,network,2026-11-12T03:38:55Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+486442,firewall,2026-11-12T03:38:55Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+486481,sysmon,2026-11-12T03:38:53Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486498,sysmon,2026-11-12T03:41:48Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486499,network,2026-11-12T03:41:48Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486500,network,2026-11-12T03:41:48Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486501,firewall,2026-11-12T03:41:48Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486504,sysmon,2026-11-12T03:43:11Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486505,network,2026-11-12T03:43:11Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486506,network,2026-11-12T03:43:11Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486507,firewall,2026-11-12T03:43:11Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486538,sysmon,2026-11-12T03:42:44Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+486539,network,2026-11-12T03:42:44Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+486540,network,2026-11-12T03:42:44Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+486541,firewall,2026-11-12T03:42:44Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+486556,sysmon,2026-11-12T03:45:30Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486565,sysmon,2026-11-12T03:46:56Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486574,sysmon,2026-11-12T03:46:57Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486589,network,2026-11-12T03:47:40Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+486593,network,2026-11-12T03:47:49Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+486601,sysmon,2026-11-12T03:48:12Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486620,sysmon,2026-11-12T03:49:30Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486630,sysmon,2026-11-12T03:49:53Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486631,network,2026-11-12T03:49:53Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486632,network,2026-11-12T03:49:53Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486633,firewall,2026-11-12T03:49:53Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486640,sysmon,2026-11-12T03:51:20Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486641,network,2026-11-12T03:51:20Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486642,network,2026-11-12T03:51:20Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486643,firewall,2026-11-12T03:51:20Z,0,harmless,,Notecove on FIN-LT-366 talks to its vendor
+486674,sysmon,2026-11-12T03:52:31Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486677,sysmon,2026-11-12T03:53:43Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+486678,network,2026-11-12T03:53:43Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+486679,network,2026-11-12T03:53:43Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+486680,firewall,2026-11-12T03:53:43Z,0,harmless,,PlanPeak on ENG-PC-839 talks to its vendor
+486689,sysmon,2026-11-12T03:53:55Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+486690,network,2026-11-12T03:53:55Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+486691,network,2026-11-12T03:53:55Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+486692,firewall,2026-11-12T03:53:55Z,1,command and control,T1071.001,Beacon from MKT-PC-129 (web)
+486755,sysmon,2026-11-12T03:56:48Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486766,sysmon,2026-11-12T03:57:39Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486767,network,2026-11-12T03:57:39Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486768,network,2026-11-12T03:57:39Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor
+486769,firewall,2026-11-12T03:57:39Z,0,harmless,,Clipnest on ENG-PC-655 talks to its vendor

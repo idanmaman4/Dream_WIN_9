@@ -1,0 +1,415 @@
+{
+ "set": "set_19",
+ "attacked": true,
+ "title": "Quiet attacker in ordinary shapes, no damage yet",
+ "level": "very hard",
+ "outcome": "in progress",
+ "summary": "Only ordinary shapes, from a workstation to the print server and the file server; no damage yet.",
+ "attack_start": "2026-11-12T00:35:05Z",
+ "attack_records": 96,
+ "harmless_injected": 660,
+ "tick_seconds": 120,
+ "live_day_until": "2026-11-12T04:00:00Z",
+ "footholds": [
+  {
+   "host": "WKS12",
+   "hostname": "MKT-PC-129",
+   "user": "CORP\\asmith",
+   "process": "C:\\Windows\\System32\\rundll32.exe",
+   "pid": 25070,
+   "time": "2026-11-12T00:36:16Z"
+  },
+  {
+   "host": "SRV-PRINT",
+   "hostname": "SRV-PRINT01",
+   "user": "CORP\\Administrator",
+   "process": "C:\\Windows\\System32\\regsvr32.exe",
+   "pid": 19127,
+   "time": "2026-11-12T01:25:59Z"
+  },
+  {
+   "host": "SRV-FILE",
+   "hostname": "SRV-FILE01",
+   "user": "CORP\\Administrator",
+   "process": "C:\\Windows\\System32\\regsvr32.exe",
+   "pid": 10792,
+   "time": "2026-11-12T02:11:39Z"
+  }
+ ],
+ "c2": [
+  {
+   "value": "push-cache79.cloud",
+   "kind": "domain",
+   "from_host": "WKS12",
+   "style": "web",
+   "since": "2026-11-12T00:36:16Z"
+  },
+  {
+   "value": "34.108.176.18",
+   "kind": "ip",
+   "from_host": "WKS12",
+   "style": "web",
+   "since": "2026-11-12T00:36:16Z"
+  },
+  {
+   "value": "45.77.214.213",
+   "kind": "ip",
+   "from_host": "SRV-PRINT",
+   "style": "quiet",
+   "since": "2026-11-12T01:25:59Z"
+  }
+ ],
+ "persistence": [
+  {
+   "host": "SRV-PRINT",
+   "hostname": "SRV-PRINT01",
+   "artifact_id": "art-7850",
+   "type": "scheduled_task",
+   "name": "\\Microsoft\\ContosoLicensingMonitor",
+   "command": "C:\\ProgramData\\Cisco\\Secure Client\\vpnagent.exe",
+   "time": "2026-11-12T01:46:41Z"
+  }
+ ],
+ "credentials": [
+  {
+   "account": "CORP\\asmith",
+   "tier": "user",
+   "dumped_on": "WKS12",
+   "time": "2026-11-12T01:08:13Z"
+  },
+  {
+   "account": "CORP\\Administrator",
+   "tier": "domain_admin",
+   "dumped_on": "WKS12",
+   "time": "2026-11-12T01:08:13Z"
+  }
+ ],
+ "backdoor_accounts": [],
+ "encrypted_hosts": [],
+ "harmless_changes": [
+  {
+   "host": "WKS13",
+   "hostname": "HR-WS-371",
+   "artifact_id": "art-6621",
+   "type": "scheduled_task",
+   "name": "\\Microsoft\\ContosoInventoryTask",
+   "command": "C:\\Program Files\\Intel\\Driver and Support Assistant\\DSAService.exe",
+   "time": "2026-11-12T01:15:30Z"
+  },
+  {
+   "host": "WKS09",
+   "hostname": "HR-WS-333",
+   "artifact_id": "art-7858",
+   "type": "scheduled_task",
+   "name": "\\IT\\NetOpsNightlySync",
+   "command": "C:\\Program Files\\Cisco\\Secure Client\\vpnagent.exe",
+   "time": "2026-11-12T01:58:08Z"
+  },
+  {
+   "host": "WKS06",
+   "hostname": "LEGAL-WS-729",
+   "artifact_id": "art-6131",
+   "type": "scheduled_task",
+   "name": "\\IT\\Fabrikam-Scheduler-Helper",
+   "command": "C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe",
+   "time": "2026-11-12T02:33:53Z"
+  },
+  {
+   "host": "WKS06",
+   "hostname": "LEGAL-WS-729",
+   "artifact_id": "art-5445",
+   "type": "scheduled_task",
+   "name": "\\IT\\RollingCollectorPlatform",
+   "command": "C:\\Program Files (x86)\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate.exe",
+   "time": "2026-11-12T00:53:32Z"
+  },
+  {
+   "host": "WKS13",
+   "hostname": "HR-WS-371",
+   "artifact_id": "art-7243",
+   "type": "scheduled_task",
+   "name": "\\ServiceDesk\\Coho-Licensing-Task",
+   "command": "C:\\Program Files (x86)\\Lenovo\\SystemUpdate\\Tvsu.exe",
+   "time": "2026-11-12T02:54:32Z"
+  },
+  {
+   "host": "WKS07",
+   "hostname": "ENG-PC-655",
+   "artifact_id": "art-6834",
+   "type": "scheduled_task",
+   "name": "\\IT\\CityPowerTelemetryAgent",
+   "command": "C:\\Program Files (x86)\\Lenovo\\SystemUpdate\\Tvsu.exe",
+   "time": "2026-11-12T02:05:55Z"
+  },
+  {
+   "host": "WKS20",
+   "hostname": "FIN-LT-366",
+   "artifact_id": "art-7298",
+   "type": "scheduled_task",
+   "name": "\\Microsoft\\HelpdeskNightlyMonitor",
+   "command": "C:\\Program Files (x86)\\NVIDIA Corporation\\Update\\daemonu.exe",
+   "time": "2026-11-12T01:47:28Z"
+  },
+  {
+   "host": "WKS07",
+   "hostname": "ENG-PC-655",
+   "artifact_id": "art-5050",
+   "type": "run_key",
+   "name": "Clipnest",
+   "command": "C:\\Users\\svossen2\\AppData\\Local\\Programs\\Clipnest\\Clipnest.exe",
+   "time": "2026-11-12T00:40:55Z"
+  },
+  {
+   "host": "WKS20",
+   "hostname": "FIN-LT-366",
+   "artifact_id": "art-7092",
+   "type": "run_key",
+   "name": "Notecove",
+   "command": "C:\\Users\\bwilson2\\AppData\\Local\\Programs\\Notecove\\Notecove.exe",
+   "time": "2026-11-12T01:28:57Z"
+  },
+  {
+   "host": "WKS02",
+   "hostname": "ENG-PC-839",
+   "artifact_id": "art-6224",
+   "type": "run_key",
+   "name": "PlanPeak",
+   "command": "C:\\Users\\rlopez2\\AppData\\Local\\Programs\\PlanPeak\\PlanPeak.exe",
+   "time": "2026-11-12T02:16:01Z"
+  }
+ ],
+ "stages": [
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary process record borrowed from the baseline week",
+   "first": "2026-11-12T00:02:54Z",
+   "last": "2026-11-12T03:52:31Z",
+   "records": 75
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary signin record borrowed from the baseline week",
+   "first": "2026-11-12T00:13:32Z",
+   "last": "2026-11-12T03:24:27Z",
+   "records": 14
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary lsass record borrowed from the baseline week",
+   "first": "2026-11-12T00:26:58Z",
+   "last": "2026-11-12T03:56:48Z",
+   "records": 30
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool rooms.deskhive.app opened in Chrome on OPS-WS-954",
+   "first": "2026-11-12T00:32:49Z",
+   "last": "2026-11-12T02:37:27Z",
+   "records": 32
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool rooms.deskhive.app opened in Chrome on SALES-LT-906",
+   "first": "2026-11-12T00:33:28Z",
+   "last": "2026-11-12T01:38:29Z",
+   "records": 68
+  },
+  {
+   "stage": "initial access",
+   "technique": "T1566.001",
+   "what": "Attachment opened by CORP\\asmith replaces the usual Office helper file",
+   "first": "2026-11-12T00:35:05Z",
+   "last": "2026-11-12T00:36:11Z",
+   "records": 2
+  },
+  {
+   "stage": "execution",
+   "technique": "T1574/T1218",
+   "what": "Office starts the replaced helper",
+   "first": "2026-11-12T00:36:16Z",
+   "last": "2026-11-12T00:36:16Z",
+   "records": 1
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from MKT-PC-129 (web)",
+   "first": "2026-11-12T00:36:51Z",
+   "last": "2026-11-12T03:53:55Z",
+   "records": 60
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool rooms.deskhive.app opened in Chrome on DEV-PC-187",
+   "first": "2026-11-12T00:39:34Z",
+   "last": "2026-11-12T02:01:04Z",
+   "records": 24
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "CORP\\svossen2 installs Clipnest",
+   "first": "2026-11-12T00:40:01Z",
+   "last": "2026-11-12T00:40:56Z",
+   "records": 10
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Clipnest on ENG-PC-655 talks to its vendor",
+   "first": "2026-11-12T00:41:16Z",
+   "last": "2026-11-12T03:57:39Z",
+   "records": 144
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool rooms.deskhive.app opened in Chrome on MKT-PC-129",
+   "first": "2026-11-12T00:41:18Z",
+   "last": "2026-11-12T03:20:17Z",
+   "records": 88
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-WEB01",
+   "first": "2026-11-12T00:50:00Z",
+   "last": "2026-11-12T00:51:50Z",
+   "records": 5
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary task record borrowed from the baseline week",
+   "first": "2026-11-12T00:53:32Z",
+   "last": "2026-11-12T02:54:32Z",
+   "records": 7
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-MGMT01",
+   "first": "2026-11-12T00:57:31Z",
+   "last": "2026-11-12T00:58:48Z",
+   "records": 5
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-FILE01",
+   "first": "2026-11-12T01:06:03Z",
+   "last": "2026-11-12T01:07:36Z",
+   "records": 5
+  },
+  {
+   "stage": "credential access",
+   "technique": "T1003.001",
+   "what": "Passwords read from memory on MKT-PC-129: CORP\\asmith, CORP\\Administrator",
+   "first": "2026-11-12T01:08:13Z",
+   "last": "2026-11-12T01:08:13Z",
+   "records": 1
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-PRINT01",
+   "first": "2026-11-12T01:25:21Z",
+   "last": "2026-11-12T01:26:58Z",
+   "records": 5
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1021.002/T1569.002",
+   "what": "PsExec from MKT-PC-129 to SRV-PRINT01 as Administrator",
+   "first": "2026-11-12T01:25:38Z",
+   "last": "2026-11-12T01:25:59Z",
+   "records": 6
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from SRV-PRINT01 (quiet)",
+   "first": "2026-11-12T01:27:08Z",
+   "last": "2026-11-12T03:47:49Z",
+   "records": 11
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "CORP\\bwilson2 installs Notecove",
+   "first": "2026-11-12T01:28:03Z",
+   "last": "2026-11-12T01:29:01Z",
+   "records": 10
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Notecove on FIN-LT-366 talks to its vendor",
+   "first": "2026-11-12T01:29:21Z",
+   "last": "2026-11-12T03:51:20Z",
+   "records": 76
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "IT person troubleshooting the network on OPS-WS-985",
+   "first": "2026-11-12T01:35:00Z",
+   "last": "2026-11-12T01:37:55Z",
+   "records": 6
+  },
+  {
+   "stage": "persistence",
+   "technique": "T1053.005",
+   "what": "Scheduled task \\Microsoft\\ContosoLicensingMonitor on SRV-PRINT01",
+   "first": "2026-11-12T01:46:09Z",
+   "last": "2026-11-12T01:46:41Z",
+   "records": 2
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1021.002/T1569.002",
+   "what": "PsExec from SRV-PRINT01 to SRV-FILE01 as Administrator",
+   "first": "2026-11-12T02:11:11Z",
+   "last": "2026-11-12T02:11:39Z",
+   "records": 6
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from SRV-FILE01 (quiet)",
+   "first": "2026-11-12T02:12:10Z",
+   "last": "2026-11-12T03:47:40Z",
+   "records": 7
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "CORP\\rlopez2 installs PlanPeak",
+   "first": "2026-11-12T02:15:03Z",
+   "last": "2026-11-12T02:16:03Z",
+   "records": 10
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "PlanPeak on ENG-PC-839 talks to its vendor",
+   "first": "2026-11-12T02:16:23Z",
+   "last": "2026-11-12T03:53:43Z",
+   "records": 40
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "IT person troubleshooting the network on HR-WS-371",
+   "first": "2026-11-12T02:40:00Z",
+   "last": "2026-11-12T02:44:47Z",
+   "records": 6
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 """Checks the sets: format, counters, and whether anything other than behaviour gives injected records away."""
 import collections, csv, json, math, os, sys
+import worlds
 from engine import HERE, SOURCES, TICK, FILE_OF, world, secs
 
 def ks(a, b):
@@ -20,6 +21,9 @@ shapes = collections.defaultdict(set)
 for r in W["live"]: shapes[(r["source"], r.get("event_id") or r.get("log"))].add(tuple(r))
 for k, r in W["shapes"].items(): shapes[k].add(tuple(r))
 types = {(k, f): type(v) for k, r in W["shapes"].items() for f, v in r.items()}
+wide = collections.defaultdict(set)                    # every layout in the whole export, for the sets with another background
+for rows_ in list(worlds.week().values()) + [W["live"]]:
+    for r in rows_: wide[(r["source"], r.get("event_id") or r.get("log"))].add(tuple((f, type(v).__name__) for f, v in r.items()))
 pool = collections.defaultdict(lambda: ([], []))
 for name in sorted(os.listdir(os.path.join(HERE, "sets"))):
     rows = []
@@ -32,6 +36,17 @@ for name in sorted(os.listdir(os.path.join(HERE, "sets"))):
     inj = {int(r["_id"]): r for r in csv.DictReader(open(os.path.join(HERE, "answers", name + "_records.csv"), encoding="utf-8-sig"))}
     ids = [r["_id"] for r in rows]
     if len(set(ids)) != len(ids): print(name, "DUPLICATE IDS"); problems += 1
+    other = worlds.info(name)
+    if other:
+        for r in rows:
+            k = (r["source"], r.get("event_id") or r.get("log"))
+            if tuple((f, type(v).__name__) for f, v in r.items()) not in wide[k]: print(name, "SHAPE", k, r); problems += 1; break
+        old = [n for n in other["names"] if n not in other["names"].values()]
+        text = "".join(open(os.path.join(d, f), encoding="utf-8").read() for d, _, fs in os.walk(os.path.join(HERE, "sets", name)) for f in fs)
+        for n in old:
+            if n in text: print(name, "OLD NAME LEFT", n); problems += 1
+        print("%s  records %5d  injected %4d  other network and day" % (name, len(rows), len(inj)))
+        continue
     if len(rows) - len(inj) != len(W["live"]): print(name, "BACKGROUND LOST"); problems += 1
     drop = ("_id", "process_id", "source_process_id", "parent_process_id")
     back = [{k: v for k, v in r.items() if k not in drop} for r in rows if r["_id"] not in inj]

@@ -1,5 +1,6 @@
-"""Runs the detection rules of our agent.py over every set, without model calls. KIT=<folder with agent.py> if it is not found."""
+"""Runs the detection rules of our agent.py over every set (or the sets named), without model calls. KIT=<folder with agent.py> if it is not found."""
 import sys,json,csv,os,pickle,importlib.util,collections
+import worlds
 from engine import BASE,HERE
 KIT=os.environ.get('KIT') or next((p for p in('../../cyber-range-starter-kit','../../../cyber-range-starter-kit') if os.path.isdir(os.path.join(HERE,p))),'')
 KIT=os.path.join(HERE,KIT); os.chdir(HERE); sys.path.insert(0,KIT); sys.dont_write_bytecode=True
@@ -12,13 +13,21 @@ def names(hs):
     for h in hs:
         for a in(h['ip'],h['hostname'],h['id']): n[a.lower()]=h['id']
     return n
-base=ag.Baseline(); N=names(hosts)
-for k in K:
-    R=[r for r in json.load(open(B+f'logs/{k}.json',encoding='utf-8-sig')) if r['timestamp']<'2026-11-12']
-    R=R[::4] if len(R)>40000 else R
-    for i in range(0,len(R),1000): base.learn([ag.Event(k,r,N) for r in R[i:i+1000]],measure=i>0)
+def learn(other):
+    """The clean week as the agent would learn it, in the names of that network and without the hours used as its live day."""
+    base=ag.Baseline(); fix=lambda o: json.loads(worlds.rename(json.dumps(o),other['names'])) if other else o
+    N=names(fix(hosts))
+    for k in K:
+        R=[r for r in worlds.week()[k] if not(other and worlds.inside(r,other))]
+        R=fix(R[::4] if len(R)>40000 else R)
+        for i in range(0,len(R),1000): base.learn([ag.Event(k,r,N) for r in R[i:i+1000]],measure=i>0)
+    return base,N
+same=None
 S=lambda t:int(t[11:13])*60+int(t[14:16])+int(t[17:19])/60
-for n in sorted(os.listdir('sets')):
+for n in sys.argv[1:] or sorted(os.listdir('sets')):
+    other=worlds.info(n)
+    if other: base,N=learn(other)
+    else: base,N=same=same or learn(None)
     W=ag.Watcher(None,print); W.base=base
     inj={int(r['_id']):r for r in csv.DictReader(open(f'answers/{n}_records.csv',encoding='utf-8-sig'))}
     a=json.load(open(f'answers/{n}.json')); ev=[]

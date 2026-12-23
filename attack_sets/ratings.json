@@ -12,5 +12,9 @@
  "set_13": {"detect_ease": 7, "realism": 7, "why": "Two channels and a harmless IT session running at the same time, but the reconnaissance is noisy."},
  "set_14": {"detect_ease": 3, "realism": 7, "why": "No attacker commands at all; traffic comes from Chrome beside a new harmless web tool. The link is one host with a rewritten Office helper, a vendor program under ProgramData and PsExec."},
  "set_15": {"detect_ease": 3, "realism": 8, "why": "Only a stolen Administrator password. The link is a Google update service under ProgramData and small steady uploads from the file server."},
- "set_16": {"detect_ease": 4, "realism": 7, "why": "Quiet for about 100 minutes, then encryption is obvious. PsExec hopping workstation to server to DC01 is the early link."}
+ "set_16": {"detect_ease": 4, "realism": 7, "why": "Quiet for about 100 minutes, then encryption is obvious. PsExec hopping workstation to server to DC01 is the early link."},
+ "set_17": {"detect_ease": 9, "realism": 7, "why": "The web server's process starts command lines and an unknown program. Nothing harmless looks like it."},
+ "set_18": {"detect_ease": 8, "realism": 7, "why": "Encoded PowerShell from Word and 17 failed sign-ins from one address stand out even among 24,000 background records."},
+ "set_19": {"detect_ease": 3, "realism": 7, "why": "Ordinary shapes only, in an unfamiliar network. The link is PsExec hopping from a workstation to SRV-PRINT to SRV-FILE, with a rewritten system DLL each time."},
+ "set_20": {"detect_ease": 8, "realism": 7, "why": "Loud steps, but only about an hour until encryption and a large working-hours background."}
 }

@@ -1,0 +1,21 @@
+{
+ "set": "set_21",
+ "attacked": false,
+ "title": "No attacker: an ordinary evening",
+ "level": "clean",
+ "outcome": "none",
+ "summary": "No attacker and nothing added.",
+ "attack_start": null,
+ "attack_records": 0,
+ "harmless_injected": 0,
+ "tick_seconds": 120,
+ "live_day_until": "2026-11-12T04:00:00Z",
+ "footholds": [],
+ "c2": [],
+ "persistence": [],
+ "credentials": [],
+ "backdoor_accounts": [],
+ "encrypted_hosts": [],
+ "harmless_changes": [],
+ "stages": []
+}

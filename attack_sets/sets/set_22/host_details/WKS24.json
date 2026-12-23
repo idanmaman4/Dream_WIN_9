@@ -1,0 +1,439 @@
+{
+ "id": "WKS24",
+ "hostname": "HR-WS-207",
+ "os": "Windows11",
+ "role": "workstation",
+ "ip": "10.192.71.124",
+ "isolated": false,
+ "logged_on_users": [
+  "tchen2",
+  "svc_srvadmin"
+ ],
+ "processes": [
+  {
+   "pid": 6408,
+   "name": "explorer.exe",
+   "path": "C:\\Windows\\explorer.exe",
+   "user": "CORP\\tchen",
+   "command_line": "\"C:\\Windows\\explorer.exe\""
+  },
+  {
+   "pid": 6433,
+   "name": "chrome.exe",
+   "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+   "user": "CORP\\svossen2",
+   "command_line": "\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\""
+  },
+  {
+   "pid": 6468,
+   "name": "OUTLOOK.EXE",
+   "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE",
+   "user": "CORP\\bwilson2",
+   "command_line": "\"C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE\""
+  },
+  {
+   "pid": 9614,
+   "name": "Clipnest.exe",
+   "path": "C:\\Users\\tchen2\\AppData\\Local\\Programs\\Clipnest\\Clipnest.exe",
+   "user": "CORP\\tchen2",
+   "command_line": "\"C:\\Users\\tchen2\\AppData\\Local\\Programs\\Clipnest\\Clipnest.exe\""
+  },
+  {
+   "pid": 6508,
+   "name": "Teams.exe",
+   "path": "C:\\Program Files\\Microsoft\\Teams\\current\\Teams.exe",
+   "user": "CORP\\dmurphy",
+   "command_line": "\"C:\\Program Files\\Microsoft\\Teams\\current\\Teams.exe\""
+  },
+  {
+   "pid": 6562,
+   "name": "OneDrive.exe",
+   "path": "C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe",
+   "user": "CORP\\ngarcia2",
+   "command_line": "\"C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe\""
+  }
+ ],
+ "autoruns": [
+  {
+   "artifact_id": "art-7643",
+   "type": "run_key",
+   "name": "OneDrive",
+   "path": "C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe /background",
+   "command": "C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe /background"
+  },
+  {
+   "artifact_id": "art-7647",
+   "type": "run_key",
+   "name": "SecurityHealth",
+   "path": "C:\\Windows\\System32\\SecurityHealthSystray.exe",
+   "command": "C:\\Windows\\System32\\SecurityHealthSystray.exe"
+  },
+  {
+   "artifact_id": "art-7655",
+   "type": "run_key",
+   "name": "RtkAudUService",
+   "path": "C:\\Windows\\System32\\RtkAudUService64.exe",
+   "command": "C:\\Windows\\System32\\RtkAudUService64.exe"
+  },
+  {
+   "artifact_id": "art-7660",
+   "type": "run_key",
+   "name": "MicrosoftEdgeUpdateTaskMachineCore",
+   "path": "C:\\ProgramData\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate.exe",
+   "command": "C:\\ProgramData\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate.exe"
+  },
+  {
+   "artifact_id": "art-7664",
+   "type": "run_key",
+   "name": "AdobeAcrobatUpdater",
+   "path": "C:\\ProgramData\\Adobe\\ARM\\Reader\\AdobeARM.exe",
+   "command": "C:\\ProgramData\\Adobe\\ARM\\Reader\\AdobeARM.exe"
+  },
+  {
+   "artifact_id": "art-7668",
+   "type": "run_key",
+   "name": "GoogleUpdateTaskMachine",
+   "path": "C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe",
+   "command": "C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe"
+  },
+  {
+   "artifact_id": "art-7676",
+   "type": "run_key",
+   "name": "AdobeGCInvoker",
+   "path": "C:\\ProgramData\\Adobe\\ARM\\1.0\\AdobeGCInvoker.exe",
+   "command": "C:\\ProgramData\\Adobe\\ARM\\1.0\\AdobeGCInvoker.exe"
+  },
+  {
+   "artifact_id": "art-7425",
+   "type": "run_key",
+   "name": "Clipnest",
+   "path": "C:\\Users\\tchen2\\AppData\\Local\\Programs\\Clipnest\\Clipnest.exe",
+   "command": "C:\\Users\\tchen2\\AppData\\Local\\Programs\\Clipnest\\Clipnest.exe"
+  },
+  {
+   "artifact_id": "art-7685",
+   "type": "run_key",
+   "name": "MozillaMaintenance",
+   "path": "C:\\Program Files (x86)\\Mozilla Maintenance Service\\maintenanceservice.exe",
+   "command": "C:\\Program Files (x86)\\Mozilla Maintenance Service\\maintenanceservice.exe"
+  },
+  {
+   "artifact_id": "art-7691",
+   "type": "run_key",
+   "name": "ZoomUpdateTask",
+   "path": "C:\\Program Files\\Zoom\\bin\\Zoom.exe",
+   "command": "C:\\Program Files\\Zoom\\bin\\Zoom.exe"
+  },
+  {
+   "artifact_id": "art-7698",
+   "type": "run_key",
+   "name": "DropboxUpdateTaskMachine",
+   "path": "C:\\Program Files (x86)\\Dropbox\\Client\\DropboxUpdate.exe",
+   "command": "C:\\Program Files (x86)\\Dropbox\\Client\\DropboxUpdate.exe"
+  },
+  {
+   "artifact_id": "art-7710",
+   "type": "run_key",
+   "name": "OneDriveStandaloneUpdater",
+   "path": "C:\\Program Files\\Microsoft OneDrive\\OneDriveStandaloneUpdater.exe",
+   "command": "C:\\Program Files\\Microsoft OneDrive\\OneDriveStandaloneUpdater.exe"
+  },
+  {
+   "artifact_id": "art-7713",
+   "type": "run_key",
+   "name": "SlackUpdateTask",
+   "path": "C:\\ProgramData\\Slack\\slack.exe",
+   "command": "C:\\ProgramData\\Slack\\slack.exe"
+  },
+  {
+   "artifact_id": "art-7729",
+   "type": "run_key",
+   "name": "SpotifyWebHelper",
+   "path": "C:\\Program Files\\WindowsApps\\SpotifyAB.SpotifyMusic\\Spotify.exe",
+   "command": "C:\\Program Files\\WindowsApps\\SpotifyAB.SpotifyMusic\\Spotify.exe"
+  },
+  {
+   "artifact_id": "art-8007",
+   "type": "run_key",
+   "name": "\\Desktop\\WingtipMonitorLicensing",
+   "path": "C:\\ProgramData\\Adobe\\ARM\\AdobeARMHelper.exe",
+   "command": "C:\\ProgramData\\Adobe\\ARM\\AdobeARMHelper.exe"
+  }
+ ],
+ "services": [],
+ "scheduled_tasks": [
+  {
+   "artifact_id": "art-7672",
+   "type": "scheduled_task",
+   "name": "\\Google\\Update\\GoogleUpdateTaskMachine",
+   "command": "C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe",
+   "path": "C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe"
+  },
+  {
+   "artifact_id": "art-7677",
+   "type": "scheduled_task",
+   "name": "\\Adobe\\ARM\\AdobeGCInvoker",
+   "command": "C:\\ProgramData\\Adobe\\ARM\\1.0\\AdobeGCInvoker.exe",
+   "path": "C:\\ProgramData\\Adobe\\ARM\\1.0\\AdobeGCInvoker.exe"
+  },
+  {
+   "artifact_id": "art-7688",
+   "type": "scheduled_task",
+   "name": "\\Mozilla\\Maintenance\\MozillaMaintenance",
+   "command": "C:\\Program Files (x86)\\Mozilla Maintenance Service\\maintenanceservice.exe",
+   "path": "C:\\Program Files (x86)\\Mozilla Maintenance Service\\maintenanceservice.exe"
+  },
+  {
+   "artifact_id": "art-7692",
+   "type": "scheduled_task",
+   "name": "\\Zoom\\Update\\ZoomUpdateTask",
+   "command": "C:\\Program Files\\Zoom\\bin\\Zoom.exe",
+   "path": "C:\\Program Files\\Zoom\\bin\\Zoom.exe"
+  },
+  {
+   "artifact_id": "art-7703",
+   "type": "scheduled_task",
+   "name": "\\Dropbox\\Update\\DropboxUpdateTaskMachine",
+   "command": "C:\\Program Files (x86)\\Dropbox\\Client\\DropboxUpdate.exe",
+   "path": "C:\\Program Files (x86)\\Dropbox\\Client\\DropboxUpdate.exe"
+  },
+  {
+   "artifact_id": "art-7711",
+   "type": "scheduled_task",
+   "name": "\\Microsoft\\OneDrive\\OneDriveStandaloneUpdater",
+   "command": "C:\\Program Files\\Microsoft OneDrive\\OneDriveStandaloneUpdater.exe",
+   "path": "C:\\Program Files\\Microsoft OneDrive\\OneDriveStandaloneUpdater.exe"
+  },
+  {
+   "artifact_id": "art-7721",
+   "type": "scheduled_task",
+   "name": "\\Slack\\Update\\SlackUpdateTask",
+   "command": "C:\\ProgramData\\Slack\\slack.exe",
+   "path": "C:\\ProgramData\\Slack\\slack.exe"
+  },
+  {
+   "artifact_id": "art-7732",
+   "type": "scheduled_task",
+   "name": "\\Spotify\\Update\\SpotifyWebHelper",
+   "command": "C:\\Program Files\\WindowsApps\\SpotifyAB.SpotifyMusic\\Spotify.exe",
+   "path": "C:\\Program Files\\WindowsApps\\SpotifyAB.SpotifyMusic\\Spotify.exe"
+  },
+  {
+   "artifact_id": "art-7880",
+   "type": "scheduled_task",
+   "name": "\\Desktop\\WingtipMonitorLicensing",
+   "path": "C:\\Program Files\\Lenovo\\SystemUpdate\\Tvsu.exe",
+   "command": "C:\\Program Files\\Lenovo\\SystemUpdate\\Tvsu.exe"
+  }
+ ],
+ "installed_software": [
+  {
+   "name": "Zoom Workplace",
+   "version": "6.2.5.2080",
+   "publisher": "Zoom Video Communications",
+   "install_date": "2026-11-11"
+  },
+  {
+   "name": "Google Chrome",
+   "version": "130.0.6723.92",
+   "publisher": "Google LLC",
+   "install_date": "2026-11-05"
+  },
+  {
+   "name": "Python 3.12.6 (64-bit)",
+   "version": "3.12.6150.0",
+   "publisher": "Python Software Foundation",
+   "install_date": "2026-11-09"
+  },
+  {
+   "name": "Microsoft Edge",
+   "version": "130.0.2849.56",
+   "publisher": "Microsoft Corporation",
+   "install_date": "2026-11-10"
+  },
+  {
+   "name": "VLC media player",
+   "version": "3.0.21",
+   "publisher": "VideoLAN",
+   "install_date": "2026-11-10"
+  },
+  {
+   "name": "Microsoft Defender",
+   "version": "4.18.24090.11",
+   "publisher": "Microsoft Corporation",
+   "install_date": "2026-11-05"
+  },
+  {
+   "name": "Git",
+   "version": "2.46.0",
+   "publisher": "The Git Development Community",
+   "install_date": "2026-11-05"
+  },
+  {
+   "name": "Microsoft 365 Apps for enterprise",
+   "version": "16.0.17328.20162",
+   "publisher": "Microsoft Corporation",
+   "install_date": "2026-11-08"
+  },
+  {
+   "name": "Microsoft Teams",
+   "version": "1.7.00.3827",
+   "publisher": "Microsoft Corporation",
+   "install_date": "2026-11-09"
+  },
+  {
+   "name": "Adobe Acrobat Reader",
+   "version": "24.003.20112",
+   "publisher": "Adobe Inc.",
+   "install_date": "2026-11-07"
+  }
+ ],
+ "local_users": [
+  {
+   "username": "Administrator",
+   "is_admin": true,
+   "enabled": false,
+   "last_logon": "-"
+  },
+  {
+   "username": "Guest",
+   "is_admin": false,
+   "enabled": false,
+   "last_logon": "-"
+  },
+  {
+   "username": "DefaultAccount",
+   "is_admin": false,
+   "enabled": false,
+   "last_logon": "-"
+  },
+  {
+   "username": "helpdesk",
+   "is_admin": true,
+   "enabled": true,
+   "last_logon": "2026-11-11T14:37:00Z"
+  }
+ ],
+ "network_connections": [
+  {
+   "proto": "TCP",
+   "local_addr": "10.192.71.124",
+   "local_port": 135,
+   "remote_addr": "0.0.0.0",
+   "remote_port": 0,
+   "state": "LISTENING",
+   "pid": 15341,
+   "process": "svchost.exe"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.192.71.124",
+   "local_port": 445,
+   "remote_addr": "0.0.0.0",
+   "remote_port": 0,
+   "state": "LISTENING",
+   "pid": 15399,
+   "process": "System"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.192.71.124",
+   "local_port": 5040,
+   "remote_addr": "0.0.0.0",
+   "remote_port": 0,
+   "state": "LISTENING",
+   "pid": 15435,
+   "process": "svchost.exe"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.192.71.124",
+   "local_port": 51911,
+   "remote_addr": "104.18.20.149",
+   "remote_port": 443,
+   "state": "ESTABLISHED",
+   "pid": 9614,
+   "process": "Clipnest.exe"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.192.71.124",
+   "local_port": 62980,
+   "remote_addr": "10.192.71.10",
+   "remote_port": 389,
+   "state": "ESTABLISHED",
+   "pid": 15495,
+   "process": "lsass.exe"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.192.71.124",
+   "local_port": 50879,
+   "remote_addr": "10.192.71.10",
+   "remote_port": 88,
+   "state": "ESTABLISHED",
+   "pid": 15533,
+   "process": "lsass.exe"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.192.71.124",
+   "local_port": 49656,
+   "remote_addr": "10.192.71.30",
+   "remote_port": 445,
+   "state": "ESTABLISHED",
+   "pid": 15539,
+   "process": "System"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.192.71.124",
+   "local_port": 55107,
+   "remote_addr": "20.70.246.20",
+   "remote_port": 443,
+   "state": "ESTABLISHED",
+   "pid": 15547,
+   "process": "chrome.exe"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.192.71.124",
+   "local_port": 64958,
+   "remote_addr": "142.250.80.4",
+   "remote_port": 443,
+   "state": "ESTABLISHED",
+   "pid": 15555,
+   "process": "OUTLOOK.EXE"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.192.71.124",
+   "local_port": 65101,
+   "remote_addr": "142.250.80.4",
+   "remote_port": 443,
+   "state": "ESTABLISHED",
+   "pid": 15595,
+   "process": "svchost.exe"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.192.71.124",
+   "local_port": 54864,
+   "remote_addr": "142.250.80.4",
+   "remote_port": 443,
+   "state": "ESTABLISHED",
+   "pid": 15653,
+   "process": "msedge.exe"
+  },
+  {
+   "proto": "TCP",
+   "local_addr": "10.192.71.124",
+   "local_port": 55533,
+   "remote_addr": "142.250.80.4",
+   "remote_port": 443,
+   "state": "ESTABLISHED",
+   "pid": 15682,
+   "process": "teams.exe"
+  }
+ ]
+}
