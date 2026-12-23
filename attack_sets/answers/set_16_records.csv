@@ -1,0 +1,929 @@
+﻿_id,file,timestamp,attacker,stage,technique,what
+482326,sysmon,2026-11-12T00:02:02Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+482342,sysmon,2026-11-12T00:02:06Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482351,sysmon,2026-11-12T00:02:45Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482357,eventlog,2026-11-12T00:03:30Z,0,harmless,,Ordinary task record borrowed from the baseline week
+482409,sysmon,2026-11-12T00:04:40Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482440,sysmon,2026-11-12T00:08:04Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482470,eventlog,2026-11-12T00:08:01Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+482479,sysmon,2026-11-12T00:10:40Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482480,network,2026-11-12T00:10:40Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482481,network,2026-11-12T00:10:40Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482482,firewall,2026-11-12T00:10:40Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482540,eventlog,2026-11-12T00:12:10Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+482546,sysmon,2026-11-12T00:14:46Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482566,sysmon,2026-11-12T00:15:26Z,1,initial access,T1566.001,Attachment opened by CORP\bwilson3 replaces the usual Office helper file
+482571,sysmon,2026-11-12T00:15:30Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482572,network,2026-11-12T00:15:30Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482573,network,2026-11-12T00:15:30Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482574,firewall,2026-11-12T00:15:30Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482595,sysmon,2026-11-12T00:16:10Z,1,initial access,T1566.001,Attachment opened by CORP\bwilson3 replaces the usual Office helper file
+482600,network,2026-11-12T00:16:26Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+482601,firewall,2026-11-12T00:16:26Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+482617,sysmon,2026-11-12T00:17:19Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482631,sysmon,2026-11-12T00:16:17Z,1,execution,T1059.007,Office starts the replaced helper
+482665,sysmon,2026-11-12T00:21:03Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482672,sysmon,2026-11-12T00:21:14Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482673,network,2026-11-12T00:21:14Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482674,network,2026-11-12T00:21:14Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482675,firewall,2026-11-12T00:21:14Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482740,sysmon,2026-11-12T00:22:37Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+482741,network,2026-11-12T00:22:37Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+482742,network,2026-11-12T00:22:37Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+482743,firewall,2026-11-12T00:22:37Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+482789,sysmon,2026-11-12T00:27:06Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482790,network,2026-11-12T00:27:06Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482791,network,2026-11-12T00:27:06Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482792,firewall,2026-11-12T00:27:06Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482813,sysmon,2026-11-12T00:26:23Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+482816,sysmon,2026-11-12T00:29:01Z,0,harmless,,CORP\tchen2 installs Clipnest
+482817,network,2026-11-12T00:29:01Z,0,harmless,,CORP\tchen2 installs Clipnest
+482818,sysmon,2026-11-12T00:29:02Z,0,harmless,,CORP\tchen2 installs Clipnest
+482819,network,2026-11-12T00:29:02Z,0,harmless,,CORP\tchen2 installs Clipnest
+482820,firewall,2026-11-12T00:29:02Z,0,harmless,,CORP\tchen2 installs Clipnest
+482821,sysmon,2026-11-12T00:29:08Z,0,harmless,,CORP\tchen2 installs Clipnest
+482822,sysmon,2026-11-12T00:29:36Z,0,harmless,,CORP\tchen2 installs Clipnest
+482834,eventlog,2026-11-12T00:29:11Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+482847,sysmon,2026-11-12T00:30:00Z,0,harmless,,CORP\tchen2 installs Clipnest
+482848,sysmon,2026-11-12T00:30:02Z,0,harmless,,CORP\tchen2 installs Clipnest
+482849,sysmon,2026-11-12T00:30:07Z,0,harmless,,CORP\tchen2 installs Clipnest
+482862,network,2026-11-12T00:30:03Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+482879,sysmon,2026-11-12T00:30:27Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+482880,network,2026-11-12T00:30:27Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+482881,network,2026-11-12T00:30:27Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+482882,firewall,2026-11-12T00:30:27Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+482886,sysmon,2026-11-12T00:31:13Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482887,network,2026-11-12T00:31:13Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482888,network,2026-11-12T00:31:13Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482889,firewall,2026-11-12T00:31:13Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+482899,sysmon,2026-11-12T00:32:28Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482945,sysmon,2026-11-12T00:34:48Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+482946,network,2026-11-12T00:34:48Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+482947,network,2026-11-12T00:34:48Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+482948,firewall,2026-11-12T00:34:48Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+482955,eventlog,2026-11-12T00:34:53Z,0,harmless,,Ordinary task record borrowed from the baseline week
+482961,sysmon,2026-11-12T00:35:08Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482971,sysmon,2026-11-12T00:35:31Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+482972,network,2026-11-12T00:35:31Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+482973,network,2026-11-12T00:35:31Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+482974,firewall,2026-11-12T00:35:31Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+483013,eventlog,2026-11-12T00:38:00Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+483014,eventlog,2026-11-12T00:38:00Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+483015,eventlog,2026-11-12T00:38:00Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+483016,sysmon,2026-11-12T00:38:47Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+483017,sysmon,2026-11-12T00:38:59Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+483020,sysmon,2026-11-12T00:38:34Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483023,sysmon,2026-11-12T00:39:14Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483024,network,2026-11-12T00:39:14Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483025,network,2026-11-12T00:39:14Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483026,firewall,2026-11-12T00:39:14Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483032,sysmon,2026-11-12T00:39:45Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+483033,network,2026-11-12T00:39:45Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+483034,network,2026-11-12T00:39:45Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+483035,firewall,2026-11-12T00:39:45Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+483043,sysmon,2026-11-12T00:38:27Z,1,credential access,T1003.001,"Passwords read from memory on MKT-PC-99: CORP\bwilson3, CORP\Administrator"
+483061,sysmon,2026-11-12T00:40:21Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483063,sysmon,2026-11-12T00:41:56Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483064,network,2026-11-12T00:41:56Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483065,network,2026-11-12T00:41:56Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483066,firewall,2026-11-12T00:41:56Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483089,eventlog,2026-11-12T00:42:22Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+483100,sysmon,2026-11-12T00:43:25Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483163,sysmon,2026-11-12T00:43:45Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+483164,network,2026-11-12T00:43:45Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+483165,network,2026-11-12T00:43:45Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+483166,firewall,2026-11-12T00:43:45Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+483173,sysmon,2026-11-12T00:45:21Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483174,network,2026-11-12T00:45:21Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483175,network,2026-11-12T00:45:21Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483176,firewall,2026-11-12T00:45:21Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483196,network,2026-11-12T00:46:54Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+483199,sysmon,2026-11-12T00:47:47Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483200,network,2026-11-12T00:47:47Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483201,network,2026-11-12T00:47:47Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483202,firewall,2026-11-12T00:47:47Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483240,sysmon,2026-11-12T00:49:03Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+483241,network,2026-11-12T00:49:03Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+483242,network,2026-11-12T00:49:03Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+483243,firewall,2026-11-12T00:49:03Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+483305,eventlog,2026-11-12T00:52:08Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483306,eventlog,2026-11-12T00:52:08Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483307,eventlog,2026-11-12T00:52:08Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483308,sysmon,2026-11-12T00:53:31Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483349,sysmon,2026-11-12T00:53:02Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483350,network,2026-11-12T00:53:02Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483351,network,2026-11-12T00:53:02Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483352,firewall,2026-11-12T00:53:02Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483354,sysmon,2026-11-12T00:54:04Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483363,sysmon,2026-11-12T00:54:05Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+483364,network,2026-11-12T00:54:05Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+483365,network,2026-11-12T00:54:05Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+483366,firewall,2026-11-12T00:54:05Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+483373,sysmon,2026-11-12T00:54:32Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483374,network,2026-11-12T00:54:32Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483375,network,2026-11-12T00:54:32Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483376,firewall,2026-11-12T00:54:32Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483382,network,2026-11-12T00:54:45Z,1,lateral movement,T1021.002/T1569.002,PsExec from MKT-PC-99 to SRV-PRINT01 as Administrator
+483383,eventlog,2026-11-12T00:54:45Z,1,lateral movement,T1021.002/T1569.002,PsExec from MKT-PC-99 to SRV-PRINT01 as Administrator
+483384,eventlog,2026-11-12T00:54:45Z,1,lateral movement,T1021.002/T1569.002,PsExec from MKT-PC-99 to SRV-PRINT01 as Administrator
+483385,eventlog,2026-11-12T00:54:45Z,1,lateral movement,T1021.002/T1569.002,PsExec from MKT-PC-99 to SRV-PRINT01 as Administrator
+483386,sysmon,2026-11-12T00:54:49Z,1,lateral movement,T1021.002/T1569.002,PsExec from MKT-PC-99 to SRV-PRINT01 as Administrator
+483387,sysmon,2026-11-12T00:54:54Z,1,lateral movement,T1021.002/T1569.002,PsExec from MKT-PC-99 to SRV-PRINT01 as Administrator
+483392,network,2026-11-12T00:55:47Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+483393,firewall,2026-11-12T00:55:47Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+483419,eventlog,2026-11-12T00:57:48Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+483427,sysmon,2026-11-12T00:58:54Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+483428,network,2026-11-12T00:58:54Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+483429,network,2026-11-12T00:58:54Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+483430,firewall,2026-11-12T00:58:54Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on FIN-LT-271
+483439,sysmon,2026-11-12T00:59:05Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+483440,network,2026-11-12T00:59:05Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+483441,network,2026-11-12T00:59:05Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+483442,firewall,2026-11-12T00:59:05Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+483446,sysmon,2026-11-12T00:59:16Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483447,network,2026-11-12T00:59:16Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483448,network,2026-11-12T00:59:16Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483449,firewall,2026-11-12T00:59:16Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483478,sysmon,2026-11-12T00:59:53Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483492,sysmon,2026-11-12T01:01:00Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483511,sysmon,2026-11-12T01:01:06Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483512,network,2026-11-12T01:01:06Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483513,network,2026-11-12T01:01:06Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483514,firewall,2026-11-12T01:01:06Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483559,network,2026-11-12T01:04:42Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+483564,sysmon,2026-11-12T01:05:19Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483565,network,2026-11-12T01:05:19Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483566,network,2026-11-12T01:05:19Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483567,firewall,2026-11-12T01:05:19Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483586,sysmon,2026-11-12T01:05:33Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483587,sysmon,2026-11-12T01:05:49Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483596,sysmon,2026-11-12T01:06:01Z,0,harmless,,CORP\ngarcia3 installs Notecove
+483597,network,2026-11-12T01:06:01Z,0,harmless,,CORP\ngarcia3 installs Notecove
+483598,sysmon,2026-11-12T01:06:02Z,0,harmless,,CORP\ngarcia3 installs Notecove
+483599,network,2026-11-12T01:06:02Z,0,harmless,,CORP\ngarcia3 installs Notecove
+483600,firewall,2026-11-12T01:06:02Z,0,harmless,,CORP\ngarcia3 installs Notecove
+483601,sysmon,2026-11-12T01:06:04Z,0,harmless,,CORP\ngarcia3 installs Notecove
+483602,sysmon,2026-11-12T01:06:42Z,0,harmless,,CORP\ngarcia3 installs Notecove
+483603,sysmon,2026-11-12T01:07:06Z,0,harmless,,CORP\ngarcia3 installs Notecove
+483604,sysmon,2026-11-12T01:07:09Z,0,harmless,,CORP\ngarcia3 installs Notecove
+483605,sysmon,2026-11-12T01:07:10Z,0,harmless,,CORP\ngarcia3 installs Notecove
+483607,sysmon,2026-11-12T01:06:45Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+483608,network,2026-11-12T01:06:45Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+483609,network,2026-11-12T01:06:45Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+483610,firewall,2026-11-12T01:06:45Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+483612,eventlog,2026-11-12T01:07:04Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+483615,sysmon,2026-11-12T01:07:30Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+483616,network,2026-11-12T01:07:30Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+483617,network,2026-11-12T01:07:30Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+483618,firewall,2026-11-12T01:07:30Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+483647,eventlog,2026-11-12T01:09:06Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483648,eventlog,2026-11-12T01:09:06Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483649,eventlog,2026-11-12T01:09:06Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483650,sysmon,2026-11-12T01:09:57Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483659,sysmon,2026-11-12T01:09:11Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483675,sysmon,2026-11-12T01:09:29Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+483676,network,2026-11-12T01:09:29Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+483677,network,2026-11-12T01:09:29Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+483678,firewall,2026-11-12T01:09:29Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+483695,sysmon,2026-11-12T01:10:18Z,0,harmless,,Administrator maintenance on SRV-WEB01
+483700,sysmon,2026-11-12T01:10:25Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483703,sysmon,2026-11-12T01:10:27Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483709,sysmon,2026-11-12T01:11:01Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483713,sysmon,2026-11-12T01:11:08Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483724,sysmon,2026-11-12T01:11:19Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483728,sysmon,2026-11-12T01:11:35Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483729,network,2026-11-12T01:11:35Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483730,network,2026-11-12T01:11:35Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483731,firewall,2026-11-12T01:11:35Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483761,network,2026-11-12T01:12:33Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+483762,firewall,2026-11-12T01:12:33Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+483794,sysmon,2026-11-12T01:12:40Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483795,network,2026-11-12T01:12:40Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483796,network,2026-11-12T01:12:40Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483797,firewall,2026-11-12T01:12:40Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483802,sysmon,2026-11-12T01:15:00Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483812,sysmon,2026-11-12T01:15:37Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483821,sysmon,2026-11-12T01:16:24Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483822,sysmon,2026-11-12T01:17:07Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483823,sysmon,2026-11-12T01:17:25Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483824,sysmon,2026-11-12T01:17:38Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483835,sysmon,2026-11-12T01:16:28Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483839,sysmon,2026-11-12T01:16:35Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483847,sysmon,2026-11-12T01:17:21Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483848,network,2026-11-12T01:17:21Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483849,network,2026-11-12T01:17:21Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483850,firewall,2026-11-12T01:17:21Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483870,sysmon,2026-11-12T01:18:23Z,1,persistence,T1053.005,Scheduled task \IT\ProsewareLicensingSync on SRV-PRINT01
+483871,eventlog,2026-11-12T01:18:42Z,1,persistence,T1053.005,Scheduled task \IT\ProsewareLicensingSync on SRV-PRINT01
+483878,sysmon,2026-11-12T01:18:30Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+483883,eventlog,2026-11-12T01:18:42Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483884,eventlog,2026-11-12T01:18:42Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483885,eventlog,2026-11-12T01:18:42Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483886,sysmon,2026-11-12T01:19:28Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483887,sysmon,2026-11-12T01:19:58Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483889,sysmon,2026-11-12T01:18:51Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483890,network,2026-11-12T01:18:51Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483891,network,2026-11-12T01:18:51Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483892,firewall,2026-11-12T01:18:51Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483900,sysmon,2026-11-12T01:19:11Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+483901,network,2026-11-12T01:19:11Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+483902,network,2026-11-12T01:19:11Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+483903,firewall,2026-11-12T01:19:11Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+483904,sysmon,2026-11-12T01:19:25Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+483905,network,2026-11-12T01:19:25Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+483906,network,2026-11-12T01:19:25Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+483907,firewall,2026-11-12T01:19:25Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+483924,network,2026-11-12T01:18:59Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+483925,firewall,2026-11-12T01:18:59Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+483930,sysmon,2026-11-12T01:20:07Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483950,sysmon,2026-11-12T01:20:43Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483956,sysmon,2026-11-12T01:21:10Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483966,sysmon,2026-11-12T01:22:19Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483967,network,2026-11-12T01:22:19Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483968,network,2026-11-12T01:22:19Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483969,firewall,2026-11-12T01:22:19Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+483976,sysmon,2026-11-12T01:22:38Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483978,sysmon,2026-11-12T01:22:51Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483979,network,2026-11-12T01:22:51Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483980,network,2026-11-12T01:22:51Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483981,firewall,2026-11-12T01:22:51Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+483999,sysmon,2026-11-12T01:23:11Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484045,sysmon,2026-11-12T01:26:35Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+484046,network,2026-11-12T01:26:35Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+484047,network,2026-11-12T01:26:35Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+484048,firewall,2026-11-12T01:26:35Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+484064,sysmon,2026-11-12T01:26:43Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484069,sysmon,2026-11-12T01:27:10Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484083,sysmon,2026-11-12T01:27:13Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484084,network,2026-11-12T01:27:13Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484085,network,2026-11-12T01:27:13Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484086,firewall,2026-11-12T01:27:13Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484102,sysmon,2026-11-12T01:27:53Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484113,sysmon,2026-11-12T01:28:21Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484114,network,2026-11-12T01:28:21Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484115,network,2026-11-12T01:28:21Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484116,firewall,2026-11-12T01:28:21Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484124,sysmon,2026-11-12T01:28:54Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+484125,network,2026-11-12T01:28:54Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+484126,network,2026-11-12T01:28:54Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+484127,firewall,2026-11-12T01:28:54Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+484161,network,2026-11-12T01:30:28Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+484176,sysmon,2026-11-12T01:32:46Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484177,network,2026-11-12T01:32:46Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484178,network,2026-11-12T01:32:46Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484179,firewall,2026-11-12T01:32:46Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484202,eventlog,2026-11-12T01:33:40Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+484216,sysmon,2026-11-12T01:34:54Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+484217,network,2026-11-12T01:34:54Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+484218,network,2026-11-12T01:34:54Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+484219,firewall,2026-11-12T01:34:54Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+484243,network,2026-11-12T01:35:16Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-PRINT01 to DC01-4 as Administrator
+484244,eventlog,2026-11-12T01:35:16Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-PRINT01 to DC01-4 as Administrator
+484245,eventlog,2026-11-12T01:35:16Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-PRINT01 to DC01-4 as Administrator
+484246,eventlog,2026-11-12T01:35:16Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-PRINT01 to DC01-4 as Administrator
+484247,sysmon,2026-11-12T01:35:20Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-PRINT01 to DC01-4 as Administrator
+484248,sysmon,2026-11-12T01:35:37Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-PRINT01 to DC01-4 as Administrator
+484267,sysmon,2026-11-12T01:35:39Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484268,network,2026-11-12T01:35:39Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484269,network,2026-11-12T01:35:39Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484270,firewall,2026-11-12T01:35:39Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484277,network,2026-11-12T01:36:15Z,1,command and control,T1071.001,Beacon from DC01-4 (quiet)
+484292,sysmon,2026-11-12T01:36:16Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484296,network,2026-11-12T01:36:40Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+484302,sysmon,2026-11-12T01:37:35Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484303,network,2026-11-12T01:37:35Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484304,network,2026-11-12T01:37:35Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484305,firewall,2026-11-12T01:37:35Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484347,sysmon,2026-11-12T01:39:44Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484348,network,2026-11-12T01:39:44Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484349,network,2026-11-12T01:39:44Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484350,firewall,2026-11-12T01:39:44Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484352,sysmon,2026-11-12T01:39:43Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484381,sysmon,2026-11-12T01:41:03Z,0,harmless,,CORP\mkumar2 installs Tidewrite
+484382,network,2026-11-12T01:41:03Z,0,harmless,,CORP\mkumar2 installs Tidewrite
+484383,sysmon,2026-11-12T01:41:04Z,0,harmless,,CORP\mkumar2 installs Tidewrite
+484384,network,2026-11-12T01:41:04Z,0,harmless,,CORP\mkumar2 installs Tidewrite
+484385,firewall,2026-11-12T01:41:04Z,0,harmless,,CORP\mkumar2 installs Tidewrite
+484386,sysmon,2026-11-12T01:41:13Z,0,harmless,,CORP\mkumar2 installs Tidewrite
+484388,sysmon,2026-11-12T01:41:19Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+484389,network,2026-11-12T01:41:19Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+484390,network,2026-11-12T01:41:19Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+484391,firewall,2026-11-12T01:41:19Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+484394,sysmon,2026-11-12T01:41:30Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484395,network,2026-11-12T01:41:30Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484396,network,2026-11-12T01:41:30Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484397,firewall,2026-11-12T01:41:30Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484403,sysmon,2026-11-12T01:42:10Z,0,harmless,,CORP\mkumar2 installs Tidewrite
+484404,sysmon,2026-11-12T01:42:20Z,0,harmless,,CORP\mkumar2 installs Tidewrite
+484405,sysmon,2026-11-12T01:42:23Z,0,harmless,,CORP\mkumar2 installs Tidewrite
+484406,sysmon,2026-11-12T01:42:29Z,0,harmless,,CORP\mkumar2 installs Tidewrite
+484409,eventlog,2026-11-12T01:42:15Z,0,harmless,,Ordinary task record borrowed from the baseline week
+484411,sysmon,2026-11-12T01:42:21Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+484412,network,2026-11-12T01:42:21Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+484413,network,2026-11-12T01:42:21Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+484414,firewall,2026-11-12T01:42:21Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+484446,sysmon,2026-11-12T01:43:04Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+484447,network,2026-11-12T01:43:04Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+484448,network,2026-11-12T01:43:04Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+484449,firewall,2026-11-12T01:43:04Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+484452,sysmon,2026-11-12T01:43:38Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484453,network,2026-11-12T01:43:38Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484454,network,2026-11-12T01:43:38Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484455,firewall,2026-11-12T01:43:38Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484482,sysmon,2026-11-12T01:42:49Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+484483,network,2026-11-12T01:42:49Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+484484,network,2026-11-12T01:42:49Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+484485,firewall,2026-11-12T01:42:49Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+484490,network,2026-11-12T01:45:07Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+484494,sysmon,2026-11-12T01:45:41Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484497,sysmon,2026-11-12T01:46:45Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484498,network,2026-11-12T01:46:45Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484499,network,2026-11-12T01:46:45Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484500,firewall,2026-11-12T01:46:45Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484539,sysmon,2026-11-12T01:48:25Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484546,sysmon,2026-11-12T01:49:04Z,1,impact,T1484.001,Ransomware pushed to the whole domain through a new group policy
+484547,sysmon,2026-11-12T01:49:15Z,1,impact,T1484.001,Ransomware pushed to the whole domain through a new group policy
+484548,sysmon,2026-11-12T01:49:33Z,1,impact,T1484.001,Ransomware pushed to the whole domain through a new group policy
+484602,sysmon,2026-11-12T01:49:38Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484606,sysmon,2026-11-12T01:50:45Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484607,network,2026-11-12T01:50:45Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484608,network,2026-11-12T01:50:45Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484609,firewall,2026-11-12T01:50:45Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484618,network,2026-11-12T01:51:34Z,1,command and control,T1071.001,Beacon from DC01-4 (quiet)
+484625,network,2026-11-12T01:52:51Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+484634,sysmon,2026-11-12T01:53:00Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+484635,network,2026-11-12T01:53:00Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+484636,network,2026-11-12T01:53:00Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+484637,firewall,2026-11-12T01:53:00Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+484643,eventlog,2026-11-12T01:53:47Z,0,harmless,,Ordinary task record borrowed from the baseline week
+484663,sysmon,2026-11-12T01:52:14Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484664,network,2026-11-12T01:52:14Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484665,network,2026-11-12T01:52:14Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484666,firewall,2026-11-12T01:52:14Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484669,eventlog,2026-11-12T01:54:56Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484670,sysmon,2026-11-12T01:54:56Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484671,sysmon,2026-11-12T01:54:57Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484672,sysmon,2026-11-12T01:55:00Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484673,sysmon,2026-11-12T01:55:00Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484674,sysmon,2026-11-12T01:55:04Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484675,sysmon,2026-11-12T01:55:04Z,1,impact,T1486,Files encrypted on EXEC-PC-393
+484684,sysmon,2026-11-12T01:55:24Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+484685,network,2026-11-12T01:55:24Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+484686,network,2026-11-12T01:55:24Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+484687,firewall,2026-11-12T01:55:24Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+484691,sysmon,2026-11-12T01:55:33Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484700,sysmon,2026-11-12T01:55:33Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+484701,network,2026-11-12T01:55:33Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+484702,network,2026-11-12T01:55:33Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+484703,firewall,2026-11-12T01:55:33Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+484715,eventlog,2026-11-12T01:57:18Z,1,impact,T1486,Files encrypted on SUP-LT-732
+484716,sysmon,2026-11-12T01:57:18Z,1,impact,T1486,Files encrypted on SUP-LT-732
+484717,sysmon,2026-11-12T01:57:20Z,1,impact,T1486,Files encrypted on SUP-LT-732
+484718,sysmon,2026-11-12T01:57:20Z,1,impact,T1486,Files encrypted on SUP-LT-732
+484719,sysmon,2026-11-12T01:57:20Z,1,impact,T1486,Files encrypted on SUP-LT-732
+484720,sysmon,2026-11-12T01:57:22Z,1,impact,T1486,Files encrypted on SUP-LT-732
+484721,sysmon,2026-11-12T01:57:22Z,1,impact,T1486,Files encrypted on SUP-LT-732
+484774,sysmon,2026-11-12T01:58:00Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+484775,sysmon,2026-11-12T01:58:42Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+484781,sysmon,2026-11-12T01:58:03Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484784,sysmon,2026-11-12T01:58:27Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484785,network,2026-11-12T01:58:27Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484786,network,2026-11-12T01:58:27Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484787,firewall,2026-11-12T01:58:27Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484790,eventlog,2026-11-12T01:58:29Z,1,impact,T1486,Files encrypted on EXEC-PC-339
+484791,sysmon,2026-11-12T01:58:29Z,1,impact,T1486,Files encrypted on EXEC-PC-339
+484792,sysmon,2026-11-12T01:58:31Z,1,impact,T1486,Files encrypted on EXEC-PC-339
+484793,sysmon,2026-11-12T01:58:31Z,1,impact,T1486,Files encrypted on EXEC-PC-339
+484794,sysmon,2026-11-12T01:58:33Z,1,impact,T1486,Files encrypted on EXEC-PC-339
+484795,sysmon,2026-11-12T01:58:34Z,1,impact,T1486,Files encrypted on EXEC-PC-339
+484796,sysmon,2026-11-12T01:58:34Z,1,impact,T1486,Files encrypted on EXEC-PC-339
+484798,sysmon,2026-11-12T01:58:38Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484806,sysmon,2026-11-12T01:59:44Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484807,network,2026-11-12T01:59:44Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484808,network,2026-11-12T01:59:44Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484809,firewall,2026-11-12T01:59:44Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+484814,sysmon,2026-11-12T02:00:02Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+484815,sysmon,2026-11-12T02:00:13Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+484816,sysmon,2026-11-12T02:01:01Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+484817,sysmon,2026-11-12T02:01:58Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+484819,network,2026-11-12T02:00:55Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+484821,sysmon,2026-11-12T02:01:03Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484823,eventlog,2026-11-12T02:01:32Z,1,impact,T1486,Files encrypted on HR-WS-962
+484824,sysmon,2026-11-12T02:01:32Z,1,impact,T1486,Files encrypted on HR-WS-962
+484825,sysmon,2026-11-12T02:01:36Z,1,impact,T1486,Files encrypted on HR-WS-962
+484826,sysmon,2026-11-12T02:01:36Z,1,impact,T1486,Files encrypted on HR-WS-962
+484827,sysmon,2026-11-12T02:01:38Z,1,impact,T1486,Files encrypted on HR-WS-962
+484828,sysmon,2026-11-12T02:01:39Z,1,impact,T1486,Files encrypted on HR-WS-962
+484829,sysmon,2026-11-12T02:01:40Z,1,impact,T1486,Files encrypted on HR-WS-962
+484830,sysmon,2026-11-12T02:01:41Z,1,impact,T1486,Files encrypted on HR-WS-962
+484831,sysmon,2026-11-12T02:01:42Z,1,impact,T1486,Files encrypted on HR-WS-962
+484832,sysmon,2026-11-12T02:01:42Z,1,impact,T1486,Files encrypted on HR-WS-962
+484838,sysmon,2026-11-12T02:01:47Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484843,eventlog,2026-11-12T02:01:07Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484844,sysmon,2026-11-12T02:01:07Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484845,sysmon,2026-11-12T02:01:11Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484846,sysmon,2026-11-12T02:01:14Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484847,sysmon,2026-11-12T02:01:17Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484848,sysmon,2026-11-12T02:01:19Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484849,sysmon,2026-11-12T02:01:20Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484850,sysmon,2026-11-12T02:01:23Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484851,sysmon,2026-11-12T02:01:23Z,1,impact,T1486,Files encrypted on LEGAL-WS-143
+484882,sysmon,2026-11-12T02:02:30Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484892,eventlog,2026-11-12T02:02:31Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484893,sysmon,2026-11-12T02:02:31Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484894,sysmon,2026-11-12T02:02:36Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484895,sysmon,2026-11-12T02:02:37Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484896,sysmon,2026-11-12T02:02:38Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484897,sysmon,2026-11-12T02:02:41Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484898,sysmon,2026-11-12T02:02:42Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484899,sysmon,2026-11-12T02:02:46Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484900,sysmon,2026-11-12T02:02:46Z,1,impact,T1486,Files encrypted on MKT-PC-99
+484911,eventlog,2026-11-12T02:02:53Z,1,impact,T1486,Files encrypted on HR-WS-508
+484912,sysmon,2026-11-12T02:02:53Z,1,impact,T1486,Files encrypted on HR-WS-508
+484913,sysmon,2026-11-12T02:02:56Z,1,impact,T1486,Files encrypted on HR-WS-508
+484914,sysmon,2026-11-12T02:02:57Z,1,impact,T1486,Files encrypted on HR-WS-508
+484915,sysmon,2026-11-12T02:02:59Z,1,impact,T1486,Files encrypted on HR-WS-508
+484916,sysmon,2026-11-12T02:03:01Z,1,impact,T1486,Files encrypted on HR-WS-508
+484917,sysmon,2026-11-12T02:03:01Z,1,impact,T1486,Files encrypted on HR-WS-508
+484918,sysmon,2026-11-12T02:03:01Z,1,impact,T1486,Files encrypted on HR-WS-508
+484922,sysmon,2026-11-12T02:03:21Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484926,sysmon,2026-11-12T02:04:44Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484930,sysmon,2026-11-12T02:04:49Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484931,sysmon,2026-11-12T02:05:15Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484934,sysmon,2026-11-12T02:05:21Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484935,network,2026-11-12T02:05:21Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484936,network,2026-11-12T02:05:21Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484937,firewall,2026-11-12T02:05:21Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+484938,eventlog,2026-11-12T02:05:40Z,1,impact,T1486,Files encrypted on SUP-LT-447
+484939,sysmon,2026-11-12T02:05:40Z,1,impact,T1486,Files encrypted on SUP-LT-447
+484940,sysmon,2026-11-12T02:05:41Z,1,impact,T1486,Files encrypted on SUP-LT-447
+484941,sysmon,2026-11-12T02:05:43Z,1,impact,T1486,Files encrypted on SUP-LT-447
+484942,sysmon,2026-11-12T02:05:45Z,1,impact,T1486,Files encrypted on SUP-LT-447
+484943,sysmon,2026-11-12T02:05:47Z,1,impact,T1486,Files encrypted on SUP-LT-447
+484944,sysmon,2026-11-12T02:05:50Z,1,impact,T1486,Files encrypted on SUP-LT-447
+484945,sysmon,2026-11-12T02:05:50Z,1,impact,T1486,Files encrypted on SUP-LT-447
+484947,eventlog,2026-11-12T02:05:59Z,1,impact,T1486,Files encrypted on QA-WS-330
+484948,sysmon,2026-11-12T02:05:59Z,1,impact,T1486,Files encrypted on QA-WS-330
+484961,sysmon,2026-11-12T02:06:14Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+484962,network,2026-11-12T02:06:14Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+484963,network,2026-11-12T02:06:14Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+484964,firewall,2026-11-12T02:06:14Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+484970,sysmon,2026-11-12T02:06:26Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+484971,network,2026-11-12T02:06:26Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+484972,network,2026-11-12T02:06:26Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+484973,firewall,2026-11-12T02:06:26Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+484978,sysmon,2026-11-12T02:07:09Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484988,network,2026-11-12T02:07:14Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+484989,firewall,2026-11-12T02:07:14Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+484995,network,2026-11-12T02:07:51Z,1,command and control,T1071.001,Beacon from DC01-4 (quiet)
+485002,eventlog,2026-11-12T02:07:58Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+485019,sysmon,2026-11-12T02:06:00Z,1,impact,T1486,Files encrypted on QA-WS-330
+485020,sysmon,2026-11-12T02:06:00Z,1,impact,T1486,Files encrypted on QA-WS-330
+485021,sysmon,2026-11-12T02:06:03Z,1,impact,T1486,Files encrypted on QA-WS-330
+485022,sysmon,2026-11-12T02:06:06Z,1,impact,T1486,Files encrypted on QA-WS-330
+485023,sysmon,2026-11-12T02:06:07Z,1,impact,T1486,Files encrypted on QA-WS-330
+485024,sysmon,2026-11-12T02:06:07Z,1,impact,T1486,Files encrypted on QA-WS-330
+485027,eventlog,2026-11-12T02:08:24Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485028,sysmon,2026-11-12T02:08:24Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485029,sysmon,2026-11-12T02:08:26Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485030,sysmon,2026-11-12T02:08:26Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485031,sysmon,2026-11-12T02:08:27Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485032,sysmon,2026-11-12T02:08:30Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485033,sysmon,2026-11-12T02:08:32Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485034,sysmon,2026-11-12T02:08:34Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485035,sysmon,2026-11-12T02:08:34Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485036,sysmon,2026-11-12T02:08:34Z,1,impact,T1486,Files encrypted on LEGAL-WS-95
+485044,sysmon,2026-11-12T02:08:26Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485050,sysmon,2026-11-12T02:08:53Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+485051,network,2026-11-12T02:08:53Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+485052,network,2026-11-12T02:08:53Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+485053,firewall,2026-11-12T02:08:53Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on ENG-PC-310
+485066,eventlog,2026-11-12T02:08:59Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485067,sysmon,2026-11-12T02:08:59Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485068,sysmon,2026-11-12T02:09:03Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485069,sysmon,2026-11-12T02:09:03Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485070,sysmon,2026-11-12T02:09:04Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485071,sysmon,2026-11-12T02:09:07Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485072,sysmon,2026-11-12T02:09:07Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485073,sysmon,2026-11-12T02:09:07Z,1,impact,T1486,Files encrypted on ENG-PC-310
+485077,sysmon,2026-11-12T02:09:49Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485083,sysmon,2026-11-12T02:09:01Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485084,sysmon,2026-11-12T02:10:50Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485085,network,2026-11-12T02:10:50Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485086,network,2026-11-12T02:10:50Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485087,firewall,2026-11-12T02:10:50Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485092,eventlog,2026-11-12T02:10:53Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485093,sysmon,2026-11-12T02:10:53Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485094,sysmon,2026-11-12T02:10:58Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485095,sysmon,2026-11-12T02:10:58Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485096,sysmon,2026-11-12T02:11:00Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485097,sysmon,2026-11-12T02:11:03Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485098,sysmon,2026-11-12T02:11:04Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485099,sysmon,2026-11-12T02:11:07Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485100,sysmon,2026-11-12T02:11:07Z,1,impact,T1486,Files encrypted on DEV-PC-650
+485106,eventlog,2026-11-12T02:11:28Z,1,impact,T1486,Files encrypted on OPS-WS-62
+485107,sysmon,2026-11-12T02:11:28Z,1,impact,T1486,Files encrypted on OPS-WS-62
+485108,sysmon,2026-11-12T02:11:32Z,1,impact,T1486,Files encrypted on OPS-WS-62
+485109,sysmon,2026-11-12T02:11:34Z,1,impact,T1486,Files encrypted on OPS-WS-62
+485110,sysmon,2026-11-12T02:11:37Z,1,impact,T1486,Files encrypted on OPS-WS-62
+485111,sysmon,2026-11-12T02:11:39Z,1,impact,T1486,Files encrypted on OPS-WS-62
+485112,sysmon,2026-11-12T02:11:39Z,1,impact,T1486,Files encrypted on OPS-WS-62
+485118,sysmon,2026-11-12T02:11:43Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485155,eventlog,2026-11-12T02:12:40Z,1,impact,T1486,Files encrypted on SALES-LT-884
+485156,sysmon,2026-11-12T02:12:40Z,1,impact,T1486,Files encrypted on SALES-LT-884
+485157,sysmon,2026-11-12T02:12:44Z,1,impact,T1486,Files encrypted on SALES-LT-884
+485158,sysmon,2026-11-12T02:12:45Z,1,impact,T1486,Files encrypted on SALES-LT-884
+485159,sysmon,2026-11-12T02:12:46Z,1,impact,T1486,Files encrypted on SALES-LT-884
+485160,sysmon,2026-11-12T02:12:47Z,1,impact,T1486,Files encrypted on SALES-LT-884
+485161,sysmon,2026-11-12T02:12:48Z,1,impact,T1486,Files encrypted on SALES-LT-884
+485162,sysmon,2026-11-12T02:12:48Z,1,impact,T1486,Files encrypted on SALES-LT-884
+485184,sysmon,2026-11-12T02:13:05Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+485185,network,2026-11-12T02:13:05Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+485186,network,2026-11-12T02:13:05Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+485187,firewall,2026-11-12T02:13:05Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+485193,network,2026-11-12T02:14:09Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+485214,sysmon,2026-11-12T02:14:29Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+485215,network,2026-11-12T02:14:29Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+485216,network,2026-11-12T02:14:29Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+485217,firewall,2026-11-12T02:14:29Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+485221,eventlog,2026-11-12T02:15:15Z,1,impact,T1486,Files encrypted on IT-LT-854
+485222,sysmon,2026-11-12T02:15:15Z,1,impact,T1486,Files encrypted on IT-LT-854
+485223,sysmon,2026-11-12T02:15:19Z,1,impact,T1486,Files encrypted on IT-LT-854
+485224,sysmon,2026-11-12T02:15:21Z,1,impact,T1486,Files encrypted on IT-LT-854
+485225,sysmon,2026-11-12T02:15:23Z,1,impact,T1486,Files encrypted on IT-LT-854
+485226,sysmon,2026-11-12T02:15:23Z,1,impact,T1486,Files encrypted on IT-LT-854
+485227,sysmon,2026-11-12T02:15:23Z,1,impact,T1486,Files encrypted on IT-LT-854
+485228,sysmon,2026-11-12T02:15:25Z,1,impact,T1486,Files encrypted on IT-LT-854
+485229,sysmon,2026-11-12T02:15:26Z,1,impact,T1486,Files encrypted on IT-LT-854
+485230,sysmon,2026-11-12T02:15:26Z,1,impact,T1486,Files encrypted on IT-LT-854
+485255,sysmon,2026-11-12T02:16:21Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+485256,network,2026-11-12T02:16:21Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+485257,network,2026-11-12T02:16:21Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+485258,firewall,2026-11-12T02:16:21Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+485260,eventlog,2026-11-12T02:16:27Z,1,impact,T1486,Files encrypted on MKT-PC-468
+485261,sysmon,2026-11-12T02:16:27Z,1,impact,T1486,Files encrypted on MKT-PC-468
+485262,sysmon,2026-11-12T02:16:28Z,1,impact,T1486,Files encrypted on MKT-PC-468
+485263,sysmon,2026-11-12T02:16:32Z,1,impact,T1486,Files encrypted on MKT-PC-468
+485264,sysmon,2026-11-12T02:16:32Z,1,impact,T1486,Files encrypted on MKT-PC-468
+485265,sysmon,2026-11-12T02:16:35Z,1,impact,T1486,Files encrypted on MKT-PC-468
+485266,sysmon,2026-11-12T02:16:35Z,1,impact,T1486,Files encrypted on MKT-PC-468
+485291,sysmon,2026-11-12T02:16:47Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485293,sysmon,2026-11-12T02:18:22Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485294,network,2026-11-12T02:18:22Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485295,network,2026-11-12T02:18:22Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485296,firewall,2026-11-12T02:18:22Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485299,network,2026-11-12T02:18:27Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+485300,firewall,2026-11-12T02:18:27Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+485302,sysmon,2026-11-12T02:18:48Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485319,sysmon,2026-11-12T02:18:50Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485327,eventlog,2026-11-12T02:19:11Z,1,impact,T1486,Files encrypted on FIN-LT-131
+485328,sysmon,2026-11-12T02:19:11Z,1,impact,T1486,Files encrypted on FIN-LT-131
+485329,sysmon,2026-11-12T02:19:12Z,1,impact,T1486,Files encrypted on FIN-LT-131
+485330,sysmon,2026-11-12T02:19:12Z,1,impact,T1486,Files encrypted on FIN-LT-131
+485331,sysmon,2026-11-12T02:19:13Z,1,impact,T1486,Files encrypted on FIN-LT-131
+485332,sysmon,2026-11-12T02:19:17Z,1,impact,T1486,Files encrypted on FIN-LT-131
+485333,sysmon,2026-11-12T02:19:18Z,1,impact,T1486,Files encrypted on FIN-LT-131
+485334,sysmon,2026-11-12T02:19:20Z,1,impact,T1486,Files encrypted on FIN-LT-131
+485335,sysmon,2026-11-12T02:19:20Z,1,impact,T1486,Files encrypted on FIN-LT-131
+485337,network,2026-11-12T02:19:24Z,1,command and control,T1071.001,Beacon from DC01-4 (quiet)
+485354,eventlog,2026-11-12T02:20:42Z,1,impact,T1486,Files encrypted on IT-LT-488
+485355,sysmon,2026-11-12T02:20:42Z,1,impact,T1486,Files encrypted on IT-LT-488
+485356,sysmon,2026-11-12T02:20:43Z,1,impact,T1486,Files encrypted on IT-LT-488
+485357,sysmon,2026-11-12T02:20:44Z,1,impact,T1486,Files encrypted on IT-LT-488
+485358,sysmon,2026-11-12T02:20:45Z,1,impact,T1486,Files encrypted on IT-LT-488
+485359,sysmon,2026-11-12T02:20:46Z,1,impact,T1486,Files encrypted on IT-LT-488
+485360,sysmon,2026-11-12T02:20:46Z,1,impact,T1486,Files encrypted on IT-LT-488
+485384,eventlog,2026-11-12T02:21:09Z,1,impact,T1486,Files encrypted on SALES-LT-320
+485385,sysmon,2026-11-12T02:21:09Z,1,impact,T1486,Files encrypted on SALES-LT-320
+485386,sysmon,2026-11-12T02:21:09Z,1,impact,T1486,Files encrypted on SALES-LT-320
+485387,sysmon,2026-11-12T02:21:11Z,1,impact,T1486,Files encrypted on SALES-LT-320
+485388,sysmon,2026-11-12T02:21:14Z,1,impact,T1486,Files encrypted on SALES-LT-320
+485389,sysmon,2026-11-12T02:21:18Z,1,impact,T1486,Files encrypted on SALES-LT-320
+485390,sysmon,2026-11-12T02:21:18Z,1,impact,T1486,Files encrypted on SALES-LT-320
+485402,eventlog,2026-11-12T02:21:43Z,1,impact,T1486,Files encrypted on QA-WS-663
+485403,sysmon,2026-11-12T02:21:43Z,1,impact,T1486,Files encrypted on QA-WS-663
+485404,sysmon,2026-11-12T02:21:46Z,1,impact,T1486,Files encrypted on QA-WS-663
+485405,sysmon,2026-11-12T02:21:48Z,1,impact,T1486,Files encrypted on QA-WS-663
+485406,sysmon,2026-11-12T02:21:49Z,1,impact,T1486,Files encrypted on QA-WS-663
+485407,sysmon,2026-11-12T02:21:52Z,1,impact,T1486,Files encrypted on QA-WS-663
+485408,sysmon,2026-11-12T02:21:52Z,1,impact,T1486,Files encrypted on QA-WS-663
+485422,sysmon,2026-11-12T02:21:10Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+485423,network,2026-11-12T02:21:10Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+485424,network,2026-11-12T02:21:10Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+485425,firewall,2026-11-12T02:21:10Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+485426,sysmon,2026-11-12T02:22:14Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485427,network,2026-11-12T02:22:14Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485428,network,2026-11-12T02:22:14Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485429,firewall,2026-11-12T02:22:14Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485443,eventlog,2026-11-12T02:22:46Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485444,sysmon,2026-11-12T02:22:46Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485445,sysmon,2026-11-12T02:22:49Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485446,sysmon,2026-11-12T02:22:52Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485447,sysmon,2026-11-12T02:22:55Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485448,sysmon,2026-11-12T02:22:57Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485449,sysmon,2026-11-12T02:23:00Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485450,sysmon,2026-11-12T02:23:00Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485451,sysmon,2026-11-12T02:23:00Z,1,impact,T1486,Files encrypted on SRV-PRINT01
+485456,sysmon,2026-11-12T02:22:55Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+485457,network,2026-11-12T02:22:55Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+485458,network,2026-11-12T02:22:55Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+485459,firewall,2026-11-12T02:22:55Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+485471,sysmon,2026-11-12T02:23:39Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485476,eventlog,2026-11-12T02:24:57Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485477,sysmon,2026-11-12T02:24:57Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485478,sysmon,2026-11-12T02:24:58Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485479,sysmon,2026-11-12T02:24:58Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485480,sysmon,2026-11-12T02:25:02Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485481,sysmon,2026-11-12T02:25:02Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485482,sysmon,2026-11-12T02:25:06Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485483,sysmon,2026-11-12T02:25:07Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485484,sysmon,2026-11-12T02:25:10Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485485,sysmon,2026-11-12T02:25:10Z,1,impact,T1486,Files encrypted on DEV-PC-119
+485511,eventlog,2026-11-12T02:25:20Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+485512,sysmon,2026-11-12T02:25:20Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+485513,sysmon,2026-11-12T02:25:25Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+485514,sysmon,2026-11-12T02:25:29Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+485515,sysmon,2026-11-12T02:25:29Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+485516,sysmon,2026-11-12T02:25:33Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+485517,sysmon,2026-11-12T02:25:34Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+485518,sysmon,2026-11-12T02:25:34Z,1,impact,T1486,Files encrypted on SRV-MGMT01
+485522,sysmon,2026-11-12T02:25:11Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485524,sysmon,2026-11-12T02:26:12Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485526,sysmon,2026-11-12T02:26:43Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485527,network,2026-11-12T02:26:43Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485528,network,2026-11-12T02:26:43Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485529,firewall,2026-11-12T02:26:43Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485531,eventlog,2026-11-12T02:26:56Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485532,sysmon,2026-11-12T02:26:56Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485533,sysmon,2026-11-12T02:26:58Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485534,sysmon,2026-11-12T02:26:59Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485535,sysmon,2026-11-12T02:27:02Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485536,sysmon,2026-11-12T02:27:04Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485537,sysmon,2026-11-12T02:27:06Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485538,sysmon,2026-11-12T02:27:10Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485539,sysmon,2026-11-12T02:27:13Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485540,sysmon,2026-11-12T02:27:13Z,1,impact,T1486,Files encrypted on SRV-FILE01
+485541,eventlog,2026-11-12T02:27:19Z,1,impact,T1486,Files encrypted on OPS-WS-710
+485542,sysmon,2026-11-12T02:27:19Z,1,impact,T1486,Files encrypted on OPS-WS-710
+485543,sysmon,2026-11-12T02:27:19Z,1,impact,T1486,Files encrypted on OPS-WS-710
+485544,sysmon,2026-11-12T02:27:20Z,1,impact,T1486,Files encrypted on OPS-WS-710
+485545,sysmon,2026-11-12T02:27:22Z,1,impact,T1486,Files encrypted on OPS-WS-710
+485546,sysmon,2026-11-12T02:27:26Z,1,impact,T1486,Files encrypted on OPS-WS-710
+485547,sysmon,2026-11-12T02:27:26Z,1,impact,T1486,Files encrypted on OPS-WS-710
+485549,sysmon,2026-11-12T02:27:23Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485550,sysmon,2026-11-12T02:27:23Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+485551,network,2026-11-12T02:27:23Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+485552,network,2026-11-12T02:27:23Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+485553,firewall,2026-11-12T02:27:23Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on QA-WS-663
+485554,sysmon,2026-11-12T02:27:31Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+485555,network,2026-11-12T02:27:31Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+485556,network,2026-11-12T02:27:31Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+485557,firewall,2026-11-12T02:27:31Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+485609,eventlog,2026-11-12T02:28:39Z,1,impact,T1486,Files encrypted on FIN-LT-271
+485610,sysmon,2026-11-12T02:28:39Z,1,impact,T1486,Files encrypted on FIN-LT-271
+485611,sysmon,2026-11-12T02:28:40Z,1,impact,T1486,Files encrypted on FIN-LT-271
+485612,sysmon,2026-11-12T02:28:44Z,1,impact,T1486,Files encrypted on FIN-LT-271
+485613,sysmon,2026-11-12T02:28:48Z,1,impact,T1486,Files encrypted on FIN-LT-271
+485614,sysmon,2026-11-12T02:28:48Z,1,impact,T1486,Files encrypted on FIN-LT-271
+485615,sysmon,2026-11-12T02:28:50Z,1,impact,T1486,Files encrypted on FIN-LT-271
+485616,sysmon,2026-11-12T02:28:54Z,1,impact,T1486,Files encrypted on FIN-LT-271
+485617,sysmon,2026-11-12T02:28:56Z,1,impact,T1486,Files encrypted on FIN-LT-271
+485618,sysmon,2026-11-12T02:28:56Z,1,impact,T1486,Files encrypted on FIN-LT-271
+485627,eventlog,2026-11-12T02:29:14Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485628,sysmon,2026-11-12T02:29:14Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485629,sysmon,2026-11-12T02:29:15Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485630,sysmon,2026-11-12T02:29:19Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485631,sysmon,2026-11-12T02:29:19Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485632,sysmon,2026-11-12T02:29:20Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485633,sysmon,2026-11-12T02:29:22Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485634,sysmon,2026-11-12T02:29:25Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485635,sysmon,2026-11-12T02:29:25Z,1,impact,T1486,Files encrypted on SRV-WEB01
+485646,sysmon,2026-11-12T02:28:33Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485649,sysmon,2026-11-12T02:30:27Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+485650,network,2026-11-12T02:30:27Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+485651,network,2026-11-12T02:30:27Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+485652,firewall,2026-11-12T02:30:27Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+485656,eventlog,2026-11-12T02:30:40Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485657,sysmon,2026-11-12T02:30:40Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485658,sysmon,2026-11-12T02:30:40Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485659,sysmon,2026-11-12T02:30:41Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485660,sysmon,2026-11-12T02:30:41Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485661,sysmon,2026-11-12T02:30:42Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485662,sysmon,2026-11-12T02:30:46Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485663,sysmon,2026-11-12T02:30:46Z,1,impact,T1486,Files encrypted on FIN-LT-799
+485675,sysmon,2026-11-12T02:30:44Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485679,sysmon,2026-11-12T02:30:50Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485682,eventlog,2026-11-12T02:31:02Z,1,impact,T1486,Files encrypted on SRV-SQL01
+485683,sysmon,2026-11-12T02:31:02Z,1,impact,T1486,Files encrypted on SRV-SQL01
+485684,sysmon,2026-11-12T02:31:06Z,1,impact,T1486,Files encrypted on SRV-SQL01
+485685,sysmon,2026-11-12T02:31:09Z,1,impact,T1486,Files encrypted on SRV-SQL01
+485686,sysmon,2026-11-12T02:31:10Z,1,impact,T1486,Files encrypted on SRV-SQL01
+485687,sysmon,2026-11-12T02:31:11Z,1,impact,T1486,Files encrypted on SRV-SQL01
+485688,sysmon,2026-11-12T02:31:11Z,1,impact,T1486,Files encrypted on SRV-SQL01
+485689,sysmon,2026-11-12T02:31:13Z,1,impact,T1486,Files encrypted on SRV-SQL01
+485690,sysmon,2026-11-12T02:31:14Z,1,impact,T1486,Files encrypted on SRV-SQL01
+485691,sysmon,2026-11-12T02:31:14Z,1,impact,T1486,Files encrypted on SRV-SQL01
+485693,network,2026-11-12T02:31:11Z,1,command and control,T1071.001,Beacon from DC01-4 (quiet)
+485694,firewall,2026-11-12T02:31:11Z,1,command and control,T1071.001,Beacon from DC01-4 (quiet)
+485698,network,2026-11-12T02:31:13Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+485707,eventlog,2026-11-12T02:31:35Z,1,impact,T1486,Files encrypted on ENG-PC-560
+485708,sysmon,2026-11-12T02:31:35Z,1,impact,T1486,Files encrypted on ENG-PC-560
+485709,sysmon,2026-11-12T02:31:40Z,1,impact,T1486,Files encrypted on ENG-PC-560
+485710,sysmon,2026-11-12T02:31:43Z,1,impact,T1486,Files encrypted on ENG-PC-560
+485711,sysmon,2026-11-12T02:31:43Z,1,impact,T1486,Files encrypted on ENG-PC-560
+485712,sysmon,2026-11-12T02:31:45Z,1,impact,T1486,Files encrypted on ENG-PC-560
+485713,sysmon,2026-11-12T02:31:49Z,1,impact,T1486,Files encrypted on ENG-PC-560
+485714,sysmon,2026-11-12T02:31:49Z,1,impact,T1486,Files encrypted on ENG-PC-560
+485721,eventlog,2026-11-12T02:32:43Z,1,impact,T1486,Files encrypted on DC01-4
+485722,sysmon,2026-11-12T02:32:43Z,1,impact,T1486,Files encrypted on DC01-4
+485723,sysmon,2026-11-12T02:32:45Z,1,impact,T1486,Files encrypted on DC01-4
+485724,sysmon,2026-11-12T02:32:47Z,1,impact,T1486,Files encrypted on DC01-4
+485725,sysmon,2026-11-12T02:32:50Z,1,impact,T1486,Files encrypted on DC01-4
+485726,sysmon,2026-11-12T02:32:52Z,1,impact,T1486,Files encrypted on DC01-4
+485727,sysmon,2026-11-12T02:32:52Z,1,impact,T1486,Files encrypted on DC01-4
+485738,network,2026-11-12T02:33:19Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+485747,sysmon,2026-11-12T02:33:56Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485753,sysmon,2026-11-12T02:34:36Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485754,network,2026-11-12T02:34:36Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485755,network,2026-11-12T02:34:36Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485756,firewall,2026-11-12T02:34:36Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485799,sysmon,2026-11-12T02:36:11Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485806,eventlog,2026-11-12T02:36:20Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+485829,sysmon,2026-11-12T02:36:35Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485837,sysmon,2026-11-12T02:38:16Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+485838,network,2026-11-12T02:38:16Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+485839,network,2026-11-12T02:38:16Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+485840,firewall,2026-11-12T02:38:16Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+485851,sysmon,2026-11-12T02:38:32Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+485852,network,2026-11-12T02:38:32Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+485853,network,2026-11-12T02:38:32Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+485854,firewall,2026-11-12T02:38:32Z,0,harmless,,New web tool forms.quillstack.co opened in Chrome on HR-WS-962
+485859,sysmon,2026-11-12T02:39:04Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485861,sysmon,2026-11-12T02:39:05Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485885,network,2026-11-12T02:40:01Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+485887,sysmon,2026-11-12T02:40:17Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485888,network,2026-11-12T02:40:17Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485889,network,2026-11-12T02:40:17Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485890,firewall,2026-11-12T02:40:17Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+485904,sysmon,2026-11-12T02:41:17Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485912,sysmon,2026-11-12T02:41:41Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+485913,network,2026-11-12T02:41:41Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+485914,network,2026-11-12T02:41:41Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+485915,firewall,2026-11-12T02:41:41Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+485935,sysmon,2026-11-12T02:43:18Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485938,network,2026-11-12T02:43:45Z,1,command and control,T1071.001,Beacon from DC01-4 (quiet)
+485971,network,2026-11-12T02:44:08Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+486018,sysmon,2026-11-12T02:46:33Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486027,sysmon,2026-11-12T02:46:39Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486028,network,2026-11-12T02:46:39Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486029,network,2026-11-12T02:46:39Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486030,firewall,2026-11-12T02:46:39Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486052,sysmon,2026-11-12T02:47:52Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486062,sysmon,2026-11-12T02:49:21Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486074,sysmon,2026-11-12T02:49:42Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486088,sysmon,2026-11-12T02:49:58Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486089,network,2026-11-12T02:49:58Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486090,network,2026-11-12T02:49:58Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486091,firewall,2026-11-12T02:49:58Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486197,sysmon,2026-11-12T02:54:17Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486207,sysmon,2026-11-12T02:54:47Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486208,network,2026-11-12T02:54:47Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486209,network,2026-11-12T02:54:47Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486210,firewall,2026-11-12T02:54:47Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486211,eventlog,2026-11-12T02:55:11Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+486215,sysmon,2026-11-12T02:54:12Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486225,network,2026-11-12T02:56:04Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+486228,network,2026-11-12T02:56:53Z,1,command and control,T1071.001,Beacon from DC01-4 (quiet)
+486235,sysmon,2026-11-12T02:57:02Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486241,sysmon,2026-11-12T02:57:14Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+486242,network,2026-11-12T02:57:14Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+486243,network,2026-11-12T02:57:14Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+486244,firewall,2026-11-12T02:57:14Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+486247,sysmon,2026-11-12T02:57:47Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486248,network,2026-11-12T02:57:47Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486249,network,2026-11-12T02:57:47Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486250,firewall,2026-11-12T02:57:47Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486264,network,2026-11-12T02:58:20Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+486284,sysmon,2026-11-12T02:58:46Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486298,sysmon,2026-11-12T02:59:04Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486309,sysmon,2026-11-12T03:00:32Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486371,sysmon,2026-11-12T03:02:57Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486372,network,2026-11-12T03:02:57Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486373,network,2026-11-12T03:02:57Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486374,firewall,2026-11-12T03:02:57Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486391,network,2026-11-12T03:05:13Z,1,command and control,T1071.001,Beacon from DC01-4 (quiet)
+486392,firewall,2026-11-12T03:05:13Z,1,command and control,T1071.001,Beacon from DC01-4 (quiet)
+486417,eventlog,2026-11-12T03:06:34Z,0,harmless,,Ordinary task record borrowed from the baseline week
+486428,sysmon,2026-11-12T03:07:39Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486466,sysmon,2026-11-12T03:08:31Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486467,network,2026-11-12T03:08:31Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486468,network,2026-11-12T03:08:31Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486469,firewall,2026-11-12T03:08:31Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486476,eventlog,2026-11-12T03:08:34Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+486479,sysmon,2026-11-12T03:08:40Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486483,network,2026-11-12T03:09:20Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+486490,sysmon,2026-11-12T03:09:48Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+486491,network,2026-11-12T03:09:48Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+486492,network,2026-11-12T03:09:48Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+486493,firewall,2026-11-12T03:09:48Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+486504,sysmon,2026-11-12T03:11:15Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486550,sysmon,2026-11-12T03:12:39Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486559,sysmon,2026-11-12T03:13:17Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486560,network,2026-11-12T03:13:17Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486561,network,2026-11-12T03:13:17Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486562,firewall,2026-11-12T03:13:17Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486564,network,2026-11-12T03:13:32Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+486593,sysmon,2026-11-12T03:15:34Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486609,sysmon,2026-11-12T03:15:37Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486610,network,2026-11-12T03:15:37Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486611,network,2026-11-12T03:15:37Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486612,firewall,2026-11-12T03:15:37Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486670,eventlog,2026-11-12T03:18:13Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+486697,sysmon,2026-11-12T03:19:35Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486702,network,2026-11-12T03:20:30Z,1,command and control,T1071.001,Beacon from DC01-4 (quiet)
+486707,sysmon,2026-11-12T03:21:31Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486708,network,2026-11-12T03:21:31Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486709,network,2026-11-12T03:21:31Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486710,firewall,2026-11-12T03:21:31Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486747,network,2026-11-12T03:20:00Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+486752,sysmon,2026-11-12T03:23:00Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486753,network,2026-11-12T03:23:00Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486754,network,2026-11-12T03:23:00Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486755,firewall,2026-11-12T03:23:00Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486768,sysmon,2026-11-12T03:23:22Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486770,sysmon,2026-11-12T03:23:39Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486783,eventlog,2026-11-12T03:23:52Z,0,harmless,,Ordinary task record borrowed from the baseline week
+486808,sysmon,2026-11-12T03:24:06Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+486809,network,2026-11-12T03:24:06Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+486810,network,2026-11-12T03:24:06Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+486811,firewall,2026-11-12T03:24:06Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+486842,network,2026-11-12T03:28:45Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+486847,sysmon,2026-11-12T03:28:49Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486848,network,2026-11-12T03:28:49Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486849,network,2026-11-12T03:28:49Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486850,firewall,2026-11-12T03:28:49Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+486859,sysmon,2026-11-12T03:30:03Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486860,network,2026-11-12T03:30:03Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486861,network,2026-11-12T03:30:03Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486862,firewall,2026-11-12T03:30:03Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+486873,sysmon,2026-11-12T03:29:54Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486916,sysmon,2026-11-12T03:31:58Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+486917,network,2026-11-12T03:31:58Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+486918,network,2026-11-12T03:31:58Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+486919,firewall,2026-11-12T03:31:58Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+486976,eventlog,2026-11-12T03:32:57Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+486977,network,2026-11-12T03:34:02Z,1,command and control,T1071.001,Beacon from DC01-4 (quiet)
+486978,eventlog,2026-11-12T03:34:07Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+486991,sysmon,2026-11-12T03:34:12Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486993,sysmon,2026-11-12T03:34:33Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487007,network,2026-11-12T03:35:30Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+487077,sysmon,2026-11-12T03:36:25Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+487078,network,2026-11-12T03:36:25Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+487079,network,2026-11-12T03:36:25Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+487080,firewall,2026-11-12T03:36:25Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+487082,sysmon,2026-11-12T03:40:10Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487100,sysmon,2026-11-12T03:41:02Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+487101,network,2026-11-12T03:41:02Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+487102,network,2026-11-12T03:41:02Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+487103,firewall,2026-11-12T03:41:02Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+487105,sysmon,2026-11-12T03:41:11Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+487122,sysmon,2026-11-12T03:41:14Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487131,sysmon,2026-11-12T03:41:39Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487133,sysmon,2026-11-12T03:41:50Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+487134,network,2026-11-12T03:41:50Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+487135,network,2026-11-12T03:41:50Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+487136,firewall,2026-11-12T03:41:50Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+487146,sysmon,2026-11-12T03:40:41Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487175,sysmon,2026-11-12T03:42:58Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487188,network,2026-11-12T03:45:45Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+487222,sysmon,2026-11-12T03:46:05Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487225,network,2026-11-12T03:47:16Z,1,command and control,T1071.001,Beacon from DC01-4 (quiet)
+487230,sysmon,2026-11-12T03:47:19Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+487231,network,2026-11-12T03:47:19Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+487232,network,2026-11-12T03:47:19Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+487233,firewall,2026-11-12T03:47:19Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+487282,sysmon,2026-11-12T03:49:52Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+487283,network,2026-11-12T03:49:52Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+487284,network,2026-11-12T03:49:52Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+487285,firewall,2026-11-12T03:49:52Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+487345,network,2026-11-12T03:52:18Z,1,command and control,T1071.001,Beacon from SRV-PRINT01 (quiet)
+487350,sysmon,2026-11-12T03:53:51Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+487353,sysmon,2026-11-12T03:53:54Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+487366,eventlog,2026-11-12T03:54:00Z,0,harmless,,Ordinary task record borrowed from the baseline week
+487368,sysmon,2026-11-12T03:54:32Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+487373,sysmon,2026-11-12T03:55:11Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+487374,network,2026-11-12T03:55:11Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+487375,network,2026-11-12T03:55:11Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+487376,firewall,2026-11-12T03:55:11Z,0,harmless,,Clipnest on SALES-LT-320 talks to its vendor
+487378,sysmon,2026-11-12T03:55:59Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487390,sysmon,2026-11-12T03:56:49Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+487391,network,2026-11-12T03:56:49Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+487392,network,2026-11-12T03:56:49Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+487393,firewall,2026-11-12T03:56:49Z,0,harmless,,Notecove on EXEC-PC-339 talks to its vendor
+487407,sysmon,2026-11-12T03:57:08Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487451,sysmon,2026-11-12T03:57:16Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+487452,network,2026-11-12T03:57:16Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+487453,network,2026-11-12T03:57:16Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+487454,firewall,2026-11-12T03:57:16Z,0,harmless,,Tidewrite on LEGAL-WS-143 talks to its vendor
+487459,network,2026-11-12T03:59:41Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)
+487460,firewall,2026-11-12T03:59:41Z,1,command and control,T1071.001,Beacon from MKT-PC-99 (quiet)

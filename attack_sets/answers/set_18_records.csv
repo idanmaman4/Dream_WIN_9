@@ -1,0 +1,181 @@
+﻿_id,file,timestamp,attacker,stage,technique,what
+484770,sysmon,2026-11-12T00:24:52Z,1,initial access,T1566.001,Malicious attachment opened by CORP\ngarcia
+484771,sysmon,2026-11-12T00:25:24Z,1,initial access,T1566.001,Malicious attachment opened by CORP\ngarcia
+484925,sysmon,2026-11-12T00:25:49Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+484926,sysmon,2026-11-12T00:25:53Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+484927,network,2026-11-12T00:25:53Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+484928,firewall,2026-11-12T00:25:53Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+484929,sysmon,2026-11-12T00:25:56Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+484930,sysmon,2026-11-12T00:25:58Z,1,execution,T1059.001,Word starts a hidden PowerShell downloader
+485037,network,2026-11-12T00:26:26Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+485503,sysmon,2026-11-12T00:31:59Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on SUP-LT-510
+485802,sysmon,2026-11-12T00:32:18Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on SUP-LT-510
+485803,eventlog,2026-11-12T00:32:19Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on SUP-LT-510
+485804,sysmon,2026-11-12T00:33:25Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on SUP-LT-510
+485805,eventlog,2026-11-12T00:33:26Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on SUP-LT-510
+485806,sysmon,2026-11-12T00:33:49Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on SUP-LT-510
+485939,sysmon,2026-11-12T00:34:09Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+485940,network,2026-11-12T00:34:09Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+485941,firewall,2026-11-12T00:34:09Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+486473,eventlog,2026-11-12T00:41:22Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+486474,eventlog,2026-11-12T00:41:46Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+486686,eventlog,2026-11-12T00:42:53Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+486687,eventlog,2026-11-12T00:43:28Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+486688,eventlog,2026-11-12T00:43:46Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+486840,eventlog,2026-11-12T00:44:30Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+486841,eventlog,2026-11-12T00:44:54Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+486842,eventlog,2026-11-12T00:45:22Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+486976,sysmon,2026-11-12T00:45:07Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+486977,network,2026-11-12T00:45:07Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+486978,firewall,2026-11-12T00:45:07Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+487161,eventlog,2026-11-12T00:46:13Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+487162,eventlog,2026-11-12T00:46:48Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+487163,eventlog,2026-11-12T00:47:51Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+487416,eventlog,2026-11-12T00:48:06Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+487417,eventlog,2026-11-12T00:48:37Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+487418,eventlog,2026-11-12T00:49:29Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+487616,eventlog,2026-11-12T00:50:08Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+487617,eventlog,2026-11-12T00:50:30Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+487618,eventlog,2026-11-12T00:50:43Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+487619,eventlog,2026-11-12T00:51:02Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+487620,eventlog,2026-11-12T00:51:02Z,1,credential access,T1110.003,Password spraying from SUP-LT-510
+487698,network,2026-11-12T00:51:24Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+488436,sysmon,2026-11-12T00:58:44Z,1,persistence,T1053.005,Scheduled task \ServiceDesk\RollingCacheAgent on SUP-LT-510
+488437,eventlog,2026-11-12T00:58:47Z,1,persistence,T1053.005,Scheduled task \ServiceDesk\RollingCacheAgent on SUP-LT-510
+488494,sysmon,2026-11-12T00:59:27Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+488495,network,2026-11-12T00:59:27Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+489538,sysmon,2026-11-12T01:10:49Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+489539,network,2026-11-12T01:10:49Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+489540,firewall,2026-11-12T01:10:49Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+489677,sysmon,2026-11-12T01:11:14Z,1,lateral movement,T1021.006,SUP-LT-510 to SRV-MGMT01 as CORP\svc_mgmtadmin (winrm)
+489678,network,2026-11-12T01:11:14Z,1,lateral movement,T1021.006,SUP-LT-510 to SRV-MGMT01 as CORP\svc_mgmtadmin (winrm)
+489679,eventlog,2026-11-12T01:11:15Z,1,lateral movement,T1021.006,SUP-LT-510 to SRV-MGMT01 as CORP\svc_mgmtadmin (winrm)
+489680,eventlog,2026-11-12T01:11:17Z,1,lateral movement,T1021.006,SUP-LT-510 to SRV-MGMT01 as CORP\svc_mgmtadmin (winrm)
+489681,sysmon,2026-11-12T01:11:18Z,1,lateral movement,T1021.006,SUP-LT-510 to SRV-MGMT01 as CORP\svc_mgmtadmin (winrm)
+489682,network,2026-11-12T01:11:25Z,1,lateral movement,T1021.006,SUP-LT-510 to SRV-MGMT01 as CORP\svc_mgmtadmin (winrm)
+489683,sysmon,2026-11-12T01:11:25Z,1,lateral movement,T1021.006,SUP-LT-510 to SRV-MGMT01 as CORP\svc_mgmtadmin (winrm)
+489684,sysmon,2026-11-12T01:11:30Z,1,lateral movement,T1021.006,SUP-LT-510 to SRV-MGMT01 as CORP\svc_mgmtadmin (winrm)
+489897,network,2026-11-12T01:12:13Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+490841,sysmon,2026-11-12T01:20:33Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+490842,network,2026-11-12T01:20:33Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+490843,firewall,2026-11-12T01:20:33Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+490848,sysmon,2026-11-12T01:21:57Z,1,credential access,T1003.001,Passwords taken from SRV-MGMT01: CORP\Administrator
+490948,sysmon,2026-11-12T01:22:05Z,1,credential access,T1003.001,Passwords taken from SRV-MGMT01: CORP\Administrator
+490949,sysmon,2026-11-12T01:22:05Z,1,credential access,T1003.001,Passwords taken from SRV-MGMT01: CORP\Administrator
+490950,sysmon,2026-11-12T01:22:06Z,1,credential access,T1003.001,Passwords taken from SRV-MGMT01: CORP\Administrator
+491045,network,2026-11-12T01:22:14Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+491312,network,2026-11-12T01:27:24Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+491313,firewall,2026-11-12T01:27:24Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+491704,sysmon,2026-11-12T01:30:30Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+491705,network,2026-11-12T01:30:30Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+492610,network,2026-11-12T01:39:22Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+492611,firewall,2026-11-12T01:39:22Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+492711,sysmon,2026-11-12T01:39:42Z,1,lateral movement,T1021.002/T1569.002,SRV-MGMT01 to SRV-FILE01 as CORP\Administrator (service)
+492712,network,2026-11-12T01:39:42Z,1,lateral movement,T1021.002/T1569.002,SRV-MGMT01 to SRV-FILE01 as CORP\Administrator (service)
+492713,eventlog,2026-11-12T01:39:42Z,1,lateral movement,T1021.002/T1569.002,SRV-MGMT01 to SRV-FILE01 as CORP\Administrator (service)
+492714,eventlog,2026-11-12T01:39:42Z,1,lateral movement,T1021.002/T1569.002,SRV-MGMT01 to SRV-FILE01 as CORP\Administrator (service)
+492715,sysmon,2026-11-12T01:39:43Z,1,lateral movement,T1021.002/T1569.002,SRV-MGMT01 to SRV-FILE01 as CORP\Administrator (service)
+492716,network,2026-11-12T01:39:50Z,1,lateral movement,T1021.002/T1569.002,SRV-MGMT01 to SRV-FILE01 as CORP\Administrator (service)
+492717,eventlog,2026-11-12T01:39:50Z,1,lateral movement,T1021.002/T1569.002,SRV-MGMT01 to SRV-FILE01 as CORP\Administrator (service)
+492718,sysmon,2026-11-12T01:39:50Z,1,lateral movement,T1021.002/T1569.002,SRV-MGMT01 to SRV-FILE01 as CORP\Administrator (service)
+492810,sysmon,2026-11-12T01:40:11Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+492811,network,2026-11-12T01:40:11Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+492812,firewall,2026-11-12T01:40:11Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+493077,sysmon,2026-11-12T01:42:35Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+493078,network,2026-11-12T01:42:35Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+493451,network,2026-11-12T01:47:41Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+493629,network,2026-11-12T01:47:32Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+493630,firewall,2026-11-12T01:47:32Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+493735,sysmon,2026-11-12T01:49:41Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+493736,network,2026-11-12T01:49:41Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+493934,sysmon,2026-11-12T01:51:53Z,1,exfiltration,T1560/T1041,Files packed on SRV-FILE01 and sent out
+494245,network,2026-11-12T01:54:44Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+494264,sysmon,2026-11-12T01:55:04Z,1,exfiltration,T1560/T1041,Files packed on SRV-FILE01 and sent out
+494308,sysmon,2026-11-12T01:55:57Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+494309,network,2026-11-12T01:55:57Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+494310,firewall,2026-11-12T01:55:57Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+494518,network,2026-11-12T01:56:25Z,1,exfiltration,T1560/T1041,Files packed on SRV-FILE01 and sent out
+494519,firewall,2026-11-12T01:56:25Z,1,exfiltration,T1560/T1041,Files packed on SRV-FILE01 and sent out
+494520,network,2026-11-12T01:57:30Z,1,exfiltration,T1560/T1041,Files packed on SRV-FILE01 and sent out
+494521,firewall,2026-11-12T01:57:30Z,1,exfiltration,T1560/T1041,Files packed on SRV-FILE01 and sent out
+494522,network,2026-11-12T01:57:56Z,1,exfiltration,T1560/T1041,Files packed on SRV-FILE01 and sent out
+494523,firewall,2026-11-12T01:57:56Z,1,exfiltration,T1560/T1041,Files packed on SRV-FILE01 and sent out
+494689,network,2026-11-12T01:59:25Z,1,exfiltration,T1560/T1041,Files packed on SRV-FILE01 and sent out
+494690,firewall,2026-11-12T01:59:25Z,1,exfiltration,T1560/T1041,Files packed on SRV-FILE01 and sent out
+494905,network,2026-11-12T02:00:53Z,1,exfiltration,T1560/T1041,Files packed on SRV-FILE01 and sent out
+494906,firewall,2026-11-12T02:00:53Z,1,exfiltration,T1560/T1041,Files packed on SRV-FILE01 and sent out
+494907,network,2026-11-12T02:01:23Z,1,exfiltration,T1560/T1041,Files packed on SRV-FILE01 and sent out
+494908,firewall,2026-11-12T02:01:23Z,1,exfiltration,T1560/T1041,Files packed on SRV-FILE01 and sent out
+495017,sysmon,2026-11-12T02:02:32Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+495018,network,2026-11-12T02:02:32Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+495355,sysmon,2026-11-12T02:05:29Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+495356,network,2026-11-12T02:05:29Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+495522,network,2026-11-12T02:06:43Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+495523,firewall,2026-11-12T02:06:43Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+496065,sysmon,2026-11-12T02:12:18Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+496066,network,2026-11-12T02:12:18Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+496426,network,2026-11-12T02:14:57Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+496593,sysmon,2026-11-12T02:16:57Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+496594,network,2026-11-12T02:16:57Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+496595,firewall,2026-11-12T02:16:57Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+496657,sysmon,2026-11-12T02:18:55Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+496658,network,2026-11-12T02:18:55Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+496659,firewall,2026-11-12T02:18:55Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+497576,network,2026-11-12T02:26:20Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+497577,firewall,2026-11-12T02:26:20Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+497585,sysmon,2026-11-12T02:27:13Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+497586,network,2026-11-12T02:27:13Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+497587,firewall,2026-11-12T02:27:13Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+497648,sysmon,2026-11-12T02:27:51Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+497649,network,2026-11-12T02:27:51Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+498334,sysmon,2026-11-12T02:35:17Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+498335,network,2026-11-12T02:35:17Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+498489,network,2026-11-12T02:35:20Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+498547,sysmon,2026-11-12T02:37:51Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+498548,network,2026-11-12T02:37:51Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+498549,firewall,2026-11-12T02:37:51Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+499383,sysmon,2026-11-12T02:44:20Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+499384,network,2026-11-12T02:44:20Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+499624,sysmon,2026-11-12T02:46:03Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+499625,network,2026-11-12T02:46:03Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+499642,network,2026-11-12T02:46:34Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+500494,sysmon,2026-11-12T02:55:51Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+500495,network,2026-11-12T02:55:51Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+500496,firewall,2026-11-12T02:55:51Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+500880,sysmon,2026-11-12T02:58:55Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+500881,network,2026-11-12T02:58:55Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+500883,network,2026-11-12T02:59:15Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+500884,firewall,2026-11-12T02:59:15Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+501463,sysmon,2026-11-12T03:05:13Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+501464,network,2026-11-12T03:05:13Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+501465,firewall,2026-11-12T03:05:13Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+501671,sysmon,2026-11-12T03:07:29Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+501672,network,2026-11-12T03:07:29Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+501730,sysmon,2026-11-12T03:08:52Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+501731,network,2026-11-12T03:08:52Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+502507,network,2026-11-12T03:14:50Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+502918,sysmon,2026-11-12T03:18:40Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+502919,network,2026-11-12T03:18:40Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+503210,sysmon,2026-11-12T03:21:50Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+503211,network,2026-11-12T03:21:50Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+503561,network,2026-11-12T03:24:36Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+503562,firewall,2026-11-12T03:24:36Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+504117,sysmon,2026-11-12T03:29:42Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+504118,network,2026-11-12T03:29:42Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+504311,network,2026-11-12T03:32:39Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+504312,firewall,2026-11-12T03:32:39Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+504603,sysmon,2026-11-12T03:36:03Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+504604,network,2026-11-12T03:36:03Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+505279,sysmon,2026-11-12T03:42:33Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+505280,network,2026-11-12T03:42:33Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+505540,network,2026-11-12T03:45:47Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+505541,firewall,2026-11-12T03:45:47Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+505671,sysmon,2026-11-12T03:46:34Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+505672,network,2026-11-12T03:46:34Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+505673,firewall,2026-11-12T03:46:34Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+506245,sysmon,2026-11-12T03:52:57Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+506246,network,2026-11-12T03:52:57Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (ip)
+506720,sysmon,2026-11-12T03:56:03Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+506721,network,2026-11-12T03:56:03Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (ip)
+506808,network,2026-11-12T03:58:48Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)
+506809,firewall,2026-11-12T03:58:48Z,1,command and control,T1071.001,Beacon from SUP-LT-510 (ip)

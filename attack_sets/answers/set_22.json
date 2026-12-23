@@ -1,0 +1,447 @@
+{
+ "set": "set_22",
+ "attacked": false,
+ "title": "No attacker: busy working hours with new software and IT work",
+ "level": "clean",
+ "outcome": "none",
+ "summary": "No attacker: working hours with a software rollout, new apps, an admin tour and mistyped passwords.",
+ "attack_start": null,
+ "attack_records": 0,
+ "harmless_injected": 949,
+ "tick_seconds": 120,
+ "live_day_until": "2026-11-12T04:00:00Z",
+ "footholds": [],
+ "c2": [],
+ "persistence": [],
+ "credentials": [],
+ "backdoor_accounts": [],
+ "encrypted_hosts": [],
+ "harmless_changes": [
+  {
+   "host": "WKS01",
+   "hostname": "SALES-LT-479",
+   "artifact_id": "art-6039",
+   "type": "service",
+   "name": "LakesideAgent",
+   "command": "C:\\Program Files\\Lakeside Support\\LsAgent.exe",
+   "time": "2026-11-12T00:38:04Z"
+  },
+  {
+   "host": "WKS06",
+   "hostname": "IT-LT-537",
+   "artifact_id": "art-5611",
+   "type": "service",
+   "name": "LakesideAgent",
+   "command": "C:\\Program Files\\Lakeside Support\\LsAgent.exe",
+   "time": "2026-11-12T00:41:45Z"
+  },
+  {
+   "host": "WKS09",
+   "hostname": "QA-WS-915",
+   "artifact_id": "art-4793",
+   "type": "service",
+   "name": "LakesideAgent",
+   "command": "C:\\Program Files\\Lakeside Support\\LsAgent.exe",
+   "time": "2026-11-12T00:46:25Z"
+  },
+  {
+   "host": "WKS14",
+   "hostname": "EXEC-PC-219",
+   "artifact_id": "art-5556",
+   "type": "service",
+   "name": "LakesideAgent",
+   "command": "C:\\Program Files\\Lakeside Support\\LsAgent.exe",
+   "time": "2026-11-12T00:47:52Z"
+  },
+  {
+   "host": "WKS18",
+   "hostname": "MKT-PC-634",
+   "artifact_id": "art-7699",
+   "type": "service",
+   "name": "LakesideAgent",
+   "command": "C:\\Program Files\\Lakeside Support\\LsAgent.exe",
+   "time": "2026-11-12T00:52:29Z"
+  },
+  {
+   "host": "WKS22",
+   "hostname": "ENG-PC-660",
+   "artifact_id": "art-7662",
+   "type": "service",
+   "name": "LakesideAgent",
+   "command": "C:\\Program Files\\Lakeside Support\\LsAgent.exe",
+   "time": "2026-11-12T00:56:11Z"
+  },
+  {
+   "host": "WKS10",
+   "hostname": "FIN-LT-197",
+   "artifact_id": "art-7765",
+   "type": "scheduled_task",
+   "name": "\\Microsoft\\ScheduledLicensingDataOps",
+   "command": "C:\\Program Files\\Dell\\UpdateService\\Service\\DellUpdate.exe",
+   "time": "2026-11-12T02:31:08Z"
+  },
+  {
+   "host": "WKS15",
+   "hostname": "QA-WS-349",
+   "artifact_id": "art-7314",
+   "type": "scheduled_task",
+   "name": "\\IT\\AcmeHygieneAgent",
+   "command": "C:\\Program Files (x86)\\Mozilla Maintenance Service\\maintenanceservice.exe",
+   "time": "2026-11-12T03:25:13Z"
+  },
+  {
+   "host": "WKS16",
+   "hostname": "FIN-LT-602",
+   "artifact_id": "art-7916",
+   "type": "scheduled_task",
+   "name": "\\IT\\NightlyDiscoveryITSM",
+   "command": "C:\\Program Files (x86)\\Mozilla Maintenance Service\\maintenanceservice.exe",
+   "time": "2026-11-12T00:07:11Z"
+  },
+  {
+   "host": "WKS19",
+   "hostname": "OPS-WS-55",
+   "artifact_id": "art-6372",
+   "type": "scheduled_task",
+   "name": "\\Helpdesk\\LucerneCacheSvc",
+   "command": "C:\\Program Files\\Adobe\\ARM\\1.0\\AdobeARMHelper.exe",
+   "time": "2026-11-12T03:40:46Z"
+  },
+  {
+   "host": "WKS14",
+   "hostname": "EXEC-PC-219",
+   "artifact_id": "art-7213",
+   "type": "scheduled_task",
+   "name": "\\Contoso\\CohoHygieneDiagnostics",
+   "command": "C:\\Program Files (x86)\\Dropbox\\Update\\DropboxUpdate.exe",
+   "time": "2026-11-12T02:58:10Z"
+  },
+  {
+   "host": "WKS13",
+   "hostname": "IT-LT-736",
+   "artifact_id": "art-7815",
+   "type": "scheduled_task",
+   "name": "\\IT\\Nightly-Collector-WorkplaceTech",
+   "command": "C:\\Program Files\\Google\\Update\\GoogleUpdate.exe",
+   "time": "2026-11-12T01:56:19Z"
+  },
+  {
+   "host": "WKS16",
+   "hostname": "FIN-LT-602",
+   "artifact_id": "art-6163",
+   "type": "scheduled_task",
+   "name": "\\Blue Yonder\\ITSM-Periodic-Health",
+   "command": "C:\\Program Files\\Citrix\\ICA Client\\concentr.exe",
+   "time": "2026-11-12T01:03:16Z"
+  },
+  {
+   "host": "WKS10",
+   "hostname": "FIN-LT-197",
+   "artifact_id": "art-7316",
+   "type": "run_key",
+   "name": "Tidewrite",
+   "command": "C:\\Users\\ngarcia2\\AppData\\Local\\Programs\\Tidewrite\\Tidewrite.exe",
+   "time": "2026-11-12T00:28:20Z"
+  },
+  {
+   "host": "WKS24",
+   "hostname": "HR-WS-207",
+   "artifact_id": "art-7425",
+   "type": "run_key",
+   "name": "Clipnest",
+   "command": "C:\\Users\\tchen2\\AppData\\Local\\Programs\\Clipnest\\Clipnest.exe",
+   "time": "2026-11-12T01:14:50Z"
+  },
+  {
+   "host": "WKS17",
+   "hostname": "MKT-PC-787",
+   "artifact_id": "art-6810",
+   "type": "run_key",
+   "name": "Notecove",
+   "command": "C:\\Users\\mkumar\\AppData\\Local\\Programs\\Notecove\\Notecove.exe",
+   "time": "2026-11-12T02:00:49Z"
+  }
+ ],
+ "stages": [
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary lsass record borrowed from the baseline week",
+   "first": "2026-11-12T00:06:20Z",
+   "last": "2026-11-12T03:44:43Z",
+   "records": 30
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary task record borrowed from the baseline week",
+   "first": "2026-11-12T00:07:11Z",
+   "last": "2026-11-12T03:40:46Z",
+   "records": 7
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary process record borrowed from the baseline week",
+   "first": "2026-11-12T00:07:38Z",
+   "last": "2026-11-12T03:54:20Z",
+   "records": 75
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Mistyped passwords on EXEC-PC-593",
+   "first": "2026-11-12T00:22:58Z",
+   "last": "2026-11-12T00:25:01Z",
+   "records": 3
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "CORP\\ngarcia2 installs Tidewrite",
+   "first": "2026-11-12T00:27:03Z",
+   "last": "2026-11-12T00:28:25Z",
+   "records": 10
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Tidewrite on FIN-LT-197 talks to its vendor",
+   "first": "2026-11-12T00:28:45Z",
+   "last": "2026-11-12T03:55:06Z",
+   "records": 156
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777",
+   "first": "2026-11-12T00:35:39Z",
+   "last": "2026-11-12T03:22:37Z",
+   "records": 88
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator installs a support agent on SALES-LT-479",
+   "first": "2026-11-12T00:37:37Z",
+   "last": "2026-11-12T00:38:04Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Support agent on SALES-LT-479 talks to its vendor",
+   "first": "2026-11-12T00:38:35Z",
+   "last": "2026-11-12T03:36:04Z",
+   "records": 32
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator installs a support agent on IT-LT-537",
+   "first": "2026-11-12T00:41:09Z",
+   "last": "2026-11-12T00:41:45Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Support agent on IT-LT-537 talks to its vendor",
+   "first": "2026-11-12T00:41:59Z",
+   "last": "2026-11-12T03:53:17Z",
+   "records": 40
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool polls.voxbench.co opened in Chrome on SUP-LT-315",
+   "first": "2026-11-12T00:44:02Z",
+   "last": "2026-11-12T02:54:27Z",
+   "records": 88
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator installs a support agent on QA-WS-915",
+   "first": "2026-11-12T00:46:03Z",
+   "last": "2026-11-12T00:46:25Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Support agent on QA-WS-915 talks to its vendor",
+   "first": "2026-11-12T00:47:09Z",
+   "last": "2026-11-12T03:42:10Z",
+   "records": 32
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator installs a support agent on EXEC-PC-219",
+   "first": "2026-11-12T00:47:45Z",
+   "last": "2026-11-12T00:47:52Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Support agent on EXEC-PC-219 talks to its vendor",
+   "first": "2026-11-12T00:48:10Z",
+   "last": "2026-11-12T03:50:53Z",
+   "records": 32
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator installs a support agent on MKT-PC-634",
+   "first": "2026-11-12T00:52:06Z",
+   "last": "2026-11-12T00:52:29Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Support agent on MKT-PC-634 talks to its vendor",
+   "first": "2026-11-12T00:52:49Z",
+   "last": "2026-11-12T03:58:03Z",
+   "records": 32
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator installs a support agent on ENG-PC-660",
+   "first": "2026-11-12T00:55:56Z",
+   "last": "2026-11-12T00:56:11Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Support agent on ENG-PC-660 talks to its vendor",
+   "first": "2026-11-12T00:56:46Z",
+   "last": "2026-11-12T03:43:52Z",
+   "records": 32
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool polls.voxbench.co opened in Chrome on IT-LT-736",
+   "first": "2026-11-12T00:59:23Z",
+   "last": "2026-11-12T01:50:34Z",
+   "records": 24
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary signin record borrowed from the baseline week",
+   "first": "2026-11-12T01:00:15Z",
+   "last": "2026-11-12T03:25:58Z",
+   "records": 14
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool polls.voxbench.co opened in Chrome on HR-WS-683",
+   "first": "2026-11-12T01:03:16Z",
+   "last": "2026-11-12T01:59:26Z",
+   "records": 24
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-PRINT01",
+   "first": "2026-11-12T01:05:00Z",
+   "last": "2026-11-12T01:07:13Z",
+   "records": 5
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "CORP\\tchen2 installs Clipnest",
+   "first": "2026-11-12T01:14:02Z",
+   "last": "2026-11-12T01:14:53Z",
+   "records": 10
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Clipnest on HR-WS-207 talks to its vendor",
+   "first": "2026-11-12T01:15:13Z",
+   "last": "2026-11-12T03:57:28Z",
+   "records": 92
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-FILE01",
+   "first": "2026-11-12T01:19:08Z",
+   "last": "2026-11-12T01:20:35Z",
+   "records": 5
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-MGMT01",
+   "first": "2026-11-12T01:27:36Z",
+   "last": "2026-11-12T01:28:29Z",
+   "records": 5
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Mistyped passwords on OPS-WS-55",
+   "first": "2026-11-12T01:31:19Z",
+   "last": "2026-11-12T01:32:14Z",
+   "records": 2
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-WEB01",
+   "first": "2026-11-12T01:36:06Z",
+   "last": "2026-11-12T01:38:16Z",
+   "records": 5
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "IT person troubleshooting the network on FIN-LT-602",
+   "first": "2026-11-12T01:45:00Z",
+   "last": "2026-11-12T01:49:31Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "CORP\\mkumar installs Notecove",
+   "first": "2026-11-12T02:00:02Z",
+   "last": "2026-11-12T02:00:53Z",
+   "records": 10
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Notecove on MKT-PC-787 talks to its vendor",
+   "first": "2026-11-12T02:01:13Z",
+   "last": "2026-11-12T03:56:32Z",
+   "records": 44
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Mistyped passwords on DEV-PC-210",
+   "first": "2026-11-12T02:23:56Z",
+   "last": "2026-11-12T02:26:13Z",
+   "records": 4
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "IT person troubleshooting the network on IT-LT-736",
+   "first": "2026-11-12T02:55:00Z",
+   "last": "2026-11-12T02:59:35Z",
+   "records": 6
+  }
+ ]
+}

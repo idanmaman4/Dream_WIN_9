@@ -1,0 +1,41 @@
+{
+ "api": "https://d21itphe5ermvl.cloudfront.net",
+ "base": "20261223T120259Z",
+ "since": "2026-11-12",
+ "results": {
+  "sysmon": {
+   "rows": 5010,
+   "complete": true
+  },
+  "eventlog": {
+   "rows": 6562,
+   "complete": true
+  },
+  "defender": {
+   "rows": 723,
+   "complete": true
+  },
+  "dnsserver": {
+   "rows": 0,
+   "complete": true
+  },
+  "network": {
+   "rows": 11567,
+   "complete": true
+  },
+  "firewall": {
+   "rows": 2606,
+   "complete": true
+  },
+  "weblogs": {
+   "rows": 0,
+   "complete": true
+  },
+  "linux": {
+   "rows": 0,
+   "complete": true
+  }
+ },
+ "errors": {},
+ "note": "live day only; the 7 baseline days are in the base capture (same world)"
+}

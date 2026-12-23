@@ -1,0 +1,379 @@
+{
+ "set": "set_15",
+ "attacked": true,
+ "title": "Stolen Administrator password, no malware on workstations, slow file theft",
+ "level": "very hard",
+ "outcome": "data theft",
+ "summary": "No malware on any workstation: stolen accounts, remote desktop, and files leaving in small pieces.",
+ "attack_start": "2026-11-12T00:26:06Z",
+ "attack_records": 73,
+ "harmless_injected": 596,
+ "tick_seconds": 120,
+ "live_day_until": "2026-11-12T04:00:00Z",
+ "footholds": [
+  {
+   "host": "SRV-MGMT",
+   "hostname": "SRV-MGMT01",
+   "user": "CORP\\Administrator",
+   "process": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "pid": 17191,
+   "time": "2026-11-12T00:27:29Z"
+  },
+  {
+   "host": "SRV-FILE",
+   "hostname": "SRV-FILE01",
+   "user": "CORP\\Administrator",
+   "process": "C:\\Windows\\System32\\regsvr32.exe",
+   "pid": 24656,
+   "time": "2026-11-12T01:09:52Z"
+  }
+ ],
+ "c2": [
+  {
+   "value": "192.0.2.183",
+   "kind": "ip",
+   "from_host": "SRV-MGMT",
+   "style": "quiet",
+   "since": "2026-11-12T00:29:40Z"
+  }
+ ],
+ "persistence": [
+  {
+   "host": "SRV-MGMT",
+   "hostname": "SRV-MGMT01",
+   "artifact_id": "art-6632",
+   "type": "service",
+   "name": "gupdate",
+   "command": "C:\\ProgramData\\Google\\Update\\GoogleUpdate.exe",
+   "time": "2026-11-12T00:51:25Z"
+  }
+ ],
+ "credentials": [
+  {
+   "account": "CORP\\Administrator",
+   "tier": "domain_admin",
+   "dumped_on": "WKS09",
+   "time": "2026-11-12T00:27:29Z"
+  }
+ ],
+ "backdoor_accounts": [],
+ "encrypted_hosts": [],
+ "harmless_changes": [
+  {
+   "host": "WKS24",
+   "hostname": "EXEC-PC-393",
+   "artifact_id": "art-7742",
+   "type": "scheduled_task",
+   "name": "\\IT\\MargieSyncUpdate",
+   "command": "C:\\Program Files\\Zoom\\bin\\ZoomUpdate.exe",
+   "time": "2026-11-12T01:15:48Z"
+  },
+  {
+   "host": "WKS15",
+   "hostname": "HR-WS-508",
+   "artifact_id": "art-7570",
+   "type": "scheduled_task",
+   "name": "\\IT\\AdventureHygieneHelper",
+   "command": "C:\\Program Files\\Citrix\\ICA Client\\concentr.exe",
+   "time": "2026-11-12T00:56:36Z"
+  },
+  {
+   "host": "WKS08",
+   "hostname": "DEV-PC-119",
+   "artifact_id": "art-5417",
+   "type": "scheduled_task",
+   "name": "\\IT\\Woodgrove-Compliance-Agent",
+   "command": "C:\\Program Files (x86)\\Cisco\\Secure Client\\vpnagent.exe",
+   "time": "2026-11-12T02:15:39Z"
+  },
+  {
+   "host": "WKS24",
+   "hostname": "EXEC-PC-393",
+   "artifact_id": "art-7116",
+   "type": "scheduled_task",
+   "name": "\\CloudOps\\ITSMScheduledHygiene",
+   "command": "C:\\Program Files (x86)\\NVIDIA Corporation\\Update\\daemonu.exe",
+   "time": "2026-11-12T02:12:15Z"
+  },
+  {
+   "host": "WKS20",
+   "hostname": "SUP-LT-732",
+   "artifact_id": "art-5406",
+   "type": "scheduled_task",
+   "name": "\\IT\\AcmeSyncTask",
+   "command": "C:\\Program Files\\Dropbox\\Update\\DropboxUpdate.exe",
+   "time": "2026-11-12T02:14:02Z"
+  },
+  {
+   "host": "WKS21",
+   "hostname": "OPS-WS-62",
+   "artifact_id": "art-7989",
+   "type": "scheduled_task",
+   "name": "\\Microsoft\\Desktop-Weekly-Compliance",
+   "command": "C:\\Program Files\\Intel\\Driver and Support Assistant\\DSAService.exe",
+   "time": "2026-11-12T02:11:04Z"
+  },
+  {
+   "host": "WKS05",
+   "hostname": "LEGAL-WS-95",
+   "artifact_id": "art-7617",
+   "type": "scheduled_task",
+   "name": "\\Microsoft\\ScheduledCacheCloudOps",
+   "command": "C:\\Program Files (x86)\\Zoom\\bin\\ZoomUpdate.exe",
+   "time": "2026-11-12T01:12:34Z"
+  },
+  {
+   "host": "WKS11",
+   "hostname": "DEV-PC-650",
+   "artifact_id": "art-7065",
+   "type": "run_key",
+   "name": "Notecove",
+   "command": "C:\\Users\\asmith\\AppData\\Local\\Programs\\Notecove\\Notecove.exe",
+   "time": "2026-11-12T00:49:20Z"
+  },
+  {
+   "host": "WKS23",
+   "hostname": "FIN-LT-131",
+   "artifact_id": "art-5031",
+   "type": "run_key",
+   "name": "Tidewrite",
+   "command": "C:\\Users\\bwilson\\AppData\\Local\\Programs\\Tidewrite\\Tidewrite.exe",
+   "time": "2026-11-12T01:35:54Z"
+  },
+  {
+   "host": "WKS00",
+   "hostname": "OPS-WS-710",
+   "artifact_id": "art-7025",
+   "type": "run_key",
+   "name": "PlanPeak",
+   "command": "C:\\Users\\kpatel\\AppData\\Local\\Programs\\PlanPeak\\PlanPeak.exe",
+   "time": "2026-11-12T02:31:16Z"
+  }
+ ],
+ "stages": [
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary lsass record borrowed from the baseline week",
+   "first": "2026-11-12T00:02:38Z",
+   "last": "2026-11-12T03:31:44Z",
+   "records": 30
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary process record borrowed from the baseline week",
+   "first": "2026-11-12T00:05:03Z",
+   "last": "2026-11-12T03:51:40Z",
+   "records": 75
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary signin record borrowed from the baseline week",
+   "first": "2026-11-12T00:07:09Z",
+   "last": "2026-11-12T03:51:49Z",
+   "records": 14
+  },
+  {
+   "stage": "initial access",
+   "technique": "T1078",
+   "what": "Stolen Administrator password used from SUP-LT-447",
+   "first": "2026-11-12T00:26:06Z",
+   "last": "2026-11-12T00:26:06Z",
+   "records": 3
+  },
+  {
+   "stage": "execution",
+   "technique": "T1059.001",
+   "what": "Interactive PowerShell on SRV-MGMT01",
+   "first": "2026-11-12T00:27:29Z",
+   "last": "2026-11-12T00:27:29Z",
+   "records": 1
+  },
+  {
+   "stage": "discovery",
+   "technique": "T1087/T1018/T1482",
+   "what": "Service list read, as the real administrator also does",
+   "first": "2026-11-12T00:29:40Z",
+   "last": "2026-11-12T00:29:40Z",
+   "records": 1
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from SRV-MGMT01 (quiet)",
+   "first": "2026-11-12T00:30:19Z",
+   "last": "2026-11-12T03:48:39Z",
+   "records": 21
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool status.brightpage.io opened in Chrome on SUP-LT-447",
+   "first": "2026-11-12T00:40:29Z",
+   "last": "2026-11-12T02:26:07Z",
+   "records": 40
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-FILE01",
+   "first": "2026-11-12T00:45:00Z",
+   "last": "2026-11-12T00:46:13Z",
+   "records": 5
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "CORP\\asmith installs Notecove",
+   "first": "2026-11-12T00:48:01Z",
+   "last": "2026-11-12T00:49:22Z",
+   "records": 10
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Notecove on DEV-PC-650 talks to its vendor",
+   "first": "2026-11-12T00:49:42Z",
+   "last": "2026-11-12T03:56:57Z",
+   "records": 140
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool status.brightpage.io opened in Chrome on MKT-PC-468",
+   "first": "2026-11-12T00:49:47Z",
+   "last": "2026-11-12T02:58:37Z",
+   "records": 48
+  },
+  {
+   "stage": "persistence",
+   "technique": "T1543.003",
+   "what": "Fake Google update service on SRV-MGMT01",
+   "first": "2026-11-12T00:50:58Z",
+   "last": "2026-11-12T00:51:25Z",
+   "records": 2
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95",
+   "first": "2026-11-12T00:51:41Z",
+   "last": "2026-11-12T02:00:47Z",
+   "records": 32
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool status.brightpage.io opened in Chrome on SUP-LT-732",
+   "first": "2026-11-12T00:54:48Z",
+   "last": "2026-11-12T01:47:26Z",
+   "records": 28
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary task record borrowed from the baseline week",
+   "first": "2026-11-12T00:56:36Z",
+   "last": "2026-11-12T02:15:39Z",
+   "records": 7
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-PRINT01",
+   "first": "2026-11-12T00:57:08Z",
+   "last": "2026-11-12T00:58:26Z",
+   "records": 5
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1021.002/T1569.002",
+   "what": "PsExec from SRV-MGMT01 to SRV-FILE01 as Administrator",
+   "first": "2026-11-12T01:09:26Z",
+   "last": "2026-11-12T01:09:52Z",
+   "records": 6
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from SRV-FILE01 (quiet)",
+   "first": "2026-11-12T01:10:56Z",
+   "last": "2026-11-12T03:46:15Z",
+   "records": 13
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-SQL01",
+   "first": "2026-11-12T01:11:50Z",
+   "last": "2026-11-12T01:13:40Z",
+   "records": 5
+  },
+  {
+   "stage": "exfiltration",
+   "technique": "T1041",
+   "what": "Files leave SRV-FILE01 in pieces no bigger than normal connections",
+   "first": "2026-11-12T01:21:52Z",
+   "last": "2026-11-12T03:39:19Z",
+   "records": 26
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-WEB01",
+   "first": "2026-11-12T01:29:38Z",
+   "last": "2026-11-12T01:31:38Z",
+   "records": 5
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "CORP\\bwilson installs Tidewrite",
+   "first": "2026-11-12T01:35:03Z",
+   "last": "2026-11-12T01:35:56Z",
+   "records": 10
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Tidewrite on FIN-LT-131 talks to its vendor",
+   "first": "2026-11-12T01:36:16Z",
+   "last": "2026-11-12T03:52:43Z",
+   "records": 80
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "IT person troubleshooting the network on IT-LT-488",
+   "first": "2026-11-12T01:50:00Z",
+   "last": "2026-11-12T01:54:15Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "CORP\\kpatel installs PlanPeak",
+   "first": "2026-11-12T02:30:01Z",
+   "last": "2026-11-12T02:31:21Z",
+   "records": 10
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "PlanPeak on OPS-WS-710 talks to its vendor",
+   "first": "2026-11-12T02:31:41Z",
+   "last": "2026-11-12T03:59:24Z",
+   "records": 40
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "IT person troubleshooting the network on IT-LT-854",
+   "first": "2026-11-12T02:50:00Z",
+   "last": "2026-11-12T02:54:49Z",
+   "records": 6
+  }
+ ]
+}

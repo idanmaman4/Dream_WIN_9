@@ -1,0 +1,408 @@
+{
+ "set": "set_14",
+ "attacked": true,
+ "title": "Implant inside Chrome, no commands, PsExec like the daily admin work",
+ "level": "very hard",
+ "outcome": "in progress",
+ "summary": "The implant hides in Chrome and never runs a command; its traffic looks like a newly adopted web tool.",
+ "attack_start": "2026-11-12T00:21:46Z",
+ "attack_records": 102,
+ "harmless_injected": 716,
+ "tick_seconds": 120,
+ "live_day_until": "2026-11-12T04:00:00Z",
+ "footholds": [
+  {
+   "host": "WKS21",
+   "hostname": "OPS-WS-62",
+   "user": "CORP\\mkumar3",
+   "process": "C:\\Windows\\System32\\rundll32.exe",
+   "pid": 16711,
+   "time": "2026-11-12T00:22:32Z"
+  },
+  {
+   "host": "SRV-SQL",
+   "hostname": "SRV-SQL01",
+   "user": "CORP\\Administrator",
+   "process": "C:\\Windows\\System32\\regsvr32.exe",
+   "pid": 29319,
+   "time": "2026-11-12T01:29:32Z"
+  }
+ ],
+ "c2": [
+  {
+   "value": "hubupdate.cloud",
+   "kind": "domain",
+   "from_host": "WKS21",
+   "style": "web",
+   "since": "2026-11-12T00:22:32Z"
+  },
+  {
+   "value": "104.238.137.123",
+   "kind": "ip",
+   "from_host": "WKS21",
+   "style": "web",
+   "since": "2026-11-12T00:22:32Z"
+  },
+  {
+   "value": "192.0.2.219",
+   "kind": "ip",
+   "from_host": "SRV-SQL",
+   "style": "quiet",
+   "since": "2026-11-12T01:29:32Z"
+  }
+ ],
+ "persistence": [
+  {
+   "host": "WKS21",
+   "hostname": "OPS-WS-62",
+   "artifact_id": "art-5856",
+   "type": "scheduled_task",
+   "name": "\\Microsoft\\AlpineInventoryHygiene",
+   "command": "C:\\ProgramData\\Intel\\Driver and Support Assistant\\DSAService.exe",
+   "time": "2026-11-12T00:46:19Z"
+  },
+  {
+   "host": "SRV-SQL",
+   "hostname": "SRV-SQL01",
+   "artifact_id": "art-5198",
+   "type": "scheduled_task",
+   "name": "\\DataOps\\FourthCollectorUpdate",
+   "command": "C:\\ProgramData\\Dell\\UpdateService\\Service\\DellUpdate.exe",
+   "time": "2026-11-12T01:48:50Z"
+  }
+ ],
+ "credentials": [
+  {
+   "account": "CORP\\mkumar3",
+   "tier": "user",
+   "dumped_on": "WKS21",
+   "time": "2026-11-12T01:10:44Z"
+  },
+  {
+   "account": "CORP\\Administrator",
+   "tier": "domain_admin",
+   "dumped_on": "WKS21",
+   "time": "2026-11-12T01:10:44Z"
+  }
+ ],
+ "backdoor_accounts": [],
+ "encrypted_hosts": [],
+ "harmless_changes": [
+  {
+   "host": "WKS13",
+   "hostname": "IT-LT-854",
+   "artifact_id": "art-7561",
+   "type": "scheduled_task",
+   "name": "\\Microsoft\\DesktopPeriodicScheduler",
+   "command": "C:\\Program Files\\Google\\Update\\GoogleUpdate.exe",
+   "time": "2026-11-12T00:45:26Z"
+  },
+  {
+   "host": "WKS24",
+   "hostname": "EXEC-PC-393",
+   "artifact_id": "art-6579",
+   "type": "scheduled_task",
+   "name": "\\Microsoft\\ConsolidatedMaintenanceHelper",
+   "command": "C:\\Program Files (x86)\\NVIDIA Corporation\\Update\\daemonu.exe",
+   "time": "2026-11-12T01:55:43Z"
+  },
+  {
+   "host": "WKS20",
+   "hostname": "SUP-LT-732",
+   "artifact_id": "art-6077",
+   "type": "scheduled_task",
+   "name": "\\Microsoft\\HelpdeskNightlyMonitor",
+   "command": "C:\\Program Files (x86)\\NVIDIA Corporation\\Update\\daemonu.exe",
+   "time": "2026-11-12T02:35:04Z"
+  },
+  {
+   "host": "WKS14",
+   "hostname": "LEGAL-WS-143",
+   "artifact_id": "art-5454",
+   "type": "scheduled_task",
+   "name": "\\Helpdesk\\Acme-Monitor-Agent",
+   "command": "C:\\Program Files\\Dropbox\\Update\\DropboxUpdate.exe",
+   "time": "2026-11-12T03:26:56Z"
+  },
+  {
+   "host": "WKS22",
+   "hostname": "FIN-LT-271",
+   "artifact_id": "art-7156",
+   "type": "scheduled_task",
+   "name": "\\IT\\CloudOpsMaintenanceScheduler",
+   "command": "C:\\Program Files\\Mozilla Maintenance Service\\maintenanceservice.exe",
+   "time": "2026-11-12T02:21:46Z"
+  },
+  {
+   "host": "WKS04",
+   "hostname": "ENG-PC-560",
+   "artifact_id": "art-5557",
+   "type": "scheduled_task",
+   "name": "\\Wingtip\\Periodic-Monitor-Platform",
+   "command": "C:\\Program Files\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate.exe",
+   "time": "2026-11-12T01:44:50Z"
+  },
+  {
+   "host": "WKS20",
+   "hostname": "SUP-LT-732",
+   "artifact_id": "art-5369",
+   "type": "scheduled_task",
+   "name": "\\Microsoft\\Humongous-Diagnostics-Task",
+   "command": "C:\\Program Files (x86)\\Citrix\\ICA Client\\concentr.exe",
+   "time": "2026-11-12T02:18:15Z"
+  },
+  {
+   "host": "WKS04",
+   "hostname": "ENG-PC-560",
+   "artifact_id": "art-6621",
+   "type": "run_key",
+   "name": "Tidewrite",
+   "command": "C:\\Users\\kpatel2\\AppData\\Local\\Programs\\Tidewrite\\Tidewrite.exe",
+   "time": "2026-11-12T00:34:15Z"
+  },
+  {
+   "host": "WKS15",
+   "hostname": "HR-WS-508",
+   "artifact_id": "art-7929",
+   "type": "run_key",
+   "name": "PlanPeak",
+   "command": "C:\\Users\\asmith2\\AppData\\Local\\Programs\\PlanPeak\\PlanPeak.exe",
+   "time": "2026-11-12T01:11:43Z"
+  },
+  {
+   "host": "WKS08",
+   "hostname": "DEV-PC-119",
+   "artifact_id": "art-6287",
+   "type": "run_key",
+   "name": "Clipnest",
+   "command": "C:\\Users\\tchen\\AppData\\Local\\Programs\\Clipnest\\Clipnest.exe",
+   "time": "2026-11-12T02:09:05Z"
+  }
+ ],
+ "stages": [
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary process record borrowed from the baseline week",
+   "first": "2026-11-12T00:02:45Z",
+   "last": "2026-11-12T03:56:18Z",
+   "records": 75
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary signin record borrowed from the baseline week",
+   "first": "2026-11-12T00:08:08Z",
+   "last": "2026-11-12T03:29:31Z",
+   "records": 14
+  },
+  {
+   "stage": "initial access",
+   "technique": "T1566.001",
+   "what": "Attachment opened by CORP\\mkumar3 replaces the usual Office helper file",
+   "first": "2026-11-12T00:21:46Z",
+   "last": "2026-11-12T00:22:25Z",
+   "records": 2
+  },
+  {
+   "stage": "execution",
+   "technique": "T1574/T1218",
+   "what": "Office starts the replaced helper",
+   "first": "2026-11-12T00:22:32Z",
+   "last": "2026-11-12T00:22:32Z",
+   "records": 1
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from OPS-WS-62 (web)",
+   "first": "2026-11-12T00:23:11Z",
+   "last": "2026-11-12T03:44:59Z",
+   "records": 76
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "CORP\\kpatel2 installs Tidewrite",
+   "first": "2026-11-12T00:33:01Z",
+   "last": "2026-11-12T00:34:17Z",
+   "records": 10
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary lsass record borrowed from the baseline week",
+   "first": "2026-11-12T00:34:31Z",
+   "last": "2026-11-12T03:50:50Z",
+   "records": 30
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Tidewrite on ENG-PC-560 talks to its vendor",
+   "first": "2026-11-12T00:34:37Z",
+   "last": "2026-11-12T03:53:57Z",
+   "records": 184
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool board.mapleflow.app opened in Chrome on SUP-LT-447",
+   "first": "2026-11-12T00:41:27Z",
+   "last": "2026-11-12T01:58:09Z",
+   "records": 36
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Ordinary task record borrowed from the baseline week",
+   "first": "2026-11-12T00:45:26Z",
+   "last": "2026-11-12T03:26:56Z",
+   "records": 7
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool board.mapleflow.app opened in Chrome on OPS-WS-62",
+   "first": "2026-11-12T00:45:34Z",
+   "last": "2026-11-12T02:37:46Z",
+   "records": 68
+  },
+  {
+   "stage": "persistence",
+   "technique": "T1053.005",
+   "what": "Scheduled task \\Microsoft\\AlpineInventoryHygiene on OPS-WS-62",
+   "first": "2026-11-12T00:46:13Z",
+   "last": "2026-11-12T00:46:19Z",
+   "records": 2
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool board.mapleflow.app opened in Chrome on QA-WS-330",
+   "first": "2026-11-12T00:48:17Z",
+   "last": "2026-11-12T02:13:12Z",
+   "records": 24
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "New web tool board.mapleflow.app opened in Chrome on FIN-LT-799",
+   "first": "2026-11-12T00:49:33Z",
+   "last": "2026-11-12T02:50:49Z",
+   "records": 92
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-PRINT01",
+   "first": "2026-11-12T01:00:00Z",
+   "last": "2026-11-12T01:01:23Z",
+   "records": 5
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-WEB01",
+   "first": "2026-11-12T01:08:52Z",
+   "last": "2026-11-12T01:10:24Z",
+   "records": 5
+  },
+  {
+   "stage": "credential access",
+   "technique": "T1003.001",
+   "what": "Passwords read from memory on OPS-WS-62: CORP\\mkumar3, CORP\\Administrator",
+   "first": "2026-11-12T01:10:44Z",
+   "last": "2026-11-12T01:10:44Z",
+   "records": 1
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "CORP\\asmith2 installs PlanPeak",
+   "first": "2026-11-12T01:11:02Z",
+   "last": "2026-11-12T01:11:48Z",
+   "records": 10
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "PlanPeak on HR-WS-508 talks to its vendor",
+   "first": "2026-11-12T01:12:08Z",
+   "last": "2026-11-12T03:55:07Z",
+   "records": 60
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-MGMT01",
+   "first": "2026-11-12T01:19:18Z",
+   "last": "2026-11-12T01:21:17Z",
+   "records": 5
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "IT person troubleshooting the network on IT-LT-854",
+   "first": "2026-11-12T01:25:00Z",
+   "last": "2026-11-12T01:29:35Z",
+   "records": 6
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1021.002/T1569.002",
+   "what": "PsExec from OPS-WS-62 to SRV-SQL01 as Administrator",
+   "first": "2026-11-12T01:29:08Z",
+   "last": "2026-11-12T01:29:32Z",
+   "records": 6
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Administrator maintenance on SRV-FILE01",
+   "first": "2026-11-12T01:29:11Z",
+   "last": "2026-11-12T01:30:59Z",
+   "records": 5
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from SRV-SQL01 (quiet)",
+   "first": "2026-11-12T01:29:52Z",
+   "last": "2026-11-12T03:57:50Z",
+   "records": 12
+  },
+  {
+   "stage": "persistence",
+   "technique": "T1053.005",
+   "what": "Scheduled task \\DataOps\\FourthCollectorUpdate on SRV-SQL01",
+   "first": "2026-11-12T01:48:44Z",
+   "last": "2026-11-12T01:48:50Z",
+   "records": 2
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "CORP\\tchen installs Clipnest",
+   "first": "2026-11-12T02:08:01Z",
+   "last": "2026-11-12T02:09:10Z",
+   "records": 10
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "Clipnest on DEV-PC-119 talks to its vendor",
+   "first": "2026-11-12T02:09:30Z",
+   "last": "2026-11-12T03:54:13Z",
+   "records": 64
+  },
+  {
+   "stage": "harmless",
+   "technique": "",
+   "what": "IT person troubleshooting the network on IT-LT-488",
+   "first": "2026-11-12T02:20:00Z",
+   "last": "2026-11-12T02:26:44Z",
+   "records": 6
+  }
+ ]
+}

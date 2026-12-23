@@ -1,0 +1,94 @@
+﻿_id,file,timestamp,attacker,stage,technique,what
+483790,sysmon,2026-11-12T01:26:47Z,1,initial access,T1189,Fake update downloaded in Chrome and run by CORP\jdoe3
+483791,sysmon,2026-11-12T01:27:38Z,1,initial access,T1189,Fake update downloaded in Chrome and run by CORP\jdoe3
+483836,sysmon,2026-11-12T01:27:42Z,1,execution,T1059.007,The script pulls and starts the implant
+483837,network,2026-11-12T01:27:42Z,1,execution,T1059.007,The script pulls and starts the implant
+483838,sysmon,2026-11-12T01:27:43Z,1,execution,T1059.007,The script pulls and starts the implant
+483839,network,2026-11-12T01:27:43Z,1,execution,T1059.007,The script pulls and starts the implant
+483840,firewall,2026-11-12T01:27:43Z,1,execution,T1059.007,The script pulls and starts the implant
+483841,sysmon,2026-11-12T01:27:50Z,1,execution,T1059.007,The script pulls and starts the implant
+483842,sysmon,2026-11-12T01:27:51Z,1,execution,T1059.007,The script pulls and starts the implant
+483871,sysmon,2026-11-12T01:28:13Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+483872,network,2026-11-12T01:28:13Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+483873,network,2026-11-12T01:28:13Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+483874,firewall,2026-11-12T01:28:13Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484021,sysmon,2026-11-12T01:36:52Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484022,network,2026-11-12T01:36:52Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484023,network,2026-11-12T01:36:52Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484024,firewall,2026-11-12T01:36:52Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484080,sysmon,2026-11-12T01:41:12Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on QA-WS-663
+484081,sysmon,2026-11-12T01:41:49Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on QA-WS-663
+484143,sysmon,2026-11-12T01:42:28Z,1,discovery,T1087/T1018/T1482,Reconnaissance commands on QA-WS-663
+484157,sysmon,2026-11-12T01:45:21Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484158,network,2026-11-12T01:45:21Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484159,network,2026-11-12T01:45:21Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484160,firewall,2026-11-12T01:45:21Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484324,sysmon,2026-11-12T01:53:07Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484325,network,2026-11-12T01:53:07Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484326,network,2026-11-12T01:53:07Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484327,firewall,2026-11-12T01:53:07Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484360,sysmon,2026-11-12T01:56:03Z,1,persistence,T1547.001,Run key AdobeARMSvc on QA-WS-663
+484379,sysmon,2026-11-12T01:57:48Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484380,network,2026-11-12T01:57:48Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484381,network,2026-11-12T01:57:48Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484382,firewall,2026-11-12T01:57:48Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484547,sysmon,2026-11-12T02:07:34Z,1,lateral movement,T1021.002,Attempt on SRV-FILE01 that did not work
+484548,network,2026-11-12T02:07:34Z,1,lateral movement,T1021.002,Attempt on SRV-FILE01 that did not work
+484585,sysmon,2026-11-12T02:09:50Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484586,network,2026-11-12T02:09:50Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484587,network,2026-11-12T02:09:50Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484588,firewall,2026-11-12T02:09:50Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484748,sysmon,2026-11-12T02:16:12Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484749,network,2026-11-12T02:16:12Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484750,network,2026-11-12T02:16:12Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484751,firewall,2026-11-12T02:16:12Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484836,sysmon,2026-11-12T02:21:21Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484837,network,2026-11-12T02:21:21Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484838,network,2026-11-12T02:21:21Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484839,firewall,2026-11-12T02:21:21Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+484859,sysmon,2026-11-12T02:23:32Z,1,lateral movement,T1021.002,Attempt on SRV-SQL01 that did not work
+484860,network,2026-11-12T02:23:32Z,1,lateral movement,T1021.002,Attempt on SRV-SQL01 that did not work
+485011,sysmon,2026-11-12T02:30:29Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485012,network,2026-11-12T02:30:29Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485013,network,2026-11-12T02:30:29Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485014,firewall,2026-11-12T02:30:29Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485124,sysmon,2026-11-12T02:37:22Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485125,network,2026-11-12T02:37:22Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485126,network,2026-11-12T02:37:22Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485127,firewall,2026-11-12T02:37:22Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485374,sysmon,2026-11-12T02:48:18Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485375,network,2026-11-12T02:48:18Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485376,network,2026-11-12T02:48:18Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485377,firewall,2026-11-12T02:48:18Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485391,sysmon,2026-11-12T02:53:55Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485392,network,2026-11-12T02:53:55Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485393,network,2026-11-12T02:53:55Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485394,firewall,2026-11-12T02:53:55Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485622,sysmon,2026-11-12T03:03:17Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485623,network,2026-11-12T03:03:17Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485624,network,2026-11-12T03:03:17Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485625,firewall,2026-11-12T03:03:17Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485744,sysmon,2026-11-12T03:09:41Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485745,network,2026-11-12T03:09:41Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485746,network,2026-11-12T03:09:41Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485747,firewall,2026-11-12T03:09:41Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485836,sysmon,2026-11-12T03:15:14Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485837,network,2026-11-12T03:15:14Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485838,network,2026-11-12T03:15:14Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485839,firewall,2026-11-12T03:15:14Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485980,sysmon,2026-11-12T03:23:05Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485981,network,2026-11-12T03:23:05Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485982,network,2026-11-12T03:23:05Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+485983,firewall,2026-11-12T03:23:05Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+486181,sysmon,2026-11-12T03:32:27Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+486182,network,2026-11-12T03:32:27Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+486183,network,2026-11-12T03:32:27Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+486184,firewall,2026-11-12T03:32:27Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+486298,sysmon,2026-11-12T03:39:44Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+486299,network,2026-11-12T03:39:44Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+486300,network,2026-11-12T03:39:44Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+486301,firewall,2026-11-12T03:39:44Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+486508,sysmon,2026-11-12T03:51:36Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+486509,network,2026-11-12T03:51:36Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+486510,network,2026-11-12T03:51:36Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)
+486511,firewall,2026-11-12T03:51:36Z,1,command and control,T1071.001,Beacon from QA-WS-663 (web)

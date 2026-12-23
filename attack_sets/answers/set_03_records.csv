@@ -1,0 +1,385 @@
+﻿_id,file,timestamp,attacker,stage,technique,what
+482720,network,2026-11-12T00:27:05Z,0,harmless,,Administrator installs a support agent on QA-WS-330
+482721,eventlog,2026-11-12T00:27:05Z,0,harmless,,Administrator installs a support agent on QA-WS-330
+482722,eventlog,2026-11-12T00:27:05Z,0,harmless,,Administrator installs a support agent on QA-WS-330
+482723,sysmon,2026-11-12T00:27:05Z,0,harmless,,Administrator installs a support agent on QA-WS-330
+482724,eventlog,2026-11-12T00:27:42Z,0,harmless,,Administrator installs a support agent on QA-WS-330
+482725,sysmon,2026-11-12T00:27:42Z,0,harmless,,Administrator installs a support agent on QA-WS-330
+482785,sysmon,2026-11-12T00:28:30Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+482786,network,2026-11-12T00:28:30Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+482787,network,2026-11-12T00:28:30Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+482788,firewall,2026-11-12T00:28:30Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+482790,network,2026-11-12T00:28:47Z,0,harmless,,Administrator installs a support agent on LEGAL-WS-95
+482791,eventlog,2026-11-12T00:28:47Z,0,harmless,,Administrator installs a support agent on LEGAL-WS-95
+482792,eventlog,2026-11-12T00:28:47Z,0,harmless,,Administrator installs a support agent on LEGAL-WS-95
+482793,sysmon,2026-11-12T00:28:47Z,0,harmless,,Administrator installs a support agent on LEGAL-WS-95
+482794,eventlog,2026-11-12T00:29:09Z,0,harmless,,Administrator installs a support agent on LEGAL-WS-95
+482795,sysmon,2026-11-12T00:29:09Z,0,harmless,,Administrator installs a support agent on LEGAL-WS-95
+482816,sysmon,2026-11-12T00:29:20Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+482817,network,2026-11-12T00:29:20Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+482818,network,2026-11-12T00:29:20Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+482819,firewall,2026-11-12T00:29:20Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+482883,network,2026-11-12T00:32:55Z,0,harmless,,Administrator installs a support agent on DEV-PC-119
+482884,eventlog,2026-11-12T00:32:55Z,0,harmless,,Administrator installs a support agent on DEV-PC-119
+482885,eventlog,2026-11-12T00:32:55Z,0,harmless,,Administrator installs a support agent on DEV-PC-119
+482886,sysmon,2026-11-12T00:32:55Z,0,harmless,,Administrator installs a support agent on DEV-PC-119
+482887,eventlog,2026-11-12T00:33:03Z,0,harmless,,Administrator installs a support agent on DEV-PC-119
+482888,sysmon,2026-11-12T00:33:03Z,0,harmless,,Administrator installs a support agent on DEV-PC-119
+482890,sysmon,2026-11-12T00:33:10Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+482891,network,2026-11-12T00:33:10Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+482892,network,2026-11-12T00:33:10Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+482893,firewall,2026-11-12T00:33:10Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+482963,network,2026-11-12T00:35:30Z,0,harmless,,Administrator installs a support agent on FIN-LT-799
+482964,eventlog,2026-11-12T00:35:30Z,0,harmless,,Administrator installs a support agent on FIN-LT-799
+482965,eventlog,2026-11-12T00:35:30Z,0,harmless,,Administrator installs a support agent on FIN-LT-799
+482966,sysmon,2026-11-12T00:35:30Z,0,harmless,,Administrator installs a support agent on FIN-LT-799
+482967,eventlog,2026-11-12T00:35:56Z,0,harmless,,Administrator installs a support agent on FIN-LT-799
+482968,sysmon,2026-11-12T00:35:56Z,0,harmless,,Administrator installs a support agent on FIN-LT-799
+482974,sysmon,2026-11-12T00:36:30Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+482975,network,2026-11-12T00:36:30Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+482976,network,2026-11-12T00:36:30Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+482977,firewall,2026-11-12T00:36:30Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+482988,network,2026-11-12T00:39:11Z,0,harmless,,Administrator installs a support agent on HR-WS-508
+482989,eventlog,2026-11-12T00:39:11Z,0,harmless,,Administrator installs a support agent on HR-WS-508
+482990,eventlog,2026-11-12T00:39:11Z,0,harmless,,Administrator installs a support agent on HR-WS-508
+482991,sysmon,2026-11-12T00:39:11Z,0,harmless,,Administrator installs a support agent on HR-WS-508
+482992,eventlog,2026-11-12T00:39:40Z,0,harmless,,Administrator installs a support agent on HR-WS-508
+482993,sysmon,2026-11-12T00:39:40Z,0,harmless,,Administrator installs a support agent on HR-WS-508
+483019,sysmon,2026-11-12T00:40:17Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+483020,network,2026-11-12T00:40:17Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+483021,network,2026-11-12T00:40:17Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+483022,firewall,2026-11-12T00:40:17Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+483045,network,2026-11-12T00:40:49Z,0,harmless,,Administrator installs a support agent on SALES-LT-320
+483046,eventlog,2026-11-12T00:40:49Z,0,harmless,,Administrator installs a support agent on SALES-LT-320
+483047,eventlog,2026-11-12T00:40:49Z,0,harmless,,Administrator installs a support agent on SALES-LT-320
+483048,sysmon,2026-11-12T00:40:49Z,0,harmless,,Administrator installs a support agent on SALES-LT-320
+483049,eventlog,2026-11-12T00:41:09Z,0,harmless,,Administrator installs a support agent on SALES-LT-320
+483050,sysmon,2026-11-12T00:41:09Z,0,harmless,,Administrator installs a support agent on SALES-LT-320
+483068,network,2026-11-12T00:43:55Z,0,harmless,,Administrator installs a support agent on OPS-WS-62
+483069,eventlog,2026-11-12T00:43:55Z,0,harmless,,Administrator installs a support agent on OPS-WS-62
+483070,eventlog,2026-11-12T00:43:55Z,0,harmless,,Administrator installs a support agent on OPS-WS-62
+483071,sysmon,2026-11-12T00:43:55Z,0,harmless,,Administrator installs a support agent on OPS-WS-62
+483113,sysmon,2026-11-12T00:42:03Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+483114,network,2026-11-12T00:42:03Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+483115,network,2026-11-12T00:42:03Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+483116,firewall,2026-11-12T00:42:03Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+483117,eventlog,2026-11-12T00:44:31Z,0,harmless,,Administrator installs a support agent on OPS-WS-62
+483118,sysmon,2026-11-12T00:44:31Z,0,harmless,,Administrator installs a support agent on OPS-WS-62
+483125,sysmon,2026-11-12T00:44:45Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+483126,network,2026-11-12T00:44:45Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+483127,network,2026-11-12T00:44:45Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+483128,firewall,2026-11-12T00:44:45Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+483143,sysmon,2026-11-12T00:45:58Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+483144,network,2026-11-12T00:45:58Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+483145,network,2026-11-12T00:45:58Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+483146,firewall,2026-11-12T00:45:58Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+483154,network,2026-11-12T00:45:58Z,0,harmless,,Administrator installs a support agent on EXEC-PC-393
+483155,eventlog,2026-11-12T00:45:58Z,0,harmless,,Administrator installs a support agent on EXEC-PC-393
+483156,eventlog,2026-11-12T00:45:58Z,0,harmless,,Administrator installs a support agent on EXEC-PC-393
+483157,sysmon,2026-11-12T00:45:58Z,0,harmless,,Administrator installs a support agent on EXEC-PC-393
+483169,eventlog,2026-11-12T00:46:05Z,0,harmless,,Administrator installs a support agent on EXEC-PC-393
+483170,sysmon,2026-11-12T00:46:05Z,0,harmless,,Administrator installs a support agent on EXEC-PC-393
+483190,sysmon,2026-11-12T00:46:52Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+483191,network,2026-11-12T00:46:52Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+483192,network,2026-11-12T00:46:52Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+483193,firewall,2026-11-12T00:46:52Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+483229,network,2026-11-12T00:49:20Z,0,harmless,,Administrator installs a support agent on EXEC-PC-339
+483230,eventlog,2026-11-12T00:49:20Z,0,harmless,,Administrator installs a support agent on EXEC-PC-339
+483231,eventlog,2026-11-12T00:49:20Z,0,harmless,,Administrator installs a support agent on EXEC-PC-339
+483232,sysmon,2026-11-12T00:49:20Z,0,harmless,,Administrator installs a support agent on EXEC-PC-339
+483233,eventlog,2026-11-12T00:49:31Z,0,harmless,,Administrator installs a support agent on EXEC-PC-339
+483234,sysmon,2026-11-12T00:49:31Z,0,harmless,,Administrator installs a support agent on EXEC-PC-339
+483246,sysmon,2026-11-12T00:49:59Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+483247,network,2026-11-12T00:49:59Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+483248,network,2026-11-12T00:49:59Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+483249,firewall,2026-11-12T00:49:59Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+483298,sysmon,2026-11-12T00:53:54Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+483299,network,2026-11-12T00:53:54Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+483300,network,2026-11-12T00:53:54Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+483301,firewall,2026-11-12T00:53:54Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+483348,sysmon,2026-11-12T00:55:16Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+483349,network,2026-11-12T00:55:16Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+483350,network,2026-11-12T00:55:16Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+483351,firewall,2026-11-12T00:55:16Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+483358,sysmon,2026-11-12T00:55:54Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+483359,network,2026-11-12T00:55:54Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+483360,network,2026-11-12T00:55:54Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+483361,firewall,2026-11-12T00:55:54Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+483433,sysmon,2026-11-12T00:58:54Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+483434,network,2026-11-12T00:58:54Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+483435,network,2026-11-12T00:58:54Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+483436,firewall,2026-11-12T00:58:54Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+483546,sysmon,2026-11-12T01:04:18Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+483547,network,2026-11-12T01:04:18Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+483548,network,2026-11-12T01:04:18Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+483549,firewall,2026-11-12T01:04:18Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+483557,sysmon,2026-11-12T01:06:52Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+483558,network,2026-11-12T01:06:52Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+483559,network,2026-11-12T01:06:52Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+483560,firewall,2026-11-12T01:06:52Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+483561,sysmon,2026-11-12T01:07:20Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+483562,network,2026-11-12T01:07:20Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+483563,network,2026-11-12T01:07:20Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+483564,firewall,2026-11-12T01:07:20Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+483566,sysmon,2026-11-12T01:07:27Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+483567,network,2026-11-12T01:07:27Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+483568,network,2026-11-12T01:07:27Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+483569,firewall,2026-11-12T01:07:27Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+483656,sysmon,2026-11-12T01:10:23Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+483657,network,2026-11-12T01:10:23Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+483658,network,2026-11-12T01:10:23Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+483659,firewall,2026-11-12T01:10:23Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+483694,sysmon,2026-11-12T01:13:49Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+483695,network,2026-11-12T01:13:49Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+483696,network,2026-11-12T01:13:49Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+483697,firewall,2026-11-12T01:13:49Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+483707,sysmon,2026-11-12T01:14:32Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+483708,network,2026-11-12T01:14:32Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+483709,network,2026-11-12T01:14:32Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+483710,firewall,2026-11-12T01:14:32Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+483738,sysmon,2026-11-12T01:14:40Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+483739,network,2026-11-12T01:14:40Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+483740,network,2026-11-12T01:14:40Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+483741,firewall,2026-11-12T01:14:40Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+483816,sysmon,2026-11-12T01:18:11Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+483817,network,2026-11-12T01:18:11Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+483818,network,2026-11-12T01:18:11Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+483819,firewall,2026-11-12T01:18:11Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+483941,sysmon,2026-11-12T01:26:39Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+483942,network,2026-11-12T01:26:39Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+483943,network,2026-11-12T01:26:39Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+483944,firewall,2026-11-12T01:26:39Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+483949,sysmon,2026-11-12T01:27:41Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+483950,network,2026-11-12T01:27:41Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+483951,network,2026-11-12T01:27:41Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+483952,firewall,2026-11-12T01:27:41Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+484043,sysmon,2026-11-12T01:30:17Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+484044,network,2026-11-12T01:30:17Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+484045,network,2026-11-12T01:30:17Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+484046,firewall,2026-11-12T01:30:17Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+484054,sysmon,2026-11-12T01:30:39Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+484055,network,2026-11-12T01:30:39Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+484056,network,2026-11-12T01:30:39Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+484057,firewall,2026-11-12T01:30:39Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+484086,sysmon,2026-11-12T01:33:02Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+484087,network,2026-11-12T01:33:02Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+484088,network,2026-11-12T01:33:02Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+484089,firewall,2026-11-12T01:33:02Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+484162,sysmon,2026-11-12T01:36:01Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+484163,network,2026-11-12T01:36:01Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+484164,network,2026-11-12T01:36:01Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+484165,firewall,2026-11-12T01:36:01Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+484170,sysmon,2026-11-12T01:37:24Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+484171,network,2026-11-12T01:37:24Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+484172,network,2026-11-12T01:37:24Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+484173,firewall,2026-11-12T01:37:24Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+484281,sysmon,2026-11-12T01:43:28Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+484282,network,2026-11-12T01:43:28Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+484283,network,2026-11-12T01:43:28Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+484284,firewall,2026-11-12T01:43:28Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+484314,sysmon,2026-11-12T01:44:23Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+484315,network,2026-11-12T01:44:23Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+484316,network,2026-11-12T01:44:23Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+484317,firewall,2026-11-12T01:44:23Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+484345,sysmon,2026-11-12T01:46:30Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+484346,network,2026-11-12T01:46:30Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+484347,network,2026-11-12T01:46:30Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+484348,firewall,2026-11-12T01:46:30Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+484386,sysmon,2026-11-12T01:49:03Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+484387,network,2026-11-12T01:49:03Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+484388,network,2026-11-12T01:49:03Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+484389,firewall,2026-11-12T01:49:03Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+484397,sysmon,2026-11-12T01:49:47Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+484398,network,2026-11-12T01:49:47Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+484399,network,2026-11-12T01:49:47Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+484400,firewall,2026-11-12T01:49:47Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+484502,sysmon,2026-11-12T01:53:29Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+484503,network,2026-11-12T01:53:29Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+484504,network,2026-11-12T01:53:29Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+484505,firewall,2026-11-12T01:53:29Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+484538,sysmon,2026-11-12T01:57:49Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+484539,network,2026-11-12T01:57:49Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+484540,network,2026-11-12T01:57:49Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+484541,firewall,2026-11-12T01:57:49Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+484582,sysmon,2026-11-12T01:58:56Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+484583,network,2026-11-12T01:58:56Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+484584,network,2026-11-12T01:58:56Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+484585,firewall,2026-11-12T01:58:56Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+484614,sysmon,2026-11-12T01:59:53Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+484615,network,2026-11-12T01:59:53Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+484616,network,2026-11-12T01:59:53Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+484617,firewall,2026-11-12T01:59:53Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+484823,sysmon,2026-11-12T02:12:55Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+484824,network,2026-11-12T02:12:55Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+484825,network,2026-11-12T02:12:55Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+484826,firewall,2026-11-12T02:12:55Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+484870,sysmon,2026-11-12T02:14:18Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+484871,network,2026-11-12T02:14:18Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+484872,network,2026-11-12T02:14:18Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+484873,firewall,2026-11-12T02:14:18Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+484879,sysmon,2026-11-12T02:15:08Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+484880,network,2026-11-12T02:15:08Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+484881,network,2026-11-12T02:15:08Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+484882,firewall,2026-11-12T02:15:08Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+484905,sysmon,2026-11-12T02:15:09Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+484906,network,2026-11-12T02:15:09Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+484907,network,2026-11-12T02:15:09Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+484908,firewall,2026-11-12T02:15:09Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+484943,sysmon,2026-11-12T02:17:09Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+484944,network,2026-11-12T02:17:09Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+484945,network,2026-11-12T02:17:09Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+484946,firewall,2026-11-12T02:17:09Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+484968,sysmon,2026-11-12T02:19:05Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+484969,network,2026-11-12T02:19:05Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+484970,network,2026-11-12T02:19:05Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+484971,firewall,2026-11-12T02:19:05Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+484973,sysmon,2026-11-12T02:19:06Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+484974,network,2026-11-12T02:19:06Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+484975,network,2026-11-12T02:19:06Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+484976,firewall,2026-11-12T02:19:06Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+485006,sysmon,2026-11-12T02:21:04Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+485007,network,2026-11-12T02:21:04Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+485008,network,2026-11-12T02:21:04Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+485009,firewall,2026-11-12T02:21:04Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+485145,sysmon,2026-11-12T02:28:08Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+485146,network,2026-11-12T02:28:08Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+485147,network,2026-11-12T02:28:08Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+485148,firewall,2026-11-12T02:28:08Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+485195,sysmon,2026-11-12T02:30:00Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485196,sysmon,2026-11-12T02:30:37Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485197,sysmon,2026-11-12T02:31:04Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485222,sysmon,2026-11-12T02:31:58Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+485223,network,2026-11-12T02:31:58Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+485224,network,2026-11-12T02:31:58Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+485225,firewall,2026-11-12T02:31:58Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+485253,sysmon,2026-11-12T02:32:15Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485254,sysmon,2026-11-12T02:32:26Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485255,sysmon,2026-11-12T02:33:19Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485325,sysmon,2026-11-12T02:36:01Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+485326,network,2026-11-12T02:36:01Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+485327,network,2026-11-12T02:36:01Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+485328,firewall,2026-11-12T02:36:01Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+485343,sysmon,2026-11-12T02:37:20Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+485344,network,2026-11-12T02:37:20Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+485345,network,2026-11-12T02:37:20Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+485346,firewall,2026-11-12T02:37:20Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+485359,sysmon,2026-11-12T02:38:00Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+485360,network,2026-11-12T02:38:00Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+485361,network,2026-11-12T02:38:00Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+485362,firewall,2026-11-12T02:38:00Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+485391,sysmon,2026-11-12T02:40:31Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+485392,network,2026-11-12T02:40:31Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+485393,network,2026-11-12T02:40:31Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+485394,firewall,2026-11-12T02:40:31Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+485401,sysmon,2026-11-12T02:41:59Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+485402,network,2026-11-12T02:41:59Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+485403,network,2026-11-12T02:41:59Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+485404,firewall,2026-11-12T02:41:59Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+485433,sysmon,2026-11-12T02:42:45Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+485434,network,2026-11-12T02:42:45Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+485435,network,2026-11-12T02:42:45Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+485436,firewall,2026-11-12T02:42:45Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+485541,sysmon,2026-11-12T02:46:12Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+485542,network,2026-11-12T02:46:12Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+485543,network,2026-11-12T02:46:12Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+485544,firewall,2026-11-12T02:46:12Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+485584,sysmon,2026-11-12T02:48:00Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+485585,network,2026-11-12T02:48:00Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+485586,network,2026-11-12T02:48:00Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+485587,firewall,2026-11-12T02:48:00Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+485730,sysmon,2026-11-12T02:56:13Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+485731,network,2026-11-12T02:56:13Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+485732,network,2026-11-12T02:56:13Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+485733,firewall,2026-11-12T02:56:13Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+485743,sysmon,2026-11-12T02:56:35Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+485744,network,2026-11-12T02:56:35Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+485745,network,2026-11-12T02:56:35Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+485746,firewall,2026-11-12T02:56:35Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+485802,sysmon,2026-11-12T02:58:08Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+485803,network,2026-11-12T02:58:08Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+485804,network,2026-11-12T02:58:08Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+485805,firewall,2026-11-12T02:58:08Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+485812,sysmon,2026-11-12T03:01:24Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+485813,network,2026-11-12T03:01:24Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+485814,network,2026-11-12T03:01:24Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+485815,firewall,2026-11-12T03:01:24Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+485841,sysmon,2026-11-12T03:01:01Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+485842,network,2026-11-12T03:01:01Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+485843,network,2026-11-12T03:01:01Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+485844,firewall,2026-11-12T03:01:01Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+485867,sysmon,2026-11-12T03:03:12Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+485868,network,2026-11-12T03:03:12Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+485869,network,2026-11-12T03:03:12Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+485870,firewall,2026-11-12T03:03:12Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+485873,sysmon,2026-11-12T03:03:35Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+485874,network,2026-11-12T03:03:35Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+485875,network,2026-11-12T03:03:35Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+485876,firewall,2026-11-12T03:03:35Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+486050,sysmon,2026-11-12T03:11:44Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+486051,network,2026-11-12T03:11:44Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+486052,network,2026-11-12T03:11:44Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+486053,firewall,2026-11-12T03:11:44Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+486066,sysmon,2026-11-12T03:13:05Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+486067,network,2026-11-12T03:13:05Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+486068,network,2026-11-12T03:13:05Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+486069,firewall,2026-11-12T03:13:05Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+486081,sysmon,2026-11-12T03:14:42Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+486082,network,2026-11-12T03:14:42Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+486083,network,2026-11-12T03:14:42Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+486084,firewall,2026-11-12T03:14:42Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+486165,sysmon,2026-11-12T03:18:24Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+486166,network,2026-11-12T03:18:24Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+486167,network,2026-11-12T03:18:24Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+486168,firewall,2026-11-12T03:18:24Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+486191,sysmon,2026-11-12T03:19:03Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+486192,network,2026-11-12T03:19:03Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+486193,network,2026-11-12T03:19:03Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+486194,firewall,2026-11-12T03:19:03Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+486231,sysmon,2026-11-12T03:21:16Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+486232,network,2026-11-12T03:21:16Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+486233,network,2026-11-12T03:21:16Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+486234,firewall,2026-11-12T03:21:16Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+486266,sysmon,2026-11-12T03:23:50Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+486267,network,2026-11-12T03:23:50Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+486268,network,2026-11-12T03:23:50Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+486269,firewall,2026-11-12T03:23:50Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+486297,sysmon,2026-11-12T03:25:47Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+486298,network,2026-11-12T03:25:47Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+486299,network,2026-11-12T03:25:47Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+486300,firewall,2026-11-12T03:25:47Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+486462,sysmon,2026-11-12T03:34:27Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+486463,network,2026-11-12T03:34:27Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+486464,network,2026-11-12T03:34:27Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+486465,firewall,2026-11-12T03:34:27Z,0,harmless,,Support agent on FIN-LT-799 talks to its vendor
+486473,sysmon,2026-11-12T03:34:48Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+486474,network,2026-11-12T03:34:48Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+486475,network,2026-11-12T03:34:48Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+486476,firewall,2026-11-12T03:34:48Z,0,harmless,,Support agent on HR-WS-508 talks to its vendor
+486583,sysmon,2026-11-12T03:39:58Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+486584,network,2026-11-12T03:39:58Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+486585,network,2026-11-12T03:39:58Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+486586,firewall,2026-11-12T03:39:58Z,0,harmless,,Support agent on EXEC-PC-393 talks to its vendor
+486592,sysmon,2026-11-12T03:40:41Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+486593,network,2026-11-12T03:40:41Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+486594,network,2026-11-12T03:40:41Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+486595,firewall,2026-11-12T03:40:41Z,0,harmless,,Support agent on LEGAL-WS-95 talks to its vendor
+486623,sysmon,2026-11-12T03:43:23Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+486624,network,2026-11-12T03:43:23Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+486625,network,2026-11-12T03:43:23Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+486626,firewall,2026-11-12T03:43:23Z,0,harmless,,Support agent on EXEC-PC-339 talks to its vendor
+486638,sysmon,2026-11-12T03:43:56Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+486639,network,2026-11-12T03:43:56Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+486640,network,2026-11-12T03:43:56Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+486641,firewall,2026-11-12T03:43:56Z,0,harmless,,Support agent on SALES-LT-320 talks to its vendor
+486689,sysmon,2026-11-12T03:46:54Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+486690,network,2026-11-12T03:46:54Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+486691,network,2026-11-12T03:46:54Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+486692,firewall,2026-11-12T03:46:54Z,0,harmless,,Support agent on QA-WS-330 talks to its vendor
+486742,sysmon,2026-11-12T03:48:53Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+486743,network,2026-11-12T03:48:53Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+486744,network,2026-11-12T03:48:53Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+486745,firewall,2026-11-12T03:48:53Z,0,harmless,,Support agent on OPS-WS-62 talks to its vendor
+486791,sysmon,2026-11-12T03:51:51Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+486792,network,2026-11-12T03:51:51Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+486793,network,2026-11-12T03:51:51Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor
+486794,firewall,2026-11-12T03:51:51Z,0,harmless,,Support agent on DEV-PC-119 talks to its vendor

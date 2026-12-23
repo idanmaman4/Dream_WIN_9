@@ -1,0 +1,670 @@
+﻿_id,file,timestamp,attacker,stage,technique,what
+482334,sysmon,2026-11-12T00:02:38Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+482395,sysmon,2026-11-12T00:05:03Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482406,sysmon,2026-11-12T00:07:05Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+482424,eventlog,2026-11-12T00:07:09Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+482441,eventlog,2026-11-12T00:08:39Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+482536,sysmon,2026-11-12T00:13:37Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482590,sysmon,2026-11-12T00:17:30Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+482621,sysmon,2026-11-12T00:16:11Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482642,sysmon,2026-11-12T00:18:24Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482694,sysmon,2026-11-12T00:23:25Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482723,sysmon,2026-11-12T00:24:10Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482724,sysmon,2026-11-12T00:25:25Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482741,eventlog,2026-11-12T00:26:06Z,1,initial access,T1078,Stolen Administrator password used from SUP-LT-447
+482742,eventlog,2026-11-12T00:26:06Z,1,initial access,T1078,Stolen Administrator password used from SUP-LT-447
+482743,eventlog,2026-11-12T00:26:06Z,1,initial access,T1078,Stolen Administrator password used from SUP-LT-447
+482744,sysmon,2026-11-12T00:27:12Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482771,sysmon,2026-11-12T00:27:29Z,1,execution,T1059.001,Interactive PowerShell on SRV-MGMT01
+482788,eventlog,2026-11-12T00:27:32Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+482817,sysmon,2026-11-12T00:29:40Z,1,discovery,T1087/T1018/T1482,"Service list read, as the real administrator also does"
+482834,network,2026-11-12T00:30:19Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+482835,firewall,2026-11-12T00:30:19Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+482852,sysmon,2026-11-12T00:31:25Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482938,sysmon,2026-11-12T00:37:18Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482955,sysmon,2026-11-12T00:37:57Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482974,sysmon,2026-11-12T00:36:56Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482976,sysmon,2026-11-12T00:38:20Z,0,harmless,,Ordinary process record borrowed from the baseline week
+482978,sysmon,2026-11-12T00:38:49Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+482988,sysmon,2026-11-12T00:40:29Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+482989,network,2026-11-12T00:40:29Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+482990,network,2026-11-12T00:40:29Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+482991,firewall,2026-11-12T00:40:29Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+483009,sysmon,2026-11-12T00:40:53Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483019,sysmon,2026-11-12T00:41:01Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483062,sysmon,2026-11-12T00:42:42Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483130,eventlog,2026-11-12T00:45:00Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483131,eventlog,2026-11-12T00:45:00Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483132,eventlog,2026-11-12T00:45:00Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483133,sysmon,2026-11-12T00:45:37Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483137,sysmon,2026-11-12T00:47:33Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+483138,network,2026-11-12T00:47:33Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+483139,network,2026-11-12T00:47:33Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+483140,firewall,2026-11-12T00:47:33Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+483157,network,2026-11-12T00:47:46Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+483158,firewall,2026-11-12T00:47:46Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+483177,sysmon,2026-11-12T00:46:13Z,0,harmless,,Administrator maintenance on SRV-FILE01
+483181,sysmon,2026-11-12T00:48:01Z,0,harmless,,CORP\asmith installs Notecove
+483182,network,2026-11-12T00:48:01Z,0,harmless,,CORP\asmith installs Notecove
+483183,sysmon,2026-11-12T00:48:02Z,0,harmless,,CORP\asmith installs Notecove
+483184,network,2026-11-12T00:48:02Z,0,harmless,,CORP\asmith installs Notecove
+483185,firewall,2026-11-12T00:48:02Z,0,harmless,,CORP\asmith installs Notecove
+483186,sysmon,2026-11-12T00:48:13Z,0,harmless,,CORP\asmith installs Notecove
+483187,sysmon,2026-11-12T00:49:11Z,0,harmless,,CORP\asmith installs Notecove
+483188,sysmon,2026-11-12T00:49:16Z,0,harmless,,CORP\asmith installs Notecove
+483189,sysmon,2026-11-12T00:49:20Z,0,harmless,,CORP\asmith installs Notecove
+483190,sysmon,2026-11-12T00:49:22Z,0,harmless,,CORP\asmith installs Notecove
+483199,sysmon,2026-11-12T00:48:37Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483203,sysmon,2026-11-12T00:49:13Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483207,sysmon,2026-11-12T00:49:42Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483208,network,2026-11-12T00:49:42Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483209,network,2026-11-12T00:49:42Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483210,firewall,2026-11-12T00:49:42Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483212,sysmon,2026-11-12T00:49:47Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+483213,network,2026-11-12T00:49:47Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+483214,network,2026-11-12T00:49:47Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+483215,firewall,2026-11-12T00:49:47Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+483231,sysmon,2026-11-12T00:50:58Z,1,persistence,T1543.003,Fake Google update service on SRV-MGMT01
+483232,eventlog,2026-11-12T00:51:25Z,1,persistence,T1543.003,Fake Google update service on SRV-MGMT01
+483246,sysmon,2026-11-12T00:51:16Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483258,sysmon,2026-11-12T00:51:41Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+483259,network,2026-11-12T00:51:41Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+483260,network,2026-11-12T00:51:41Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+483261,firewall,2026-11-12T00:51:41Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+483321,sysmon,2026-11-12T00:54:48Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+483322,network,2026-11-12T00:54:48Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+483323,network,2026-11-12T00:54:48Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+483324,firewall,2026-11-12T00:54:48Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+483353,sysmon,2026-11-12T00:56:27Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483354,network,2026-11-12T00:56:27Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483355,network,2026-11-12T00:56:27Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483356,firewall,2026-11-12T00:56:27Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483361,eventlog,2026-11-12T00:56:36Z,0,harmless,,Ordinary task record borrowed from the baseline week
+483364,eventlog,2026-11-12T00:57:08Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483365,eventlog,2026-11-12T00:57:08Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483366,eventlog,2026-11-12T00:57:08Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483369,sysmon,2026-11-12T00:56:33Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483376,sysmon,2026-11-12T00:58:03Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483377,sysmon,2026-11-12T00:58:26Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+483379,sysmon,2026-11-12T00:58:28Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483402,sysmon,2026-11-12T00:59:28Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+483403,network,2026-11-12T00:59:28Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+483404,network,2026-11-12T00:59:28Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+483405,firewall,2026-11-12T00:59:28Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+483431,sysmon,2026-11-12T01:00:03Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483432,network,2026-11-12T01:00:03Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483433,network,2026-11-12T01:00:03Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483434,firewall,2026-11-12T01:00:03Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483442,sysmon,2026-11-12T01:01:42Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+483443,network,2026-11-12T01:01:42Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+483444,network,2026-11-12T01:01:42Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+483445,firewall,2026-11-12T01:01:42Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+483462,network,2026-11-12T01:01:50Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+483463,firewall,2026-11-12T01:01:50Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+483498,sysmon,2026-11-12T01:02:42Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483505,sysmon,2026-11-12T01:03:12Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+483506,network,2026-11-12T01:03:12Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+483507,network,2026-11-12T01:03:12Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+483508,firewall,2026-11-12T01:03:12Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+483511,sysmon,2026-11-12T01:03:49Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483516,sysmon,2026-11-12T01:05:29Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+483517,network,2026-11-12T01:05:29Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+483518,network,2026-11-12T01:05:29Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+483519,firewall,2026-11-12T01:05:29Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+483549,sysmon,2026-11-12T01:06:34Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483550,network,2026-11-12T01:06:34Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483551,network,2026-11-12T01:06:34Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483552,firewall,2026-11-12T01:06:34Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483555,sysmon,2026-11-12T01:07:39Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483569,network,2026-11-12T01:09:26Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-MGMT01 to SRV-FILE01 as Administrator
+483570,eventlog,2026-11-12T01:09:26Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-MGMT01 to SRV-FILE01 as Administrator
+483571,eventlog,2026-11-12T01:09:26Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-MGMT01 to SRV-FILE01 as Administrator
+483572,eventlog,2026-11-12T01:09:26Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-MGMT01 to SRV-FILE01 as Administrator
+483573,sysmon,2026-11-12T01:09:28Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-MGMT01 to SRV-FILE01 as Administrator
+483574,sysmon,2026-11-12T01:09:52Z,1,lateral movement,T1021.002/T1569.002,PsExec from SRV-MGMT01 to SRV-FILE01 as Administrator
+483605,sysmon,2026-11-12T01:09:33Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483622,sysmon,2026-11-12T01:10:01Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483628,sysmon,2026-11-12T01:10:13Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483635,sysmon,2026-11-12T01:10:31Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+483636,network,2026-11-12T01:10:31Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+483637,network,2026-11-12T01:10:31Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+483638,firewall,2026-11-12T01:10:31Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+483644,sysmon,2026-11-12T01:10:41Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483654,sysmon,2026-11-12T01:10:56Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483655,network,2026-11-12T01:10:56Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483656,network,2026-11-12T01:10:56Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483657,firewall,2026-11-12T01:10:56Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483665,network,2026-11-12T01:10:56Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+483669,network,2026-11-12T01:11:37Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+483670,firewall,2026-11-12T01:11:37Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+483672,eventlog,2026-11-12T01:11:50Z,0,harmless,,Administrator maintenance on SRV-SQL01
+483673,eventlog,2026-11-12T01:11:50Z,0,harmless,,Administrator maintenance on SRV-SQL01
+483674,eventlog,2026-11-12T01:11:50Z,0,harmless,,Administrator maintenance on SRV-SQL01
+483677,sysmon,2026-11-12T01:12:02Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483692,sysmon,2026-11-12T01:12:04Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+483693,network,2026-11-12T01:12:04Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+483694,network,2026-11-12T01:12:04Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+483695,firewall,2026-11-12T01:12:04Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+483698,sysmon,2026-11-12T01:12:28Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483701,sysmon,2026-11-12T01:12:42Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+483702,network,2026-11-12T01:12:42Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+483703,network,2026-11-12T01:12:42Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+483704,firewall,2026-11-12T01:12:42Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+483713,sysmon,2026-11-12T01:12:55Z,0,harmless,,Administrator maintenance on SRV-SQL01
+483714,sysmon,2026-11-12T01:13:40Z,0,harmless,,Administrator maintenance on SRV-SQL01
+483721,sysmon,2026-11-12T01:12:58Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483733,eventlog,2026-11-12T01:12:34Z,0,harmless,,Ordinary task record borrowed from the baseline week
+483738,sysmon,2026-11-12T01:14:50Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483749,sysmon,2026-11-12T01:15:11Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483750,network,2026-11-12T01:15:11Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483751,network,2026-11-12T01:15:11Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483752,firewall,2026-11-12T01:15:11Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483770,eventlog,2026-11-12T01:15:48Z,0,harmless,,Ordinary task record borrowed from the baseline week
+483775,sysmon,2026-11-12T01:16:18Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483791,sysmon,2026-11-12T01:17:26Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+483792,network,2026-11-12T01:17:26Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+483793,network,2026-11-12T01:17:26Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+483794,firewall,2026-11-12T01:17:26Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+483817,sysmon,2026-11-12T01:18:10Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483850,sysmon,2026-11-12T01:19:46Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483855,sysmon,2026-11-12T01:20:11Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483856,eventlog,2026-11-12T01:21:31Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+483867,sysmon,2026-11-12T01:21:40Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483868,network,2026-11-12T01:21:40Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483869,network,2026-11-12T01:21:40Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483870,firewall,2026-11-12T01:21:40Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483876,network,2026-11-12T01:21:52Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+483897,sysmon,2026-11-12T01:23:38Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+483898,network,2026-11-12T01:23:38Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+483899,network,2026-11-12T01:23:38Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+483900,firewall,2026-11-12T01:23:38Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+483932,sysmon,2026-11-12T01:23:46Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483964,network,2026-11-12T01:25:19Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+483972,sysmon,2026-11-12T01:25:48Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483973,network,2026-11-12T01:25:48Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483974,network,2026-11-12T01:25:48Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483975,firewall,2026-11-12T01:25:48Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+483977,sysmon,2026-11-12T01:26:11Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+483978,network,2026-11-12T01:26:11Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+483979,network,2026-11-12T01:26:11Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+483980,firewall,2026-11-12T01:26:11Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+483988,sysmon,2026-11-12T01:26:18Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+483989,network,2026-11-12T01:26:18Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+483990,network,2026-11-12T01:26:18Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+483991,firewall,2026-11-12T01:26:18Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+484010,sysmon,2026-11-12T01:26:24Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484013,sysmon,2026-11-12T01:27:39Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484014,network,2026-11-12T01:27:39Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484015,network,2026-11-12T01:27:39Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484016,firewall,2026-11-12T01:27:39Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484037,network,2026-11-12T01:28:16Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+484041,sysmon,2026-11-12T01:29:08Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484042,network,2026-11-12T01:29:08Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484043,network,2026-11-12T01:29:08Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484044,firewall,2026-11-12T01:29:08Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484052,network,2026-11-12T01:29:24Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+484053,firewall,2026-11-12T01:29:24Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+484060,eventlog,2026-11-12T01:29:38Z,0,harmless,,Administrator maintenance on SRV-WEB01
+484061,eventlog,2026-11-12T01:29:38Z,0,harmless,,Administrator maintenance on SRV-WEB01
+484062,eventlog,2026-11-12T01:29:38Z,0,harmless,,Administrator maintenance on SRV-WEB01
+484071,sysmon,2026-11-12T01:30:39Z,0,harmless,,Administrator maintenance on SRV-WEB01
+484072,sysmon,2026-11-12T01:31:38Z,0,harmless,,Administrator maintenance on SRV-WEB01
+484084,sysmon,2026-11-12T01:31:00Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484102,sysmon,2026-11-12T01:31:50Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484120,network,2026-11-12T01:32:01Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+484121,firewall,2026-11-12T01:32:01Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+484139,sysmon,2026-11-12T01:32:15Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+484140,network,2026-11-12T01:32:15Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+484141,network,2026-11-12T01:32:15Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+484142,firewall,2026-11-12T01:32:15Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+484149,network,2026-11-12T01:32:40Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+484162,sysmon,2026-11-12T01:34:38Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484193,sysmon,2026-11-12T01:35:03Z,0,harmless,,CORP\bwilson installs Tidewrite
+484194,network,2026-11-12T01:35:03Z,0,harmless,,CORP\bwilson installs Tidewrite
+484195,sysmon,2026-11-12T01:35:04Z,0,harmless,,CORP\bwilson installs Tidewrite
+484196,network,2026-11-12T01:35:04Z,0,harmless,,CORP\bwilson installs Tidewrite
+484197,firewall,2026-11-12T01:35:04Z,0,harmless,,CORP\bwilson installs Tidewrite
+484198,sysmon,2026-11-12T01:35:12Z,0,harmless,,CORP\bwilson installs Tidewrite
+484199,sysmon,2026-11-12T01:35:30Z,0,harmless,,CORP\bwilson installs Tidewrite
+484200,sysmon,2026-11-12T01:35:50Z,0,harmless,,CORP\bwilson installs Tidewrite
+484201,sysmon,2026-11-12T01:35:54Z,0,harmless,,CORP\bwilson installs Tidewrite
+484202,sysmon,2026-11-12T01:35:56Z,0,harmless,,CORP\bwilson installs Tidewrite
+484214,sysmon,2026-11-12T01:36:13Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484215,network,2026-11-12T01:36:13Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484216,network,2026-11-12T01:36:13Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484217,firewall,2026-11-12T01:36:13Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484220,sysmon,2026-11-12T01:36:16Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484221,network,2026-11-12T01:36:16Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484222,network,2026-11-12T01:36:16Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484223,firewall,2026-11-12T01:36:16Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484239,network,2026-11-12T01:36:41Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+484240,sysmon,2026-11-12T01:36:50Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484241,network,2026-11-12T01:36:50Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484242,network,2026-11-12T01:36:50Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484243,firewall,2026-11-12T01:36:50Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484246,sysmon,2026-11-12T01:36:53Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484251,sysmon,2026-11-12T01:37:48Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484290,sysmon,2026-11-12T01:38:16Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+484291,network,2026-11-12T01:38:16Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+484292,network,2026-11-12T01:38:16Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+484293,firewall,2026-11-12T01:38:16Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+484300,sysmon,2026-11-12T01:38:54Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+484301,network,2026-11-12T01:38:54Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+484302,network,2026-11-12T01:38:54Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+484303,firewall,2026-11-12T01:38:54Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+484308,sysmon,2026-11-12T01:40:06Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484311,sysmon,2026-11-12T01:41:46Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484312,network,2026-11-12T01:41:46Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484313,network,2026-11-12T01:41:46Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484314,firewall,2026-11-12T01:41:46Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484337,sysmon,2026-11-12T01:41:46Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484354,sysmon,2026-11-12T01:43:12Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+484355,network,2026-11-12T01:43:12Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+484356,network,2026-11-12T01:43:12Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+484357,firewall,2026-11-12T01:43:12Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+484373,sysmon,2026-11-12T01:43:16Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484374,network,2026-11-12T01:43:16Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484375,network,2026-11-12T01:43:16Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484376,firewall,2026-11-12T01:43:16Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484395,sysmon,2026-11-12T01:44:01Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484396,network,2026-11-12T01:44:01Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484397,network,2026-11-12T01:44:01Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484398,firewall,2026-11-12T01:44:01Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484409,sysmon,2026-11-12T01:44:07Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484413,sysmon,2026-11-12T01:44:09Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484415,network,2026-11-12T01:45:05Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+484423,network,2026-11-12T01:45:36Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+484432,sysmon,2026-11-12T01:45:43Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484454,sysmon,2026-11-12T01:47:20Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+484455,network,2026-11-12T01:47:20Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+484456,network,2026-11-12T01:47:20Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+484457,firewall,2026-11-12T01:47:20Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+484477,sysmon,2026-11-12T01:47:26Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+484478,network,2026-11-12T01:47:26Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+484479,network,2026-11-12T01:47:26Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+484480,firewall,2026-11-12T01:47:26Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-732
+484482,sysmon,2026-11-12T01:48:22Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484483,network,2026-11-12T01:48:22Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484484,network,2026-11-12T01:48:22Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484485,firewall,2026-11-12T01:48:22Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484493,sysmon,2026-11-12T01:49:21Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484500,sysmon,2026-11-12T01:50:00Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+484501,sysmon,2026-11-12T01:50:45Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+484502,sysmon,2026-11-12T01:51:49Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+484521,sysmon,2026-11-12T01:50:01Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484522,network,2026-11-12T01:50:01Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484523,network,2026-11-12T01:50:01Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484524,firewall,2026-11-12T01:50:01Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484544,network,2026-11-12T01:50:06Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+484566,eventlog,2026-11-12T01:50:20Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+484576,network,2026-11-12T01:52:38Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+484591,sysmon,2026-11-12T01:52:42Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+484592,sysmon,2026-11-12T01:53:18Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+484599,sysmon,2026-11-12T01:53:16Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484600,network,2026-11-12T01:53:16Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484601,network,2026-11-12T01:53:16Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484602,firewall,2026-11-12T01:53:16Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484612,network,2026-11-12T01:54:08Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+484613,firewall,2026-11-12T01:54:08Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+484614,sysmon,2026-11-12T01:54:15Z,0,harmless,,IT person troubleshooting the network on IT-LT-488
+484629,sysmon,2026-11-12T01:54:41Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484632,network,2026-11-12T01:54:55Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+484637,sysmon,2026-11-12T01:55:00Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484638,network,2026-11-12T01:55:00Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484639,network,2026-11-12T01:55:00Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484640,firewall,2026-11-12T01:55:00Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484666,sysmon,2026-11-12T01:56:10Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+484667,network,2026-11-12T01:56:10Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+484668,network,2026-11-12T01:56:10Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+484669,firewall,2026-11-12T01:56:10Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+484684,sysmon,2026-11-12T01:56:44Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484696,sysmon,2026-11-12T01:57:43Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484704,sysmon,2026-11-12T01:59:11Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484705,network,2026-11-12T01:59:11Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484706,network,2026-11-12T01:59:11Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484707,firewall,2026-11-12T01:59:11Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484737,sysmon,2026-11-12T02:00:32Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+484738,network,2026-11-12T02:00:32Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+484739,network,2026-11-12T02:00:32Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+484740,firewall,2026-11-12T02:00:32Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+484750,network,2026-11-12T02:01:47Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+484780,sysmon,2026-11-12T02:00:47Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484781,network,2026-11-12T02:00:47Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484782,network,2026-11-12T02:00:47Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484783,firewall,2026-11-12T02:00:47Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on LEGAL-WS-95
+484786,sysmon,2026-11-12T02:02:27Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484787,network,2026-11-12T02:02:27Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484788,network,2026-11-12T02:02:27Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484789,firewall,2026-11-12T02:02:27Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484806,sysmon,2026-11-12T02:02:56Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484810,sysmon,2026-11-12T02:03:36Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484815,sysmon,2026-11-12T02:04:43Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484816,network,2026-11-12T02:04:43Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484817,network,2026-11-12T02:04:43Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484818,firewall,2026-11-12T02:04:43Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484822,sysmon,2026-11-12T02:05:23Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+484823,network,2026-11-12T02:05:23Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+484824,network,2026-11-12T02:05:23Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+484825,firewall,2026-11-12T02:05:23Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+484840,sysmon,2026-11-12T02:06:37Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484841,network,2026-11-12T02:06:37Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484842,network,2026-11-12T02:06:37Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484843,firewall,2026-11-12T02:06:37Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484847,network,2026-11-12T02:07:21Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+484848,firewall,2026-11-12T02:07:21Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+484875,sysmon,2026-11-12T02:07:57Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+484876,network,2026-11-12T02:07:57Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+484877,network,2026-11-12T02:07:57Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+484878,firewall,2026-11-12T02:07:57Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+484888,sysmon,2026-11-12T02:06:15Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484891,network,2026-11-12T02:06:24Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+484909,sysmon,2026-11-12T02:08:00Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484922,sysmon,2026-11-12T02:09:37Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484936,network,2026-11-12T02:10:15Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+484950,sysmon,2026-11-12T02:10:28Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484951,network,2026-11-12T02:10:28Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484952,network,2026-11-12T02:10:28Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484953,firewall,2026-11-12T02:10:28Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+484961,eventlog,2026-11-12T02:11:04Z,0,harmless,,Ordinary task record borrowed from the baseline week
+484963,sysmon,2026-11-12T02:11:09Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484974,eventlog,2026-11-12T02:12:15Z,0,harmless,,Ordinary task record borrowed from the baseline week
+484981,sysmon,2026-11-12T02:12:29Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484982,network,2026-11-12T02:12:29Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484983,network,2026-11-12T02:12:29Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+484984,firewall,2026-11-12T02:12:29Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485010,sysmon,2026-11-12T02:13:00Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485016,sysmon,2026-11-12T02:13:26Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485024,eventlog,2026-11-12T02:14:02Z,0,harmless,,Ordinary task record borrowed from the baseline week
+485028,network,2026-11-12T02:14:12Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+485032,eventlog,2026-11-12T02:14:36Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+485034,sysmon,2026-11-12T02:15:35Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485047,eventlog,2026-11-12T02:15:39Z,0,harmless,,Ordinary task record borrowed from the baseline week
+485049,sysmon,2026-11-12T02:15:51Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485050,network,2026-11-12T02:15:51Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485051,network,2026-11-12T02:15:51Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485052,firewall,2026-11-12T02:15:51Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485096,sysmon,2026-11-12T02:15:47Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485097,network,2026-11-12T02:15:47Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485098,network,2026-11-12T02:15:47Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485099,firewall,2026-11-12T02:15:47Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485110,sysmon,2026-11-12T02:16:42Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+485111,network,2026-11-12T02:16:42Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+485112,network,2026-11-12T02:16:42Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+485113,firewall,2026-11-12T02:16:42Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+485128,network,2026-11-12T02:18:11Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+485151,sysmon,2026-11-12T02:19:40Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+485152,network,2026-11-12T02:19:40Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+485153,network,2026-11-12T02:19:40Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+485154,firewall,2026-11-12T02:19:40Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+485179,network,2026-11-12T02:21:23Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+485180,firewall,2026-11-12T02:21:23Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+485202,network,2026-11-12T02:22:29Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+485206,sysmon,2026-11-12T02:22:44Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485216,network,2026-11-12T02:23:08Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+485220,sysmon,2026-11-12T02:23:20Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485221,network,2026-11-12T02:23:20Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485222,network,2026-11-12T02:23:20Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485223,firewall,2026-11-12T02:23:20Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485281,sysmon,2026-11-12T02:25:53Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485307,sysmon,2026-11-12T02:26:07Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+485308,network,2026-11-12T02:26:07Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+485309,network,2026-11-12T02:26:07Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+485310,firewall,2026-11-12T02:26:07Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on SUP-LT-447
+485320,sysmon,2026-11-12T02:26:24Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485321,network,2026-11-12T02:26:24Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485322,network,2026-11-12T02:26:24Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485323,firewall,2026-11-12T02:26:24Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485326,sysmon,2026-11-12T02:27:30Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485327,network,2026-11-12T02:27:30Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485328,network,2026-11-12T02:27:30Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485329,firewall,2026-11-12T02:27:30Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485332,sysmon,2026-11-12T02:28:07Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485344,eventlog,2026-11-12T02:29:28Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+485390,sysmon,2026-11-12T02:30:58Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485395,sysmon,2026-11-12T02:31:41Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+485396,network,2026-11-12T02:31:41Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+485397,network,2026-11-12T02:31:41Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+485398,firewall,2026-11-12T02:31:41Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+485415,sysmon,2026-11-12T02:30:01Z,0,harmless,,CORP\kpatel installs PlanPeak
+485416,network,2026-11-12T02:30:01Z,0,harmless,,CORP\kpatel installs PlanPeak
+485417,sysmon,2026-11-12T02:30:02Z,0,harmless,,CORP\kpatel installs PlanPeak
+485418,network,2026-11-12T02:30:02Z,0,harmless,,CORP\kpatel installs PlanPeak
+485419,firewall,2026-11-12T02:30:02Z,0,harmless,,CORP\kpatel installs PlanPeak
+485420,sysmon,2026-11-12T02:30:11Z,0,harmless,,CORP\kpatel installs PlanPeak
+485421,sysmon,2026-11-12T02:30:55Z,0,harmless,,CORP\kpatel installs PlanPeak
+485422,sysmon,2026-11-12T02:31:15Z,0,harmless,,CORP\kpatel installs PlanPeak
+485423,sysmon,2026-11-12T02:31:16Z,0,harmless,,CORP\kpatel installs PlanPeak
+485424,sysmon,2026-11-12T02:31:21Z,0,harmless,,CORP\kpatel installs PlanPeak
+485429,network,2026-11-12T02:32:05Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+485435,sysmon,2026-11-12T02:32:36Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485439,sysmon,2026-11-12T02:33:04Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485447,sysmon,2026-11-12T02:33:31Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485448,network,2026-11-12T02:33:31Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485449,network,2026-11-12T02:33:31Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485450,firewall,2026-11-12T02:33:31Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485453,sysmon,2026-11-12T02:34:44Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485455,sysmon,2026-11-12T02:34:44Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485456,network,2026-11-12T02:34:44Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485457,network,2026-11-12T02:34:44Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485458,firewall,2026-11-12T02:34:44Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485474,eventlog,2026-11-12T02:35:26Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+485500,network,2026-11-12T02:36:32Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+485512,sysmon,2026-11-12T02:36:41Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+485513,network,2026-11-12T02:36:41Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+485514,network,2026-11-12T02:36:41Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+485515,firewall,2026-11-12T02:36:41Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+485534,network,2026-11-12T02:37:16Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+485539,sysmon,2026-11-12T02:38:39Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485548,sysmon,2026-11-12T02:38:59Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485563,sysmon,2026-11-12T02:39:09Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485569,sysmon,2026-11-12T02:39:27Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485570,network,2026-11-12T02:39:27Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485571,network,2026-11-12T02:39:27Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485572,firewall,2026-11-12T02:39:27Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485576,network,2026-11-12T02:40:04Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+485588,sysmon,2026-11-12T02:40:07Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485589,network,2026-11-12T02:40:07Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485590,network,2026-11-12T02:40:07Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485591,firewall,2026-11-12T02:40:07Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485592,network,2026-11-12T02:40:34Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+485598,sysmon,2026-11-12T02:41:24Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+485599,network,2026-11-12T02:41:24Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+485600,network,2026-11-12T02:41:24Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+485601,firewall,2026-11-12T02:41:24Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+485616,eventlog,2026-11-12T02:42:03Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+485638,eventlog,2026-11-12T02:43:13Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+485669,sysmon,2026-11-12T02:43:38Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485671,sysmon,2026-11-12T02:43:51Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485672,network,2026-11-12T02:43:51Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485673,network,2026-11-12T02:43:51Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485674,firewall,2026-11-12T02:43:51Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485725,sysmon,2026-11-12T02:46:06Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+485726,network,2026-11-12T02:46:06Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+485727,network,2026-11-12T02:46:06Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+485728,firewall,2026-11-12T02:46:06Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+485748,sysmon,2026-11-12T02:47:58Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485773,sysmon,2026-11-12T02:48:01Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485774,network,2026-11-12T02:48:01Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485775,network,2026-11-12T02:48:01Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485776,firewall,2026-11-12T02:48:01Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485785,network,2026-11-12T02:48:15Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+485791,sysmon,2026-11-12T02:48:27Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+485792,network,2026-11-12T02:48:27Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+485793,network,2026-11-12T02:48:27Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+485794,firewall,2026-11-12T02:48:27Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+485811,sysmon,2026-11-12T02:50:00Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485812,sysmon,2026-11-12T02:51:09Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485814,sysmon,2026-11-12T02:50:54Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485815,network,2026-11-12T02:50:54Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485816,network,2026-11-12T02:50:54Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485817,firewall,2026-11-12T02:50:54Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485818,network,2026-11-12T02:51:39Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+485831,sysmon,2026-11-12T02:50:06Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485842,sysmon,2026-11-12T02:52:31Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485843,sysmon,2026-11-12T02:53:20Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485845,sysmon,2026-11-12T02:52:50Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485884,sysmon,2026-11-12T02:53:32Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485915,sysmon,2026-11-12T02:54:17Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485916,sysmon,2026-11-12T02:54:49Z,0,harmless,,IT person troubleshooting the network on IT-LT-854
+485925,sysmon,2026-11-12T02:55:53Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485926,network,2026-11-12T02:55:53Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485927,network,2026-11-12T02:55:53Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485928,firewall,2026-11-12T02:55:53Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+485937,sysmon,2026-11-12T02:55:33Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485938,network,2026-11-12T02:55:33Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485939,network,2026-11-12T02:55:33Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485940,firewall,2026-11-12T02:55:33Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+485941,network,2026-11-12T02:56:56Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+485969,network,2026-11-12T02:57:02Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+485993,sysmon,2026-11-12T02:58:03Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485994,sysmon,2026-11-12T02:58:37Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+485995,network,2026-11-12T02:58:37Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+485996,network,2026-11-12T02:58:37Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+485997,firewall,2026-11-12T02:58:37Z,0,harmless,,New web tool status.brightpage.io opened in Chrome on MKT-PC-468
+486005,sysmon,2026-11-12T02:59:01Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486009,sysmon,2026-11-12T02:59:22Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486010,network,2026-11-12T02:59:22Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486011,network,2026-11-12T02:59:22Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486012,firewall,2026-11-12T02:59:22Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486014,sysmon,2026-11-12T02:59:27Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486015,sysmon,2026-11-12T02:59:34Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486020,sysmon,2026-11-12T02:59:53Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486052,network,2026-11-12T03:00:59Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+486055,sysmon,2026-11-12T03:01:05Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486073,sysmon,2026-11-12T03:02:21Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486074,network,2026-11-12T03:02:21Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486075,network,2026-11-12T03:02:21Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486076,firewall,2026-11-12T03:02:21Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486093,sysmon,2026-11-12T03:02:41Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486095,sysmon,2026-11-12T03:03:19Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486096,network,2026-11-12T03:03:19Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486097,network,2026-11-12T03:03:19Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486098,firewall,2026-11-12T03:03:19Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486105,network,2026-11-12T03:04:32Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+486110,sysmon,2026-11-12T03:05:11Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486111,network,2026-11-12T03:05:11Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486112,network,2026-11-12T03:05:11Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486113,firewall,2026-11-12T03:05:11Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486120,sysmon,2026-11-12T03:05:48Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486121,network,2026-11-12T03:05:48Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486122,network,2026-11-12T03:05:48Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486123,firewall,2026-11-12T03:05:48Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486133,sysmon,2026-11-12T03:05:56Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486163,sysmon,2026-11-12T03:06:35Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486177,network,2026-11-12T03:07:24Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+486191,eventlog,2026-11-12T03:07:30Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+486221,sysmon,2026-11-12T03:08:32Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486222,network,2026-11-12T03:08:32Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486223,network,2026-11-12T03:08:32Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486224,firewall,2026-11-12T03:08:32Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486239,network,2026-11-12T03:10:30Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+486258,sysmon,2026-11-12T03:11:04Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486259,network,2026-11-12T03:11:04Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486260,network,2026-11-12T03:11:04Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486261,firewall,2026-11-12T03:11:04Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486288,network,2026-11-12T03:12:00Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+486293,network,2026-11-12T03:12:26Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+486303,network,2026-11-12T03:13:01Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+486311,sysmon,2026-11-12T03:13:19Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486312,network,2026-11-12T03:13:19Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486313,network,2026-11-12T03:13:19Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486314,firewall,2026-11-12T03:13:19Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486318,sysmon,2026-11-12T03:13:35Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486338,network,2026-11-12T03:15:04Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+486366,eventlog,2026-11-12T03:16:21Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+486378,sysmon,2026-11-12T03:16:30Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486379,network,2026-11-12T03:16:30Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486380,network,2026-11-12T03:16:30Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486381,firewall,2026-11-12T03:16:30Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486387,sysmon,2026-11-12T03:16:47Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486388,network,2026-11-12T03:16:47Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486389,network,2026-11-12T03:16:47Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486390,firewall,2026-11-12T03:16:47Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486395,sysmon,2026-11-12T03:17:29Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486407,sysmon,2026-11-12T03:19:43Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486502,sysmon,2026-11-12T03:22:11Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486503,network,2026-11-12T03:22:11Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486504,network,2026-11-12T03:22:11Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486505,firewall,2026-11-12T03:22:11Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486511,sysmon,2026-11-12T03:22:19Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486520,sysmon,2026-11-12T03:23:56Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486527,sysmon,2026-11-12T03:22:40Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486528,network,2026-11-12T03:22:40Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486529,network,2026-11-12T03:22:40Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486530,firewall,2026-11-12T03:22:40Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486532,sysmon,2026-11-12T03:24:21Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486542,network,2026-11-12T03:24:22Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+486543,sysmon,2026-11-12T03:24:59Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486553,network,2026-11-12T03:25:11Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+486562,sysmon,2026-11-12T03:27:41Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486563,network,2026-11-12T03:27:41Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486564,network,2026-11-12T03:27:41Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486565,firewall,2026-11-12T03:27:41Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486575,sysmon,2026-11-12T03:30:07Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486576,network,2026-11-12T03:30:07Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486577,network,2026-11-12T03:30:07Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486578,firewall,2026-11-12T03:30:07Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486586,sysmon,2026-11-12T03:29:08Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486587,network,2026-11-12T03:29:08Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486588,network,2026-11-12T03:29:08Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486589,firewall,2026-11-12T03:29:08Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486593,network,2026-11-12T03:30:55Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+486599,network,2026-11-12T03:31:32Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+486625,sysmon,2026-11-12T03:31:44Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+486720,eventlog,2026-11-12T03:34:14Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+486756,sysmon,2026-11-12T03:36:25Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486757,network,2026-11-12T03:36:25Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486758,network,2026-11-12T03:36:25Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486759,firewall,2026-11-12T03:36:25Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486785,sysmon,2026-11-12T03:36:32Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486786,network,2026-11-12T03:36:32Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486787,network,2026-11-12T03:36:32Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486788,firewall,2026-11-12T03:36:32Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486797,sysmon,2026-11-12T03:38:29Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486798,network,2026-11-12T03:38:29Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486799,network,2026-11-12T03:38:29Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486800,firewall,2026-11-12T03:38:29Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+486807,network,2026-11-12T03:39:19Z,1,exfiltration,T1041,Files leave SRV-FILE01 in pieces no bigger than normal connections
+486820,sysmon,2026-11-12T03:39:22Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486866,sysmon,2026-11-12T03:41:43Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486896,sysmon,2026-11-12T03:43:15Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486913,sysmon,2026-11-12T03:42:52Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486914,network,2026-11-12T03:42:52Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486915,network,2026-11-12T03:42:52Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486916,firewall,2026-11-12T03:42:52Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+486928,sysmon,2026-11-12T03:43:07Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486929,network,2026-11-12T03:43:07Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486930,network,2026-11-12T03:43:07Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486931,firewall,2026-11-12T03:43:07Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+486944,sysmon,2026-11-12T03:44:53Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486949,sysmon,2026-11-12T03:45:13Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486963,network,2026-11-12T03:46:15Z,1,command and control,T1071.001,Beacon from SRV-FILE01 (quiet)
+486987,sysmon,2026-11-12T03:46:46Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487016,sysmon,2026-11-12T03:46:49Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+487017,network,2026-11-12T03:46:49Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+487018,network,2026-11-12T03:46:49Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+487019,firewall,2026-11-12T03:46:49Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+487026,sysmon,2026-11-12T03:49:29Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487033,sysmon,2026-11-12T03:49:45Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+487034,network,2026-11-12T03:49:45Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+487035,network,2026-11-12T03:49:45Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+487036,firewall,2026-11-12T03:49:45Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+487045,network,2026-11-12T03:48:39Z,1,command and control,T1071.001,Beacon from SRV-MGMT01 (quiet)
+487049,sysmon,2026-11-12T03:50:54Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+487050,network,2026-11-12T03:50:54Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+487051,network,2026-11-12T03:50:54Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+487052,firewall,2026-11-12T03:50:54Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+487058,sysmon,2026-11-12T03:51:40Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487059,eventlog,2026-11-12T03:51:49Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+487091,sysmon,2026-11-12T03:52:43Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+487092,network,2026-11-12T03:52:43Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+487093,network,2026-11-12T03:52:43Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+487094,firewall,2026-11-12T03:52:43Z,0,harmless,,Tidewrite on FIN-LT-131 talks to its vendor
+487167,sysmon,2026-11-12T03:56:57Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+487168,network,2026-11-12T03:56:57Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+487169,network,2026-11-12T03:56:57Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+487170,firewall,2026-11-12T03:56:57Z,0,harmless,,Notecove on DEV-PC-650 talks to its vendor
+487225,sysmon,2026-11-12T03:59:24Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+487226,network,2026-11-12T03:59:24Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+487227,network,2026-11-12T03:59:24Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor
+487228,firewall,2026-11-12T03:59:24Z,0,harmless,,PlanPeak on OPS-WS-710 talks to its vendor

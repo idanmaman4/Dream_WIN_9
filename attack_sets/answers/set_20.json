@@ -1,0 +1,445 @@
+{
+ "set": "set_20",
+ "attacked": true,
+ "title": "Fake update during working hours, ransomware over PsExec",
+ "level": "easy",
+ "outcome": "ransomware",
+ "summary": "Fake update during working hours, WMI between workstations, ransomware over PsExec.",
+ "attack_start": "2026-11-12T00:43:19Z",
+ "attack_records": 479,
+ "harmless_injected": 0,
+ "tick_seconds": 120,
+ "live_day_until": "2026-11-12T04:00:00Z",
+ "footholds": [
+  {
+   "host": "WKS15",
+   "hostname": "SALES-LT-718",
+   "user": "CORP\\tchen3",
+   "process": "C:\\ProgramData\\Intel\\DSA\\DSATray.exe",
+   "pid": 14331,
+   "time": "2026-11-12T00:44:25Z"
+  },
+  {
+   "host": "WKS01",
+   "hostname": "LEGAL-WS-510",
+   "user": "CORP\\svc_helpdesk",
+   "process": "C:\\Windows\\nxyvanes.exe",
+   "pid": 14225,
+   "time": "2026-11-12T01:18:11Z"
+  },
+  {
+   "host": "SRV-PRINT",
+   "hostname": "SRV-PRINT01",
+   "user": "NT AUTHORITY\\SYSTEM",
+   "process": "C:\\ProgramData\\Adobe\\ARM\\AdobeARMSvc.exe",
+   "pid": 24324,
+   "time": "2026-11-12T01:30:59Z"
+  }
+ ],
+ "c2": [
+  {
+   "value": "sync-stream74.net",
+   "kind": "domain",
+   "from_host": "WKS15",
+   "style": "web",
+   "since": "2026-11-12T00:44:25Z"
+  },
+  {
+   "value": "45.77.34.55",
+   "kind": "ip",
+   "from_host": "WKS15",
+   "style": "web",
+   "since": "2026-11-12T00:44:25Z"
+  },
+  {
+   "value": "update6.stream-push.com",
+   "kind": "domain",
+   "from_host": "WKS15",
+   "style": "web",
+   "since": "2026-11-12T00:44:25Z"
+  },
+  {
+   "value": "203.0.113.171",
+   "kind": "ip",
+   "from_host": "WKS15",
+   "style": "web",
+   "since": "2026-11-12T00:44:25Z"
+  }
+ ],
+ "persistence": [
+  {
+   "host": "WKS15",
+   "hostname": "SALES-LT-718",
+   "artifact_id": "art-4783",
+   "type": "run_key",
+   "name": "SecurityHealthTray",
+   "command": "C:\\ProgramData\\Intel\\DSA\\DSATray.exe",
+   "time": "2026-11-12T00:56:36Z"
+  },
+  {
+   "host": "SRV-PRINT",
+   "hostname": "SRV-PRINT01",
+   "artifact_id": "art-6871",
+   "type": "scheduled_task",
+   "name": "\\IT\\WingtipInventorySync",
+   "command": "C:\\ProgramData\\Adobe\\ARM\\AdobeARMSvc.exe",
+   "time": "2026-11-12T01:30:58Z"
+  }
+ ],
+ "credentials": [
+  {
+   "account": "CORP\\tchen3",
+   "tier": "user",
+   "dumped_on": "WKS15",
+   "time": "2026-11-12T01:06:46Z"
+  },
+  {
+   "account": "CORP\\svc_helpdesk",
+   "tier": "local_admin",
+   "dumped_on": "WKS15",
+   "time": "2026-11-12T01:06:46Z"
+  },
+  {
+   "account": "CORP\\Administrator",
+   "tier": "domain_admin",
+   "dumped_on": "WKS01",
+   "time": "2026-11-12T01:24:30Z"
+  }
+ ],
+ "backdoor_accounts": [],
+ "encrypted_hosts": [
+  {
+   "host": "WKS10",
+   "hostname": "QA-WS-961",
+   "time": "2026-11-12T01:43:31Z"
+  },
+  {
+   "host": "WKS12",
+   "hostname": "SUP-LT-726",
+   "time": "2026-11-12T01:44:05Z"
+  },
+  {
+   "host": "WKS03",
+   "hostname": "SUP-LT-564",
+   "time": "2026-11-12T01:44:23Z"
+  },
+  {
+   "host": "SRV-SQL",
+   "hostname": "SRV-SQL01",
+   "time": "2026-11-12T01:46:49Z"
+  },
+  {
+   "host": "WKS16",
+   "hostname": "IT-LT-141",
+   "time": "2026-11-12T01:47:20Z"
+  },
+  {
+   "host": "WKS01",
+   "hostname": "LEGAL-WS-510",
+   "time": "2026-11-12T01:49:41Z"
+  },
+  {
+   "host": "WKS23",
+   "hostname": "LEGAL-WS-996",
+   "time": "2026-11-12T01:50:05Z"
+  },
+  {
+   "host": "SRV-MGMT",
+   "hostname": "SRV-MGMT01",
+   "time": "2026-11-12T01:50:37Z"
+  },
+  {
+   "host": "SRV-WEB",
+   "hostname": "SRV-WEB01",
+   "time": "2026-11-12T01:52:45Z"
+  },
+  {
+   "host": "WKS11",
+   "hostname": "MKT-PC-134",
+   "time": "2026-11-12T01:53:14Z"
+  },
+  {
+   "host": "WKS19",
+   "hostname": "EXEC-PC-686",
+   "time": "2026-11-12T01:55:21Z"
+  },
+  {
+   "host": "SRV-FILE",
+   "hostname": "SRV-FILE01",
+   "time": "2026-11-12T01:57:45Z"
+  },
+  {
+   "host": "WKS08",
+   "hostname": "EXEC-PC-344",
+   "time": "2026-11-12T01:58:00Z"
+  },
+  {
+   "host": "WKS05",
+   "hostname": "FIN-LT-168",
+   "time": "2026-11-12T01:58:21Z"
+  },
+  {
+   "host": "WKS17",
+   "hostname": "OPS-WS-567",
+   "time": "2026-11-12T02:01:44Z"
+  },
+  {
+   "host": "WKS14",
+   "hostname": "DEV-PC-988",
+   "time": "2026-11-12T02:02:10Z"
+  },
+  {
+   "host": "WKS13",
+   "hostname": "DEV-PC-51",
+   "time": "2026-11-12T02:02:31Z"
+  },
+  {
+   "host": "WKS21",
+   "hostname": "MKT-PC-385",
+   "time": "2026-11-12T02:04:51Z"
+  }
+ ],
+ "harmless_changes": [],
+ "stages": [
+  {
+   "stage": "initial access",
+   "technique": "T1189",
+   "what": "Fake update downloaded in Chrome and run by CORP\\tchen3",
+   "first": "2026-11-12T00:43:19Z",
+   "last": "2026-11-12T00:44:12Z",
+   "records": 2
+  },
+  {
+   "stage": "execution",
+   "technique": "T1059.007",
+   "what": "The script pulls and starts the implant",
+   "first": "2026-11-12T00:44:14Z",
+   "last": "2026-11-12T00:44:25Z",
+   "records": 7
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from SALES-LT-718 (web)",
+   "first": "2026-11-12T00:44:56Z",
+   "last": "2026-11-12T03:52:46Z",
+   "records": 100
+  },
+  {
+   "stage": "discovery",
+   "technique": "T1087/T1018/T1482",
+   "what": "Reconnaissance commands on SALES-LT-718",
+   "first": "2026-11-12T00:48:25Z",
+   "last": "2026-11-12T00:50:02Z",
+   "records": 6
+  },
+  {
+   "stage": "persistence",
+   "technique": "T1547.001",
+   "what": "Run key SecurityHealthTray on SALES-LT-718",
+   "first": "2026-11-12T00:56:36Z",
+   "last": "2026-11-12T00:56:36Z",
+   "records": 1
+  },
+  {
+   "stage": "credential access",
+   "technique": "T1003.001",
+   "what": "Passwords taken from SALES-LT-718: CORP\\tchen3, CORP\\svc_helpdesk",
+   "first": "2026-11-12T01:06:42Z",
+   "last": "2026-11-12T01:06:46Z",
+   "records": 3
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1047",
+   "what": "SALES-LT-718 to LEGAL-WS-510 as CORP\\svc_helpdesk (wmi)",
+   "first": "2026-11-12T01:17:47Z",
+   "last": "2026-11-12T01:18:11Z",
+   "records": 7
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from LEGAL-WS-510 (web)",
+   "first": "2026-11-12T01:19:01Z",
+   "last": "2026-11-12T03:54:02Z",
+   "records": 88
+  },
+  {
+   "stage": "credential access",
+   "technique": "T1003.001",
+   "what": "Passwords taken from LEGAL-WS-510: CORP\\Administrator",
+   "first": "2026-11-12T01:24:30Z",
+   "last": "2026-11-12T01:24:30Z",
+   "records": 1
+  },
+  {
+   "stage": "lateral movement",
+   "technique": "T1053.005/T1021.002",
+   "what": "LEGAL-WS-510 to SRV-PRINT01 as CORP\\Administrator (task)",
+   "first": "2026-11-12T01:30:31Z",
+   "last": "2026-11-12T01:30:59Z",
+   "records": 8
+  },
+  {
+   "stage": "command and control",
+   "technique": "T1071.001",
+   "what": "Beacon from SRV-PRINT01 (web)",
+   "first": "2026-11-12T01:31:45Z",
+   "last": "2026-11-12T03:57:45Z",
+   "records": 68
+  },
+  {
+   "stage": "defense evasion",
+   "technique": "T1562.001/T1070.001",
+   "what": "Protection weakened on SRV-PRINT01",
+   "first": "2026-11-12T01:35:26Z",
+   "last": "2026-11-12T01:35:46Z",
+   "records": 2
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on QA-WS-961",
+   "first": "2026-11-12T01:43:19Z",
+   "last": "2026-11-12T01:43:31Z",
+   "records": 12
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on SUP-LT-726",
+   "first": "2026-11-12T01:43:58Z",
+   "last": "2026-11-12T01:44:05Z",
+   "records": 9
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on SUP-LT-564",
+   "first": "2026-11-12T01:44:11Z",
+   "last": "2026-11-12T01:44:23Z",
+   "records": 9
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on SRV-SQL01",
+   "first": "2026-11-12T01:46:37Z",
+   "last": "2026-11-12T01:46:49Z",
+   "records": 11
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on IT-LT-141",
+   "first": "2026-11-12T01:47:09Z",
+   "last": "2026-11-12T01:47:20Z",
+   "records": 10
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on LEGAL-WS-510",
+   "first": "2026-11-12T01:49:29Z",
+   "last": "2026-11-12T01:49:41Z",
+   "records": 12
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on LEGAL-WS-996",
+   "first": "2026-11-12T01:49:52Z",
+   "last": "2026-11-12T01:50:05Z",
+   "records": 10
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on SRV-MGMT01",
+   "first": "2026-11-12T01:50:28Z",
+   "last": "2026-11-12T01:50:37Z",
+   "records": 10
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on SRV-WEB01",
+   "first": "2026-11-12T01:52:38Z",
+   "last": "2026-11-12T01:52:45Z",
+   "records": 10
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on MKT-PC-134",
+   "first": "2026-11-12T01:52:58Z",
+   "last": "2026-11-12T01:53:14Z",
+   "records": 12
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on EXEC-PC-686",
+   "first": "2026-11-12T01:55:08Z",
+   "last": "2026-11-12T01:55:21Z",
+   "records": 12
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on SRV-FILE01",
+   "first": "2026-11-12T01:57:32Z",
+   "last": "2026-11-12T01:57:45Z",
+   "records": 10
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on EXEC-PC-344",
+   "first": "2026-11-12T01:57:52Z",
+   "last": "2026-11-12T01:58:00Z",
+   "records": 10
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on FIN-LT-168",
+   "first": "2026-11-12T01:58:05Z",
+   "last": "2026-11-12T01:58:21Z",
+   "records": 10
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on OPS-WS-567",
+   "first": "2026-11-12T02:01:34Z",
+   "last": "2026-11-12T02:01:44Z",
+   "records": 9
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on DEV-PC-988",
+   "first": "2026-11-12T02:02:02Z",
+   "last": "2026-11-12T02:02:10Z",
+   "records": 9
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on DEV-PC-51",
+   "first": "2026-11-12T02:02:21Z",
+   "last": "2026-11-12T02:02:31Z",
+   "records": 10
+  },
+  {
+   "stage": "impact",
+   "technique": "T1486",
+   "what": "Files encrypted on MKT-PC-385",
+   "first": "2026-11-12T02:04:37Z",
+   "last": "2026-11-12T02:04:51Z",
+   "records": 11
+  }
+ ]
+}

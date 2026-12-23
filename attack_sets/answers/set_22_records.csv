@@ -1,0 +1,950 @@
+﻿_id,file,timestamp,attacker,stage,technique,what
+482976,sysmon,2026-11-12T00:06:20Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+482994,eventlog,2026-11-12T00:07:11Z,0,harmless,,Ordinary task record borrowed from the baseline week
+483150,sysmon,2026-11-12T00:07:38Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483272,sysmon,2026-11-12T00:11:25Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483464,sysmon,2026-11-12T00:12:37Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+483664,sysmon,2026-11-12T00:14:51Z,0,harmless,,Ordinary process record borrowed from the baseline week
+483883,sysmon,2026-11-12T00:17:43Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484245,sysmon,2026-11-12T00:20:07Z,0,harmless,,Ordinary process record borrowed from the baseline week
+484626,sysmon,2026-11-12T00:22:50Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+484807,eventlog,2026-11-12T00:22:58Z,0,harmless,,Mistyped passwords on EXEC-PC-593
+484808,eventlog,2026-11-12T00:23:59Z,0,harmless,,Mistyped passwords on EXEC-PC-593
+484849,sysmon,2026-11-12T00:25:22Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485003,eventlog,2026-11-12T00:25:01Z,0,harmless,,Mistyped passwords on EXEC-PC-593
+485042,sysmon,2026-11-12T00:27:03Z,0,harmless,,CORP\ngarcia2 installs Tidewrite
+485043,network,2026-11-12T00:27:03Z,0,harmless,,CORP\ngarcia2 installs Tidewrite
+485044,sysmon,2026-11-12T00:27:04Z,0,harmless,,CORP\ngarcia2 installs Tidewrite
+485045,network,2026-11-12T00:27:04Z,0,harmless,,CORP\ngarcia2 installs Tidewrite
+485046,firewall,2026-11-12T00:27:04Z,0,harmless,,CORP\ngarcia2 installs Tidewrite
+485047,sysmon,2026-11-12T00:27:11Z,0,harmless,,CORP\ngarcia2 installs Tidewrite
+485164,sysmon,2026-11-12T00:28:07Z,0,harmless,,CORP\ngarcia2 installs Tidewrite
+485165,sysmon,2026-11-12T00:28:19Z,0,harmless,,CORP\ngarcia2 installs Tidewrite
+485166,sysmon,2026-11-12T00:28:20Z,0,harmless,,CORP\ngarcia2 installs Tidewrite
+485167,sysmon,2026-11-12T00:28:25Z,0,harmless,,CORP\ngarcia2 installs Tidewrite
+485418,sysmon,2026-11-12T00:28:45Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+485419,network,2026-11-12T00:28:45Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+485420,network,2026-11-12T00:28:45Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+485421,firewall,2026-11-12T00:28:45Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+485443,sysmon,2026-11-12T00:30:37Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485515,sysmon,2026-11-12T00:30:49Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+485825,sysmon,2026-11-12T00:34:30Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+485826,network,2026-11-12T00:34:30Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+485827,network,2026-11-12T00:34:30Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+485828,firewall,2026-11-12T00:34:30Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+485835,sysmon,2026-11-12T00:34:36Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485867,sysmon,2026-11-12T00:34:39Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485921,sysmon,2026-11-12T00:35:02Z,0,harmless,,Ordinary process record borrowed from the baseline week
+485923,sysmon,2026-11-12T00:35:39Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+485924,network,2026-11-12T00:35:39Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+485925,network,2026-11-12T00:35:39Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+485926,firewall,2026-11-12T00:35:39Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+486015,network,2026-11-12T00:37:37Z,0,harmless,,Administrator installs a support agent on SALES-LT-479
+486016,eventlog,2026-11-12T00:37:37Z,0,harmless,,Administrator installs a support agent on SALES-LT-479
+486017,eventlog,2026-11-12T00:37:37Z,0,harmless,,Administrator installs a support agent on SALES-LT-479
+486018,sysmon,2026-11-12T00:37:37Z,0,harmless,,Administrator installs a support agent on SALES-LT-479
+486166,eventlog,2026-11-12T00:38:04Z,0,harmless,,Administrator installs a support agent on SALES-LT-479
+486167,sysmon,2026-11-12T00:38:04Z,0,harmless,,Administrator installs a support agent on SALES-LT-479
+486283,sysmon,2026-11-12T00:38:35Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+486284,network,2026-11-12T00:38:35Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+486285,network,2026-11-12T00:38:35Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+486286,firewall,2026-11-12T00:38:35Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+486295,sysmon,2026-11-12T00:38:38Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486373,sysmon,2026-11-12T00:39:23Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486404,sysmon,2026-11-12T00:41:02Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+486405,network,2026-11-12T00:41:02Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+486406,network,2026-11-12T00:41:02Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+486407,firewall,2026-11-12T00:41:02Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+486509,network,2026-11-12T00:41:09Z,0,harmless,,Administrator installs a support agent on IT-LT-537
+486510,eventlog,2026-11-12T00:41:09Z,0,harmless,,Administrator installs a support agent on IT-LT-537
+486511,eventlog,2026-11-12T00:41:09Z,0,harmless,,Administrator installs a support agent on IT-LT-537
+486512,sysmon,2026-11-12T00:41:09Z,0,harmless,,Administrator installs a support agent on IT-LT-537
+486513,eventlog,2026-11-12T00:41:45Z,0,harmless,,Administrator installs a support agent on IT-LT-537
+486514,sysmon,2026-11-12T00:41:45Z,0,harmless,,Administrator installs a support agent on IT-LT-537
+486582,sysmon,2026-11-12T00:41:54Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+486583,network,2026-11-12T00:41:54Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+486584,network,2026-11-12T00:41:54Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+486585,firewall,2026-11-12T00:41:54Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+486588,sysmon,2026-11-12T00:41:59Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+486589,network,2026-11-12T00:41:59Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+486590,network,2026-11-12T00:41:59Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+486591,firewall,2026-11-12T00:41:59Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+486668,sysmon,2026-11-12T00:42:51Z,0,harmless,,Ordinary process record borrowed from the baseline week
+486975,sysmon,2026-11-12T00:44:02Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+486976,network,2026-11-12T00:44:02Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+486977,network,2026-11-12T00:44:02Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+486978,firewall,2026-11-12T00:44:02Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+486988,sysmon,2026-11-12T00:45:14Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+487054,sysmon,2026-11-12T00:45:43Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487117,sysmon,2026-11-12T00:46:41Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+487118,network,2026-11-12T00:46:41Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+487119,network,2026-11-12T00:46:41Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+487120,firewall,2026-11-12T00:46:41Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+487159,sysmon,2026-11-12T00:46:43Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487243,sysmon,2026-11-12T00:46:47Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487292,sysmon,2026-11-12T00:47:04Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+487293,network,2026-11-12T00:47:04Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+487294,network,2026-11-12T00:47:04Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+487295,firewall,2026-11-12T00:47:04Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+487314,sysmon,2026-11-12T00:47:09Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+487315,network,2026-11-12T00:47:09Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+487316,network,2026-11-12T00:47:09Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+487317,firewall,2026-11-12T00:47:09Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+487319,network,2026-11-12T00:47:45Z,0,harmless,,Administrator installs a support agent on EXEC-PC-219
+487320,eventlog,2026-11-12T00:47:45Z,0,harmless,,Administrator installs a support agent on EXEC-PC-219
+487321,eventlog,2026-11-12T00:47:45Z,0,harmless,,Administrator installs a support agent on EXEC-PC-219
+487322,sysmon,2026-11-12T00:47:45Z,0,harmless,,Administrator installs a support agent on EXEC-PC-219
+487323,eventlog,2026-11-12T00:47:52Z,0,harmless,,Administrator installs a support agent on EXEC-PC-219
+487324,sysmon,2026-11-12T00:47:52Z,0,harmless,,Administrator installs a support agent on EXEC-PC-219
+487391,network,2026-11-12T00:46:03Z,0,harmless,,Administrator installs a support agent on QA-WS-915
+487392,eventlog,2026-11-12T00:46:03Z,0,harmless,,Administrator installs a support agent on QA-WS-915
+487393,eventlog,2026-11-12T00:46:03Z,0,harmless,,Administrator installs a support agent on QA-WS-915
+487394,sysmon,2026-11-12T00:46:03Z,0,harmless,,Administrator installs a support agent on QA-WS-915
+487395,eventlog,2026-11-12T00:46:25Z,0,harmless,,Administrator installs a support agent on QA-WS-915
+487396,sysmon,2026-11-12T00:46:25Z,0,harmless,,Administrator installs a support agent on QA-WS-915
+487410,sysmon,2026-11-12T00:48:02Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+487411,network,2026-11-12T00:48:02Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+487412,network,2026-11-12T00:48:02Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+487413,firewall,2026-11-12T00:48:02Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+487459,sysmon,2026-11-12T00:48:10Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+487460,network,2026-11-12T00:48:10Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+487461,network,2026-11-12T00:48:10Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+487462,firewall,2026-11-12T00:48:10Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+487744,sysmon,2026-11-12T00:51:37Z,0,harmless,,Ordinary process record borrowed from the baseline week
+487800,network,2026-11-12T00:52:06Z,0,harmless,,Administrator installs a support agent on MKT-PC-634
+487801,eventlog,2026-11-12T00:52:06Z,0,harmless,,Administrator installs a support agent on MKT-PC-634
+487802,eventlog,2026-11-12T00:52:06Z,0,harmless,,Administrator installs a support agent on MKT-PC-634
+487803,sysmon,2026-11-12T00:52:06Z,0,harmless,,Administrator installs a support agent on MKT-PC-634
+487804,eventlog,2026-11-12T00:52:29Z,0,harmless,,Administrator installs a support agent on MKT-PC-634
+487805,sysmon,2026-11-12T00:52:29Z,0,harmless,,Administrator installs a support agent on MKT-PC-634
+487855,sysmon,2026-11-12T00:52:17Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+487911,sysmon,2026-11-12T00:52:45Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+487912,network,2026-11-12T00:52:45Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+487913,network,2026-11-12T00:52:45Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+487914,firewall,2026-11-12T00:52:45Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+487920,sysmon,2026-11-12T00:52:49Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+487921,network,2026-11-12T00:52:49Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+487922,network,2026-11-12T00:52:49Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+487923,firewall,2026-11-12T00:52:49Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+487943,sysmon,2026-11-12T00:54:13Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+487944,network,2026-11-12T00:54:13Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+487945,network,2026-11-12T00:54:13Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+487946,firewall,2026-11-12T00:54:13Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+488044,network,2026-11-12T00:55:56Z,0,harmless,,Administrator installs a support agent on ENG-PC-660
+488045,eventlog,2026-11-12T00:55:56Z,0,harmless,,Administrator installs a support agent on ENG-PC-660
+488046,eventlog,2026-11-12T00:55:56Z,0,harmless,,Administrator installs a support agent on ENG-PC-660
+488047,sysmon,2026-11-12T00:55:56Z,0,harmless,,Administrator installs a support agent on ENG-PC-660
+488186,eventlog,2026-11-12T00:56:11Z,0,harmless,,Administrator installs a support agent on ENG-PC-660
+488187,sysmon,2026-11-12T00:56:11Z,0,harmless,,Administrator installs a support agent on ENG-PC-660
+488189,sysmon,2026-11-12T00:56:12Z,0,harmless,,Ordinary process record borrowed from the baseline week
+488215,sysmon,2026-11-12T00:56:46Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+488216,network,2026-11-12T00:56:46Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+488217,network,2026-11-12T00:56:46Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+488218,firewall,2026-11-12T00:56:46Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+488241,sysmon,2026-11-12T00:57:13Z,0,harmless,,Ordinary process record borrowed from the baseline week
+488270,sysmon,2026-11-12T00:57:13Z,0,harmless,,Ordinary process record borrowed from the baseline week
+488307,sysmon,2026-11-12T00:57:29Z,0,harmless,,Ordinary process record borrowed from the baseline week
+488382,sysmon,2026-11-12T00:58:32Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+488383,network,2026-11-12T00:58:32Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+488384,network,2026-11-12T00:58:32Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+488385,firewall,2026-11-12T00:58:32Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+488401,sysmon,2026-11-12T00:59:07Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+488402,network,2026-11-12T00:59:07Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+488403,network,2026-11-12T00:59:07Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+488404,firewall,2026-11-12T00:59:07Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+488412,sysmon,2026-11-12T00:59:08Z,0,harmless,,Ordinary process record borrowed from the baseline week
+488519,sysmon,2026-11-12T00:59:23Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+488520,network,2026-11-12T00:59:23Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+488521,network,2026-11-12T00:59:23Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+488522,firewall,2026-11-12T00:59:23Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+488533,sysmon,2026-11-12T00:59:30Z,0,harmless,,Ordinary process record borrowed from the baseline week
+488576,eventlog,2026-11-12T01:00:15Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+488600,sysmon,2026-11-12T01:00:31Z,0,harmless,,Ordinary process record borrowed from the baseline week
+488749,sysmon,2026-11-12T01:01:21Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+488750,network,2026-11-12T01:01:21Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+488751,network,2026-11-12T01:01:21Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+488752,firewall,2026-11-12T01:01:21Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+488845,sysmon,2026-11-12T01:02:00Z,0,harmless,,Ordinary process record borrowed from the baseline week
+488890,sysmon,2026-11-12T01:02:14Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+488891,network,2026-11-12T01:02:14Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+488892,network,2026-11-12T01:02:14Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+488893,firewall,2026-11-12T01:02:14Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+488904,sysmon,2026-11-12T01:02:24Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+488922,sysmon,2026-11-12T01:03:16Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+488923,network,2026-11-12T01:03:16Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+488924,network,2026-11-12T01:03:16Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+488925,firewall,2026-11-12T01:03:16Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+488956,eventlog,2026-11-12T01:03:16Z,0,harmless,,Ordinary task record borrowed from the baseline week
+489032,sysmon,2026-11-12T01:04:40Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+489033,network,2026-11-12T01:04:40Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+489034,network,2026-11-12T01:04:40Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+489035,firewall,2026-11-12T01:04:40Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+489156,eventlog,2026-11-12T01:05:00Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+489157,eventlog,2026-11-12T01:05:00Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+489158,eventlog,2026-11-12T01:05:00Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+489194,sysmon,2026-11-12T01:05:56Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+489195,network,2026-11-12T01:05:56Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+489196,network,2026-11-12T01:05:56Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+489197,firewall,2026-11-12T01:05:56Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+489231,sysmon,2026-11-12T01:06:25Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+489232,sysmon,2026-11-12T01:07:13Z,0,harmless,,Administrator maintenance on SRV-PRINT01
+489320,eventlog,2026-11-12T01:06:37Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+489447,sysmon,2026-11-12T01:08:42Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+489448,network,2026-11-12T01:08:42Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+489449,network,2026-11-12T01:08:42Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+489450,firewall,2026-11-12T01:08:42Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+489570,sysmon,2026-11-12T01:09:10Z,0,harmless,,Ordinary process record borrowed from the baseline week
+489592,sysmon,2026-11-12T01:09:30Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+489593,network,2026-11-12T01:09:30Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+489594,network,2026-11-12T01:09:30Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+489595,firewall,2026-11-12T01:09:30Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+489691,sysmon,2026-11-12T01:10:19Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+489692,network,2026-11-12T01:10:19Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+489693,network,2026-11-12T01:10:19Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+489694,firewall,2026-11-12T01:10:19Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+489799,sysmon,2026-11-12T01:10:56Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+489800,network,2026-11-12T01:10:56Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+489801,network,2026-11-12T01:10:56Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+489802,firewall,2026-11-12T01:10:56Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+489919,sysmon,2026-11-12T01:10:07Z,0,harmless,,Ordinary process record borrowed from the baseline week
+489978,sysmon,2026-11-12T01:12:12Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+489979,network,2026-11-12T01:12:12Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+489980,network,2026-11-12T01:12:12Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+489981,firewall,2026-11-12T01:12:12Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+490013,sysmon,2026-11-12T01:12:18Z,0,harmless,,Ordinary process record borrowed from the baseline week
+490061,sysmon,2026-11-12T01:12:22Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+490062,network,2026-11-12T01:12:22Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+490063,network,2026-11-12T01:12:22Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+490064,firewall,2026-11-12T01:12:22Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+490111,sysmon,2026-11-12T01:14:02Z,0,harmless,,CORP\tchen2 installs Clipnest
+490112,network,2026-11-12T01:14:02Z,0,harmless,,CORP\tchen2 installs Clipnest
+490113,sysmon,2026-11-12T01:14:03Z,0,harmless,,CORP\tchen2 installs Clipnest
+490114,network,2026-11-12T01:14:03Z,0,harmless,,CORP\tchen2 installs Clipnest
+490115,firewall,2026-11-12T01:14:03Z,0,harmless,,CORP\tchen2 installs Clipnest
+490116,sysmon,2026-11-12T01:14:08Z,0,harmless,,CORP\tchen2 installs Clipnest
+490117,sysmon,2026-11-12T01:14:41Z,0,harmless,,CORP\tchen2 installs Clipnest
+490118,sysmon,2026-11-12T01:14:49Z,0,harmless,,CORP\tchen2 installs Clipnest
+490119,sysmon,2026-11-12T01:14:50Z,0,harmless,,CORP\tchen2 installs Clipnest
+490120,sysmon,2026-11-12T01:14:53Z,0,harmless,,CORP\tchen2 installs Clipnest
+490125,sysmon,2026-11-12T01:14:41Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+490126,network,2026-11-12T01:14:41Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+490127,network,2026-11-12T01:14:41Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+490128,firewall,2026-11-12T01:14:41Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+490243,eventlog,2026-11-12T01:14:49Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+490247,sysmon,2026-11-12T01:15:01Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+490248,network,2026-11-12T01:15:01Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+490249,network,2026-11-12T01:15:01Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+490250,firewall,2026-11-12T01:15:01Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+490254,sysmon,2026-11-12T01:15:13Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+490255,network,2026-11-12T01:15:13Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+490256,network,2026-11-12T01:15:13Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+490257,firewall,2026-11-12T01:15:13Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+490263,sysmon,2026-11-12T01:15:38Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+490341,sysmon,2026-11-12T01:16:20Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+490342,network,2026-11-12T01:16:20Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+490343,network,2026-11-12T01:16:20Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+490344,firewall,2026-11-12T01:16:20Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+490444,sysmon,2026-11-12T01:16:27Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+490445,network,2026-11-12T01:16:27Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+490446,network,2026-11-12T01:16:27Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+490447,firewall,2026-11-12T01:16:27Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+490462,eventlog,2026-11-12T01:16:31Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+490563,sysmon,2026-11-12T01:16:42Z,0,harmless,,Ordinary process record borrowed from the baseline week
+490624,eventlog,2026-11-12T01:18:30Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+490687,eventlog,2026-11-12T01:19:08Z,0,harmless,,Administrator maintenance on SRV-FILE01
+490688,eventlog,2026-11-12T01:19:08Z,0,harmless,,Administrator maintenance on SRV-FILE01
+490689,eventlog,2026-11-12T01:19:08Z,0,harmless,,Administrator maintenance on SRV-FILE01
+490690,sysmon,2026-11-12T01:19:45Z,0,harmless,,Administrator maintenance on SRV-FILE01
+490747,sysmon,2026-11-12T01:19:23Z,0,harmless,,Ordinary process record borrowed from the baseline week
+490790,sysmon,2026-11-12T01:20:35Z,0,harmless,,Administrator maintenance on SRV-FILE01
+490858,sysmon,2026-11-12T01:20:49Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+490859,network,2026-11-12T01:20:49Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+490860,network,2026-11-12T01:20:49Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+490861,firewall,2026-11-12T01:20:49Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+490929,sysmon,2026-11-12T01:20:50Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+490930,network,2026-11-12T01:20:50Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+490931,network,2026-11-12T01:20:50Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+490932,firewall,2026-11-12T01:20:50Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+490944,sysmon,2026-11-12T01:20:52Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+490945,network,2026-11-12T01:20:52Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+490946,network,2026-11-12T01:20:52Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+490947,firewall,2026-11-12T01:20:52Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+490953,sysmon,2026-11-12T01:20:57Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+490954,network,2026-11-12T01:20:57Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+490955,network,2026-11-12T01:20:57Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+490956,firewall,2026-11-12T01:20:57Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+490960,sysmon,2026-11-12T01:21:51Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+490961,network,2026-11-12T01:21:51Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+490962,network,2026-11-12T01:21:51Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+490963,firewall,2026-11-12T01:21:51Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+490985,eventlog,2026-11-12T01:22:01Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+491091,sysmon,2026-11-12T01:22:20Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+491092,network,2026-11-12T01:22:20Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+491093,network,2026-11-12T01:22:20Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+491094,firewall,2026-11-12T01:22:20Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+491131,sysmon,2026-11-12T01:23:20Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+491132,network,2026-11-12T01:23:20Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+491133,network,2026-11-12T01:23:20Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+491134,firewall,2026-11-12T01:23:20Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+491176,sysmon,2026-11-12T01:23:38Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+491177,network,2026-11-12T01:23:38Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+491178,network,2026-11-12T01:23:38Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+491179,firewall,2026-11-12T01:23:38Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+491286,sysmon,2026-11-12T01:25:33Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+491287,network,2026-11-12T01:25:33Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+491288,network,2026-11-12T01:25:33Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+491289,firewall,2026-11-12T01:25:33Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+491314,eventlog,2026-11-12T01:25:46Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+491412,eventlog,2026-11-12T01:27:36Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+491413,eventlog,2026-11-12T01:27:36Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+491414,eventlog,2026-11-12T01:27:36Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+491548,sysmon,2026-11-12T01:28:19Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+491549,sysmon,2026-11-12T01:28:29Z,0,harmless,,Administrator maintenance on SRV-MGMT01
+491589,sysmon,2026-11-12T01:28:20Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+491590,network,2026-11-12T01:28:20Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+491591,network,2026-11-12T01:28:20Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+491592,firewall,2026-11-12T01:28:20Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+491612,sysmon,2026-11-12T01:28:21Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+491613,network,2026-11-12T01:28:21Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+491614,network,2026-11-12T01:28:21Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+491615,firewall,2026-11-12T01:28:21Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+491651,eventlog,2026-11-12T01:28:31Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+491711,sysmon,2026-11-12T01:29:59Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+491712,network,2026-11-12T01:29:59Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+491713,network,2026-11-12T01:29:59Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+491714,firewall,2026-11-12T01:29:59Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+491904,eventlog,2026-11-12T01:31:19Z,0,harmless,,Mistyped passwords on OPS-WS-55
+491941,sysmon,2026-11-12T01:30:23Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+491942,network,2026-11-12T01:30:23Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+491943,network,2026-11-12T01:30:23Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+491944,firewall,2026-11-12T01:30:23Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+491949,eventlog,2026-11-12T01:32:14Z,0,harmless,,Mistyped passwords on OPS-WS-55
+492014,sysmon,2026-11-12T01:32:26Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+492024,sysmon,2026-11-12T01:32:27Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+492025,network,2026-11-12T01:32:27Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+492026,network,2026-11-12T01:32:27Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+492027,firewall,2026-11-12T01:32:27Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+492094,sysmon,2026-11-12T01:32:39Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+492095,network,2026-11-12T01:32:39Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+492096,network,2026-11-12T01:32:39Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+492097,firewall,2026-11-12T01:32:39Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+492120,sysmon,2026-11-12T01:33:12Z,0,harmless,,Ordinary process record borrowed from the baseline week
+492163,sysmon,2026-11-12T01:33:34Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+492164,network,2026-11-12T01:33:34Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+492165,network,2026-11-12T01:33:34Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+492166,firewall,2026-11-12T01:33:34Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+492284,sysmon,2026-11-12T01:34:23Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+492285,network,2026-11-12T01:34:23Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+492286,network,2026-11-12T01:34:23Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+492287,firewall,2026-11-12T01:34:23Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+492349,sysmon,2026-11-12T01:34:48Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+492350,network,2026-11-12T01:34:48Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+492351,network,2026-11-12T01:34:48Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+492352,firewall,2026-11-12T01:34:48Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+492358,sysmon,2026-11-12T01:35:33Z,0,harmless,,Ordinary process record borrowed from the baseline week
+492368,eventlog,2026-11-12T01:36:06Z,0,harmless,,Administrator maintenance on SRV-WEB01
+492369,eventlog,2026-11-12T01:36:06Z,0,harmless,,Administrator maintenance on SRV-WEB01
+492370,eventlog,2026-11-12T01:36:06Z,0,harmless,,Administrator maintenance on SRV-WEB01
+492371,sysmon,2026-11-12T01:37:21Z,0,harmless,,Administrator maintenance on SRV-WEB01
+492443,sysmon,2026-11-12T01:37:14Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+492444,network,2026-11-12T01:37:14Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+492445,network,2026-11-12T01:37:14Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+492446,firewall,2026-11-12T01:37:14Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+492497,sysmon,2026-11-12T01:37:18Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+492519,sysmon,2026-11-12T01:37:30Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+492520,network,2026-11-12T01:37:30Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+492521,network,2026-11-12T01:37:30Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+492522,firewall,2026-11-12T01:37:30Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+492648,sysmon,2026-11-12T01:38:16Z,0,harmless,,Administrator maintenance on SRV-WEB01
+492655,sysmon,2026-11-12T01:38:19Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+492656,network,2026-11-12T01:38:19Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+492657,network,2026-11-12T01:38:19Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+492658,firewall,2026-11-12T01:38:19Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+492725,sysmon,2026-11-12T01:38:22Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+492726,network,2026-11-12T01:38:22Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+492727,network,2026-11-12T01:38:22Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+492728,firewall,2026-11-12T01:38:22Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+492739,sysmon,2026-11-12T01:39:15Z,0,harmless,,Ordinary process record borrowed from the baseline week
+492914,sysmon,2026-11-12T01:40:43Z,0,harmless,,Ordinary process record borrowed from the baseline week
+492947,sysmon,2026-11-12T01:41:32Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+492948,network,2026-11-12T01:41:32Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+492949,network,2026-11-12T01:41:32Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+492950,firewall,2026-11-12T01:41:32Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+492995,sysmon,2026-11-12T01:41:50Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+492996,network,2026-11-12T01:41:50Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+492997,network,2026-11-12T01:41:50Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+492998,firewall,2026-11-12T01:41:50Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+492999,sysmon,2026-11-12T01:41:51Z,0,harmless,,Ordinary process record borrowed from the baseline week
+493089,sysmon,2026-11-12T01:41:34Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+493090,network,2026-11-12T01:41:34Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+493091,network,2026-11-12T01:41:34Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+493092,firewall,2026-11-12T01:41:34Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+493202,eventlog,2026-11-12T01:42:36Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+493215,sysmon,2026-11-12T01:42:53Z,0,harmless,,Ordinary process record borrowed from the baseline week
+493226,sysmon,2026-11-12T01:43:57Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+493227,network,2026-11-12T01:43:57Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+493228,network,2026-11-12T01:43:57Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+493229,firewall,2026-11-12T01:43:57Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+493280,sysmon,2026-11-12T01:44:35Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+493281,network,2026-11-12T01:44:35Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+493282,network,2026-11-12T01:44:35Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+493283,firewall,2026-11-12T01:44:35Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+493349,sysmon,2026-11-12T01:45:00Z,0,harmless,,IT person troubleshooting the network on FIN-LT-602
+493350,sysmon,2026-11-12T01:45:28Z,0,harmless,,IT person troubleshooting the network on FIN-LT-602
+493398,sysmon,2026-11-12T01:45:45Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+493399,network,2026-11-12T01:45:45Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+493400,network,2026-11-12T01:45:45Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+493401,firewall,2026-11-12T01:45:45Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+493486,sysmon,2026-11-12T01:46:32Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+493487,network,2026-11-12T01:46:32Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+493488,network,2026-11-12T01:46:32Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+493489,firewall,2026-11-12T01:46:32Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+493538,sysmon,2026-11-12T01:46:37Z,0,harmless,,IT person troubleshooting the network on FIN-LT-602
+493539,sysmon,2026-11-12T01:47:57Z,0,harmless,,IT person troubleshooting the network on FIN-LT-602
+493589,sysmon,2026-11-12T01:46:50Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+493590,network,2026-11-12T01:46:50Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+493591,network,2026-11-12T01:46:50Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+493592,firewall,2026-11-12T01:46:50Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+493629,sysmon,2026-11-12T01:47:48Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+493630,network,2026-11-12T01:47:48Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+493631,network,2026-11-12T01:47:48Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+493632,firewall,2026-11-12T01:47:48Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+493768,sysmon,2026-11-12T01:46:12Z,0,harmless,,Ordinary process record borrowed from the baseline week
+493773,sysmon,2026-11-12T01:48:52Z,0,harmless,,IT person troubleshooting the network on FIN-LT-602
+493774,sysmon,2026-11-12T01:49:31Z,0,harmless,,IT person troubleshooting the network on FIN-LT-602
+493812,sysmon,2026-11-12T01:49:00Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+493813,network,2026-11-12T01:49:00Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+493814,network,2026-11-12T01:49:00Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+493815,firewall,2026-11-12T01:49:00Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+493861,sysmon,2026-11-12T01:49:22Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+493862,network,2026-11-12T01:49:22Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+493863,network,2026-11-12T01:49:22Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+493864,firewall,2026-11-12T01:49:22Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+493931,sysmon,2026-11-12T01:50:20Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+493932,network,2026-11-12T01:50:20Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+493933,network,2026-11-12T01:50:20Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+493934,firewall,2026-11-12T01:50:20Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+493966,sysmon,2026-11-12T01:50:59Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+493967,network,2026-11-12T01:50:59Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+493968,network,2026-11-12T01:50:59Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+493969,firewall,2026-11-12T01:50:59Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+494142,sysmon,2026-11-12T01:50:34Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+494143,network,2026-11-12T01:50:34Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+494144,network,2026-11-12T01:50:34Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+494145,firewall,2026-11-12T01:50:34Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on IT-LT-736
+494163,sysmon,2026-11-12T01:53:58Z,0,harmless,,Ordinary process record borrowed from the baseline week
+494353,sysmon,2026-11-12T01:54:05Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+494354,network,2026-11-12T01:54:05Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+494355,network,2026-11-12T01:54:05Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+494356,firewall,2026-11-12T01:54:05Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+494373,sysmon,2026-11-12T01:54:06Z,0,harmless,,Ordinary process record borrowed from the baseline week
+494451,sysmon,2026-11-12T01:54:55Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+494452,network,2026-11-12T01:54:55Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+494453,network,2026-11-12T01:54:55Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+494454,firewall,2026-11-12T01:54:55Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+494503,sysmon,2026-11-12T01:55:00Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+494504,network,2026-11-12T01:55:00Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+494505,network,2026-11-12T01:55:00Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+494506,firewall,2026-11-12T01:55:00Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+494582,eventlog,2026-11-12T01:56:19Z,0,harmless,,Ordinary task record borrowed from the baseline week
+494648,sysmon,2026-11-12T01:57:05Z,0,harmless,,Ordinary process record borrowed from the baseline week
+494661,sysmon,2026-11-12T01:57:11Z,0,harmless,,Ordinary process record borrowed from the baseline week
+494676,sysmon,2026-11-12T01:57:57Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+494677,network,2026-11-12T01:57:57Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+494678,network,2026-11-12T01:57:57Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+494679,firewall,2026-11-12T01:57:57Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+494844,sysmon,2026-11-12T01:58:19Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+494875,sysmon,2026-11-12T01:58:28Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+494876,network,2026-11-12T01:58:28Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+494877,network,2026-11-12T01:58:28Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+494878,firewall,2026-11-12T01:58:28Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+494889,sysmon,2026-11-12T01:59:16Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+494916,sysmon,2026-11-12T01:59:26Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+494917,network,2026-11-12T01:59:26Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+494918,network,2026-11-12T01:59:26Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+494919,firewall,2026-11-12T01:59:26Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+494987,sysmon,2026-11-12T01:59:56Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+495132,sysmon,2026-11-12T01:59:26Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+495133,network,2026-11-12T01:59:26Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+495134,network,2026-11-12T01:59:26Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+495135,firewall,2026-11-12T01:59:26Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on HR-WS-683
+495143,sysmon,2026-11-12T02:00:02Z,0,harmless,,CORP\mkumar installs Notecove
+495144,network,2026-11-12T02:00:02Z,0,harmless,,CORP\mkumar installs Notecove
+495145,sysmon,2026-11-12T02:00:03Z,0,harmless,,CORP\mkumar installs Notecove
+495146,network,2026-11-12T02:00:03Z,0,harmless,,CORP\mkumar installs Notecove
+495147,firewall,2026-11-12T02:00:03Z,0,harmless,,CORP\mkumar installs Notecove
+495148,sysmon,2026-11-12T02:00:08Z,0,harmless,,CORP\mkumar installs Notecove
+495149,sysmon,2026-11-12T02:00:24Z,0,harmless,,CORP\mkumar installs Notecove
+495150,sysmon,2026-11-12T02:00:48Z,0,harmless,,CORP\mkumar installs Notecove
+495151,sysmon,2026-11-12T02:00:49Z,0,harmless,,CORP\mkumar installs Notecove
+495152,sysmon,2026-11-12T02:00:53Z,0,harmless,,CORP\mkumar installs Notecove
+495175,sysmon,2026-11-12T02:01:01Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+495176,network,2026-11-12T02:01:01Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+495177,network,2026-11-12T02:01:01Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+495178,firewall,2026-11-12T02:01:01Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+495197,sysmon,2026-11-12T02:01:13Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+495198,network,2026-11-12T02:01:13Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+495199,network,2026-11-12T02:01:13Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+495200,firewall,2026-11-12T02:01:13Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+495227,sysmon,2026-11-12T02:01:26Z,0,harmless,,Ordinary process record borrowed from the baseline week
+495397,sysmon,2026-11-12T02:03:01Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+495398,network,2026-11-12T02:03:01Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+495399,network,2026-11-12T02:03:01Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+495400,firewall,2026-11-12T02:03:01Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+495408,sysmon,2026-11-12T02:03:07Z,0,harmless,,Ordinary process record borrowed from the baseline week
+495409,sysmon,2026-11-12T02:03:21Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+495410,network,2026-11-12T02:03:21Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+495411,network,2026-11-12T02:03:21Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+495412,firewall,2026-11-12T02:03:21Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+495417,sysmon,2026-11-12T02:03:24Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+495418,network,2026-11-12T02:03:24Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+495419,network,2026-11-12T02:03:24Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+495420,firewall,2026-11-12T02:03:24Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+495510,sysmon,2026-11-12T02:04:12Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+495541,sysmon,2026-11-12T02:04:26Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+495542,network,2026-11-12T02:04:26Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+495543,network,2026-11-12T02:04:26Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+495544,firewall,2026-11-12T02:04:26Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+495568,sysmon,2026-11-12T02:04:51Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+495569,network,2026-11-12T02:04:51Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+495570,network,2026-11-12T02:04:51Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+495571,firewall,2026-11-12T02:04:51Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+495689,sysmon,2026-11-12T02:05:49Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+495690,network,2026-11-12T02:05:49Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+495691,network,2026-11-12T02:05:49Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+495692,firewall,2026-11-12T02:05:49Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+495754,eventlog,2026-11-12T02:06:41Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+495843,sysmon,2026-11-12T02:07:24Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+495844,network,2026-11-12T02:07:24Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+495845,network,2026-11-12T02:07:24Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+495846,firewall,2026-11-12T02:07:24Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+495847,sysmon,2026-11-12T02:07:24Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+495848,network,2026-11-12T02:07:24Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+495849,network,2026-11-12T02:07:24Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+495850,firewall,2026-11-12T02:07:24Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+495909,sysmon,2026-11-12T02:07:25Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+495910,network,2026-11-12T02:07:25Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+495911,network,2026-11-12T02:07:25Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+495912,firewall,2026-11-12T02:07:25Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+495958,sysmon,2026-11-12T02:08:20Z,0,harmless,,Ordinary process record borrowed from the baseline week
+495980,sysmon,2026-11-12T02:08:31Z,0,harmless,,Ordinary process record borrowed from the baseline week
+496012,sysmon,2026-11-12T02:08:42Z,0,harmless,,Ordinary process record borrowed from the baseline week
+496017,sysmon,2026-11-12T02:09:19Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+496018,network,2026-11-12T02:09:19Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+496019,network,2026-11-12T02:09:19Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+496020,firewall,2026-11-12T02:09:19Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+496088,sysmon,2026-11-12T02:09:30Z,0,harmless,,Ordinary process record borrowed from the baseline week
+496314,sysmon,2026-11-12T02:10:19Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+496390,sysmon,2026-11-12T02:11:40Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+496391,network,2026-11-12T02:11:40Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+496392,network,2026-11-12T02:11:40Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+496393,firewall,2026-11-12T02:11:40Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+496472,sysmon,2026-11-12T02:12:39Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+496473,network,2026-11-12T02:12:39Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+496474,network,2026-11-12T02:12:39Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+496475,firewall,2026-11-12T02:12:39Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+496522,sysmon,2026-11-12T02:12:56Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+496523,network,2026-11-12T02:12:56Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+496524,network,2026-11-12T02:12:56Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+496525,firewall,2026-11-12T02:12:56Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+496541,sysmon,2026-11-12T02:13:56Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+496542,network,2026-11-12T02:13:56Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+496543,network,2026-11-12T02:13:56Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+496544,firewall,2026-11-12T02:13:56Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+496680,sysmon,2026-11-12T02:14:21Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+496842,sysmon,2026-11-12T02:16:10Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+496843,network,2026-11-12T02:16:10Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+496844,network,2026-11-12T02:16:10Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+496845,firewall,2026-11-12T02:16:10Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+496889,sysmon,2026-11-12T02:16:12Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+496890,network,2026-11-12T02:16:12Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+496891,network,2026-11-12T02:16:12Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+496892,firewall,2026-11-12T02:16:12Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+496990,sysmon,2026-11-12T02:17:00Z,0,harmless,,Ordinary process record borrowed from the baseline week
+497016,sysmon,2026-11-12T02:17:16Z,0,harmless,,Ordinary process record borrowed from the baseline week
+497018,eventlog,2026-11-12T02:17:43Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+497055,sysmon,2026-11-12T02:18:55Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+497056,network,2026-11-12T02:18:55Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+497057,network,2026-11-12T02:18:55Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+497058,firewall,2026-11-12T02:18:55Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+497167,sysmon,2026-11-12T02:19:38Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+497168,network,2026-11-12T02:19:38Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+497169,network,2026-11-12T02:19:38Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+497170,firewall,2026-11-12T02:19:38Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+497248,sysmon,2026-11-12T02:20:36Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+497249,network,2026-11-12T02:20:36Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+497250,network,2026-11-12T02:20:36Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+497251,firewall,2026-11-12T02:20:36Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+497339,sysmon,2026-11-12T02:20:59Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+497340,network,2026-11-12T02:20:59Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+497341,network,2026-11-12T02:20:59Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+497342,firewall,2026-11-12T02:20:59Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+497385,sysmon,2026-11-12T02:21:25Z,0,harmless,,Ordinary process record borrowed from the baseline week
+497485,sysmon,2026-11-12T02:23:16Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+497580,sysmon,2026-11-12T02:23:54Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+497581,network,2026-11-12T02:23:54Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+497582,network,2026-11-12T02:23:54Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+497583,firewall,2026-11-12T02:23:54Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+497624,eventlog,2026-11-12T02:23:56Z,0,harmless,,Mistyped passwords on DEV-PC-210
+497678,sysmon,2026-11-12T02:24:16Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+497679,network,2026-11-12T02:24:16Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+497680,network,2026-11-12T02:24:16Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+497681,firewall,2026-11-12T02:24:16Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+497702,sysmon,2026-11-12T02:24:20Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+497703,network,2026-11-12T02:24:20Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+497704,network,2026-11-12T02:24:20Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+497705,firewall,2026-11-12T02:24:20Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+497758,sysmon,2026-11-12T02:24:25Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+497759,network,2026-11-12T02:24:25Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+497760,network,2026-11-12T02:24:25Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+497761,firewall,2026-11-12T02:24:25Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+497800,eventlog,2026-11-12T02:24:26Z,0,harmless,,Mistyped passwords on DEV-PC-210
+497801,eventlog,2026-11-12T02:25:05Z,0,harmless,,Mistyped passwords on DEV-PC-210
+497840,sysmon,2026-11-12T02:24:28Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+497841,network,2026-11-12T02:24:28Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+497842,network,2026-11-12T02:24:28Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+497843,firewall,2026-11-12T02:24:28Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+497878,sysmon,2026-11-12T02:25:04Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+497912,eventlog,2026-11-12T02:26:13Z,0,harmless,,Mistyped passwords on DEV-PC-210
+497996,sysmon,2026-11-12T02:26:31Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+497997,network,2026-11-12T02:26:31Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+497998,network,2026-11-12T02:26:31Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+497999,firewall,2026-11-12T02:26:31Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+498021,sysmon,2026-11-12T02:26:36Z,0,harmless,,Ordinary process record borrowed from the baseline week
+498046,sysmon,2026-11-12T02:26:43Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+498047,network,2026-11-12T02:26:43Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+498048,network,2026-11-12T02:26:43Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+498049,firewall,2026-11-12T02:26:43Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+498178,sysmon,2026-11-12T02:28:22Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+498179,network,2026-11-12T02:28:22Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+498180,network,2026-11-12T02:28:22Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+498181,firewall,2026-11-12T02:28:22Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+498257,sysmon,2026-11-12T02:28:25Z,0,harmless,,Ordinary process record borrowed from the baseline week
+498334,eventlog,2026-11-12T02:31:08Z,0,harmless,,Ordinary task record borrowed from the baseline week
+498373,sysmon,2026-11-12T02:31:13Z,0,harmless,,Ordinary process record borrowed from the baseline week
+498381,sysmon,2026-11-12T02:31:27Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+498382,network,2026-11-12T02:31:27Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+498383,network,2026-11-12T02:31:27Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+498384,firewall,2026-11-12T02:31:27Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+498390,sysmon,2026-11-12T02:31:30Z,0,harmless,,Ordinary process record borrowed from the baseline week
+498481,sysmon,2026-11-12T02:31:48Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+498482,network,2026-11-12T02:31:48Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+498483,network,2026-11-12T02:31:48Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+498484,firewall,2026-11-12T02:31:48Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+498677,sysmon,2026-11-12T02:31:23Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+498678,network,2026-11-12T02:31:23Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+498679,network,2026-11-12T02:31:23Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+498680,firewall,2026-11-12T02:31:23Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+498829,eventlog,2026-11-12T02:34:19Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+498862,sysmon,2026-11-12T02:35:18Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+498863,network,2026-11-12T02:35:18Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+498864,network,2026-11-12T02:35:18Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+498865,firewall,2026-11-12T02:35:18Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+498914,sysmon,2026-11-12T02:35:37Z,0,harmless,,Ordinary process record borrowed from the baseline week
+499004,sysmon,2026-11-12T02:36:27Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+499005,network,2026-11-12T02:36:27Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+499006,network,2026-11-12T02:36:27Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+499007,firewall,2026-11-12T02:36:27Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+499020,sysmon,2026-11-12T02:36:56Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+499044,sysmon,2026-11-12T02:37:18Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+499059,sysmon,2026-11-12T02:37:59Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+499060,network,2026-11-12T02:37:59Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+499061,network,2026-11-12T02:37:59Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+499062,firewall,2026-11-12T02:37:59Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+499187,sysmon,2026-11-12T02:38:49Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+499188,network,2026-11-12T02:38:49Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+499189,network,2026-11-12T02:38:49Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+499190,firewall,2026-11-12T02:38:49Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+499196,sysmon,2026-11-12T02:39:08Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+499197,network,2026-11-12T02:39:08Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+499198,network,2026-11-12T02:39:08Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+499199,firewall,2026-11-12T02:39:08Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+499374,sysmon,2026-11-12T02:39:09Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+499375,network,2026-11-12T02:39:09Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+499376,network,2026-11-12T02:39:09Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+499377,firewall,2026-11-12T02:39:09Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+499389,sysmon,2026-11-12T02:39:49Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+499390,network,2026-11-12T02:39:49Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+499391,network,2026-11-12T02:39:49Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+499392,firewall,2026-11-12T02:39:49Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+499471,sysmon,2026-11-12T02:40:51Z,0,harmless,,Ordinary process record borrowed from the baseline week
+499482,sysmon,2026-11-12T02:41:13Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+499483,network,2026-11-12T02:41:13Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+499484,network,2026-11-12T02:41:13Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+499485,firewall,2026-11-12T02:41:13Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+499514,sysmon,2026-11-12T02:41:50Z,0,harmless,,Ordinary process record borrowed from the baseline week
+499523,sysmon,2026-11-12T02:41:55Z,0,harmless,,Ordinary process record borrowed from the baseline week
+499834,sysmon,2026-11-12T02:45:11Z,0,harmless,,Ordinary process record borrowed from the baseline week
+499917,sysmon,2026-11-12T02:45:35Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+499918,network,2026-11-12T02:45:35Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+499919,network,2026-11-12T02:45:35Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+499920,firewall,2026-11-12T02:45:35Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+499965,eventlog,2026-11-12T02:45:45Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+500080,sysmon,2026-11-12T02:46:03Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+500081,network,2026-11-12T02:46:03Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+500082,network,2026-11-12T02:46:03Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+500083,firewall,2026-11-12T02:46:03Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+500122,sysmon,2026-11-12T02:46:51Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+500123,network,2026-11-12T02:46:51Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+500124,network,2026-11-12T02:46:51Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+500125,firewall,2026-11-12T02:46:51Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+500139,sysmon,2026-11-12T02:47:13Z,0,harmless,,Ordinary process record borrowed from the baseline week
+500454,sysmon,2026-11-12T02:49:29Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+500455,network,2026-11-12T02:49:29Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+500456,network,2026-11-12T02:49:29Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+500457,firewall,2026-11-12T02:49:29Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+500474,sysmon,2026-11-12T02:49:30Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+500475,network,2026-11-12T02:49:30Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+500476,network,2026-11-12T02:49:30Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+500477,firewall,2026-11-12T02:49:30Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+500526,sysmon,2026-11-12T02:51:03Z,0,harmless,,Ordinary process record borrowed from the baseline week
+500551,sysmon,2026-11-12T02:51:17Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+500552,network,2026-11-12T02:51:17Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+500553,network,2026-11-12T02:51:17Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+500554,firewall,2026-11-12T02:51:17Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+500618,sysmon,2026-11-12T02:51:21Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+500619,network,2026-11-12T02:51:21Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+500620,network,2026-11-12T02:51:21Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+500621,firewall,2026-11-12T02:51:21Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+500871,sysmon,2026-11-12T02:52:42Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+500872,network,2026-11-12T02:52:42Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+500873,network,2026-11-12T02:52:42Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+500874,firewall,2026-11-12T02:52:42Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+500917,sysmon,2026-11-12T02:54:12Z,0,harmless,,Ordinary process record borrowed from the baseline week
+500928,sysmon,2026-11-12T02:54:27Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+500929,network,2026-11-12T02:54:27Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+500930,network,2026-11-12T02:54:27Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+500931,firewall,2026-11-12T02:54:27Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on SUP-LT-315
+500936,sysmon,2026-11-12T02:54:57Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+500937,network,2026-11-12T02:54:57Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+500938,network,2026-11-12T02:54:57Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+500939,firewall,2026-11-12T02:54:57Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+500940,sysmon,2026-11-12T02:55:00Z,0,harmless,,IT person troubleshooting the network on IT-LT-736
+500994,sysmon,2026-11-12T02:55:28Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+500995,network,2026-11-12T02:55:28Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+500996,network,2026-11-12T02:55:28Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+500997,firewall,2026-11-12T02:55:28Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+501045,sysmon,2026-11-12T02:55:53Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+501046,network,2026-11-12T02:55:53Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+501047,network,2026-11-12T02:55:53Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+501048,firewall,2026-11-12T02:55:53Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+501090,sysmon,2026-11-12T02:55:56Z,0,harmless,,Ordinary process record borrowed from the baseline week
+501097,sysmon,2026-11-12T02:55:57Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+501098,network,2026-11-12T02:55:57Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+501099,network,2026-11-12T02:55:57Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+501100,firewall,2026-11-12T02:55:57Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+501183,sysmon,2026-11-12T02:56:19Z,0,harmless,,Ordinary process record borrowed from the baseline week
+501251,sysmon,2026-11-12T02:56:29Z,0,harmless,,IT person troubleshooting the network on IT-LT-736
+501252,sysmon,2026-11-12T02:57:37Z,0,harmless,,IT person troubleshooting the network on IT-LT-736
+501293,sysmon,2026-11-12T02:57:02Z,0,harmless,,Ordinary process record borrowed from the baseline week
+501308,sysmon,2026-11-12T02:57:14Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+501336,sysmon,2026-11-12T02:57:26Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+501337,network,2026-11-12T02:57:26Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+501338,network,2026-11-12T02:57:26Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+501339,firewall,2026-11-12T02:57:26Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+501389,eventlog,2026-11-12T02:58:10Z,0,harmless,,Ordinary task record borrowed from the baseline week
+501391,sysmon,2026-11-12T02:58:37Z,0,harmless,,IT person troubleshooting the network on IT-LT-736
+501392,sysmon,2026-11-12T02:59:29Z,0,harmless,,IT person troubleshooting the network on IT-LT-736
+501393,sysmon,2026-11-12T02:59:35Z,0,harmless,,IT person troubleshooting the network on IT-LT-736
+501414,sysmon,2026-11-12T02:58:46Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+501425,sysmon,2026-11-12T02:59:13Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+501426,network,2026-11-12T02:59:13Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+501427,network,2026-11-12T02:59:13Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+501428,firewall,2026-11-12T02:59:13Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+501468,sysmon,2026-11-12T02:59:18Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+501469,network,2026-11-12T02:59:18Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+501470,network,2026-11-12T02:59:18Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+501471,firewall,2026-11-12T02:59:18Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+501476,sysmon,2026-11-12T02:59:21Z,0,harmless,,Ordinary process record borrowed from the baseline week
+501495,sysmon,2026-11-12T02:59:59Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+501622,sysmon,2026-11-12T03:01:02Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+501623,network,2026-11-12T03:01:02Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+501624,network,2026-11-12T03:01:02Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+501625,firewall,2026-11-12T03:01:02Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+501764,sysmon,2026-11-12T03:02:49Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+501765,network,2026-11-12T03:02:49Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+501766,network,2026-11-12T03:02:49Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+501767,firewall,2026-11-12T03:02:49Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+501854,sysmon,2026-11-12T03:03:32Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+501855,network,2026-11-12T03:03:32Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+501856,network,2026-11-12T03:03:32Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+501857,firewall,2026-11-12T03:03:32Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+502019,sysmon,2026-11-12T03:04:30Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+502020,network,2026-11-12T03:04:30Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+502021,network,2026-11-12T03:04:30Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+502022,firewall,2026-11-12T03:04:30Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+502068,sysmon,2026-11-12T03:04:52Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+502069,network,2026-11-12T03:04:52Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+502070,network,2026-11-12T03:04:52Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+502071,firewall,2026-11-12T03:04:52Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+502077,sysmon,2026-11-12T03:05:06Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+502133,sysmon,2026-11-12T03:07:04Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+502134,network,2026-11-12T03:07:04Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+502135,network,2026-11-12T03:07:04Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+502136,firewall,2026-11-12T03:07:04Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+502502,sysmon,2026-11-12T03:08:18Z,0,harmless,,Ordinary process record borrowed from the baseline week
+502507,sysmon,2026-11-12T03:11:18Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+502508,network,2026-11-12T03:11:18Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+502509,network,2026-11-12T03:11:18Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+502510,firewall,2026-11-12T03:11:18Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+502672,sysmon,2026-11-12T03:12:22Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+502673,network,2026-11-12T03:12:22Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+502674,network,2026-11-12T03:12:22Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+502675,firewall,2026-11-12T03:12:22Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+502736,sysmon,2026-11-12T03:13:08Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+502737,network,2026-11-12T03:13:08Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+502738,network,2026-11-12T03:13:08Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+502739,firewall,2026-11-12T03:13:08Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+502942,sysmon,2026-11-12T03:14:06Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+502943,network,2026-11-12T03:14:06Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+502944,network,2026-11-12T03:14:06Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+502945,firewall,2026-11-12T03:14:06Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+502967,sysmon,2026-11-12T03:14:13Z,0,harmless,,Ordinary process record borrowed from the baseline week
+502978,sysmon,2026-11-12T03:15:19Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+503195,sysmon,2026-11-12T03:17:30Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+503196,network,2026-11-12T03:17:30Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+503197,network,2026-11-12T03:17:30Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+503198,firewall,2026-11-12T03:17:30Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+503205,sysmon,2026-11-12T03:17:57Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+503206,network,2026-11-12T03:17:57Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+503207,network,2026-11-12T03:17:57Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+503208,firewall,2026-11-12T03:17:57Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+503437,sysmon,2026-11-12T03:19:51Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+503438,network,2026-11-12T03:19:51Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+503439,network,2026-11-12T03:19:51Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+503440,firewall,2026-11-12T03:19:51Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+503482,sysmon,2026-11-12T03:20:01Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+503483,network,2026-11-12T03:20:01Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+503484,network,2026-11-12T03:20:01Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+503485,firewall,2026-11-12T03:20:01Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+503511,sysmon,2026-11-12T03:20:10Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+503579,sysmon,2026-11-12T03:20:11Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+503580,network,2026-11-12T03:20:11Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+503581,network,2026-11-12T03:20:11Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+503582,firewall,2026-11-12T03:20:11Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+503586,sysmon,2026-11-12T03:20:41Z,0,harmless,,Ordinary process record borrowed from the baseline week
+503595,sysmon,2026-11-12T03:21:05Z,0,harmless,,Ordinary process record borrowed from the baseline week
+503626,sysmon,2026-11-12T03:21:58Z,0,harmless,,Ordinary process record borrowed from the baseline week
+503657,sysmon,2026-11-12T03:22:00Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+503658,network,2026-11-12T03:22:00Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+503659,network,2026-11-12T03:22:00Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+503660,firewall,2026-11-12T03:22:00Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+503676,sysmon,2026-11-12T03:22:37Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+503677,network,2026-11-12T03:22:37Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+503678,network,2026-11-12T03:22:37Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+503679,firewall,2026-11-12T03:22:37Z,0,harmless,,New web tool polls.voxbench.co opened in Chrome on LEGAL-WS-777
+503778,sysmon,2026-11-12T03:23:38Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+503779,network,2026-11-12T03:23:38Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+503780,network,2026-11-12T03:23:38Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+503781,firewall,2026-11-12T03:23:38Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+503818,sysmon,2026-11-12T03:23:53Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+503819,network,2026-11-12T03:23:53Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+503820,network,2026-11-12T03:23:53Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+503821,firewall,2026-11-12T03:23:53Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+503891,sysmon,2026-11-12T03:24:03Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+503892,network,2026-11-12T03:24:03Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+503893,network,2026-11-12T03:24:03Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+503894,firewall,2026-11-12T03:24:03Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+503906,sysmon,2026-11-12T03:24:30Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+503907,network,2026-11-12T03:24:30Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+503908,network,2026-11-12T03:24:30Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+503909,firewall,2026-11-12T03:24:30Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+503930,eventlog,2026-11-12T03:25:13Z,0,harmless,,Ordinary task record borrowed from the baseline week
+504023,eventlog,2026-11-12T03:25:58Z,0,harmless,,Ordinary signin record borrowed from the baseline week
+504094,sysmon,2026-11-12T03:26:49Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+504154,sysmon,2026-11-12T03:27:32Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+504155,network,2026-11-12T03:27:32Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+504156,network,2026-11-12T03:27:32Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+504157,firewall,2026-11-12T03:27:32Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+504226,sysmon,2026-11-12T03:27:36Z,0,harmless,,Ordinary process record borrowed from the baseline week
+504290,sysmon,2026-11-12T03:27:37Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+504291,network,2026-11-12T03:27:37Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+504292,network,2026-11-12T03:27:37Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+504293,firewall,2026-11-12T03:27:37Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+504498,sysmon,2026-11-12T03:29:17Z,0,harmless,,Ordinary process record borrowed from the baseline week
+504560,sysmon,2026-11-12T03:30:54Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+504561,network,2026-11-12T03:30:54Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+504562,network,2026-11-12T03:30:54Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+504563,firewall,2026-11-12T03:30:54Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+504587,sysmon,2026-11-12T03:31:36Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+504588,network,2026-11-12T03:31:36Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+504589,network,2026-11-12T03:31:36Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+504590,firewall,2026-11-12T03:31:36Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+504877,sysmon,2026-11-12T03:32:01Z,0,harmless,,Ordinary process record borrowed from the baseline week
+505139,sysmon,2026-11-12T03:34:52Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+505140,network,2026-11-12T03:34:52Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+505141,network,2026-11-12T03:34:52Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+505142,firewall,2026-11-12T03:34:52Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+505238,sysmon,2026-11-12T03:36:04Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+505239,network,2026-11-12T03:36:04Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+505240,network,2026-11-12T03:36:04Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+505241,firewall,2026-11-12T03:36:04Z,0,harmless,,Support agent on SALES-LT-479 talks to its vendor
+505304,sysmon,2026-11-12T03:37:13Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+505305,network,2026-11-12T03:37:13Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+505306,network,2026-11-12T03:37:13Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+505307,firewall,2026-11-12T03:37:13Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+505328,sysmon,2026-11-12T03:37:15Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+505329,network,2026-11-12T03:37:15Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+505330,network,2026-11-12T03:37:15Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+505331,firewall,2026-11-12T03:37:15Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+505342,sysmon,2026-11-12T03:37:52Z,0,harmless,,Ordinary process record borrowed from the baseline week
+505666,eventlog,2026-11-12T03:40:46Z,0,harmless,,Ordinary task record borrowed from the baseline week
+505699,sysmon,2026-11-12T03:41:57Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+505700,network,2026-11-12T03:41:57Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+505701,network,2026-11-12T03:41:57Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+505702,firewall,2026-11-12T03:41:57Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+505864,sysmon,2026-11-12T03:43:46Z,0,harmless,,Ordinary process record borrowed from the baseline week
+505930,sysmon,2026-11-12T03:43:51Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+505931,network,2026-11-12T03:43:51Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+505932,network,2026-11-12T03:43:51Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+505933,firewall,2026-11-12T03:43:51Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+506015,sysmon,2026-11-12T03:43:52Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+506016,network,2026-11-12T03:43:52Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+506017,network,2026-11-12T03:43:52Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+506018,firewall,2026-11-12T03:43:52Z,0,harmless,,Support agent on ENG-PC-660 talks to its vendor
+506080,sysmon,2026-11-12T03:42:10Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+506081,network,2026-11-12T03:42:10Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+506082,network,2026-11-12T03:42:10Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+506083,firewall,2026-11-12T03:42:10Z,0,harmless,,Support agent on QA-WS-915 talks to its vendor
+506094,sysmon,2026-11-12T03:44:43Z,0,harmless,,Ordinary lsass record borrowed from the baseline week
+506233,sysmon,2026-11-12T03:45:01Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+506234,network,2026-11-12T03:45:01Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+506235,network,2026-11-12T03:45:01Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+506236,firewall,2026-11-12T03:45:01Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+506298,sysmon,2026-11-12T03:45:18Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+506299,network,2026-11-12T03:45:18Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+506300,network,2026-11-12T03:45:18Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+506301,firewall,2026-11-12T03:45:18Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+506767,sysmon,2026-11-12T03:50:27Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+506768,network,2026-11-12T03:50:27Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+506769,network,2026-11-12T03:50:27Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+506770,firewall,2026-11-12T03:50:27Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+506799,sysmon,2026-11-12T03:50:53Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+506800,network,2026-11-12T03:50:53Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+506801,network,2026-11-12T03:50:53Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+506802,firewall,2026-11-12T03:50:53Z,0,harmless,,Support agent on EXEC-PC-219 talks to its vendor
+506845,sysmon,2026-11-12T03:51:30Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+506846,network,2026-11-12T03:51:30Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+506847,network,2026-11-12T03:51:30Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+506848,firewall,2026-11-12T03:51:30Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+506970,sysmon,2026-11-12T03:53:17Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+506971,network,2026-11-12T03:53:17Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+506972,network,2026-11-12T03:53:17Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+506973,firewall,2026-11-12T03:53:17Z,0,harmless,,Support agent on IT-LT-537 talks to its vendor
+507219,sysmon,2026-11-12T03:54:20Z,0,harmless,,Ordinary process record borrowed from the baseline week
+507341,sysmon,2026-11-12T03:55:06Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+507342,network,2026-11-12T03:55:06Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+507343,network,2026-11-12T03:55:06Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+507344,firewall,2026-11-12T03:55:06Z,0,harmless,,Tidewrite on FIN-LT-197 talks to its vendor
+507407,sysmon,2026-11-12T03:56:32Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+507408,network,2026-11-12T03:56:32Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+507409,network,2026-11-12T03:56:32Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+507410,firewall,2026-11-12T03:56:32Z,0,harmless,,Notecove on MKT-PC-787 talks to its vendor
+507534,sysmon,2026-11-12T03:57:28Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+507535,network,2026-11-12T03:57:28Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+507536,network,2026-11-12T03:57:28Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+507537,firewall,2026-11-12T03:57:28Z,0,harmless,,Clipnest on HR-WS-207 talks to its vendor
+507713,sysmon,2026-11-12T03:58:03Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+507714,network,2026-11-12T03:58:03Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+507715,network,2026-11-12T03:58:03Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
+507716,firewall,2026-11-12T03:58:03Z,0,harmless,,Support agent on MKT-PC-634 talks to its vendor
